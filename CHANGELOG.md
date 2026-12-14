@@ -101,3 +101,4 @@
 - Repository layout on 2026-12-07. The repository has only the files that users need. The authoring rules, the shared sources and the scripts are in the project folder. New `CONTRIBUTING.md`.
 - README on 2026-12-07: a shorter introduction, a skills table with the results that you get, and the quick start after "How it works". The skill folders have no `shared.txt` files now. The text says "Miracle SEO rule" in place of "Miracle rule".
 - Fix on 2026-12-14: the `npx skills` installer skipped `seo-links`, because its description had ": " and was not valid YAML. The description has new words now.
+- The Claude Code marketplace file has a description now.

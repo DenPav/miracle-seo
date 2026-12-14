@@ -1,6 +1,9 @@
 {
   "name": "miracle",
-  "owner": { "name": "DenPav" },
+  "owner": {
+    "name": "DenPav"
+  },
+  "description": "Miracle suite: marketing skills for AI agents. Miracle SEO is the first plugin.",
   "plugins": [
     {
       "name": "miracle-seo",
