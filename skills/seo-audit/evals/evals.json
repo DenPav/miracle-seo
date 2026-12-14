@@ -1,0 +1,25 @@
+{
+  "skill": "seo-audit",
+  "should_trigger": [
+    "Audit my site for SEO problems",
+    "Check example.com for broken links and redirects",
+    "Why are some of my pages not indexed?",
+    "Do a technical SEO check",
+    "Is my site fast enough for Google?",
+    "continue audit",
+    "Prüfe meine Website auf technische SEO-Fehler",
+    "Is my hreflang set up correctly on the English and German versions?"
+  ],
+  "should_not_trigger": [
+    "Set up SEO for my new site",
+    "Find keywords for my shop",
+    "Fix the missing meta descriptions on my site",
+    "Write a blog post about trail running",
+    "Check my backlinks"
+  ],
+  "expected_outputs": [
+    ".marketing/seo/issues.csv",
+    ".marketing/reports/YYYY-MM-DD-audit.md",
+    ".marketing/research-log.jsonl"
+  ]
+}

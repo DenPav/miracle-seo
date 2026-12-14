@@ -1,0 +1,25 @@
+{
+  "skill": "seo-pages",
+  "should_trigger": [
+    "Build the new comparison page in WordPress",
+    "Create the approved page from the content plan",
+    "Make a template for our location pages",
+    "We need a calculator page type that matches our site design",
+    "Publish the new landing page draft",
+    "Publish the approved new page draft to WordPress",
+    "Make a new collection page in Shopify from the approved draft",
+    "Crea la nueva página de comparación a partir del borrador aprobado"
+  ],
+  "should_not_trigger": [
+    "Write a blog post about trail running",
+    "Fix the meta descriptions",
+    "Audit my site",
+    "Design a new logo",
+    "Make a Google Ads landing page test"
+  ],
+  "expected_outputs": [
+    ".marketing/changes/log.jsonl",
+    ".marketing/preferences.md",
+    ".marketing/seo/page-packages/<item_id>.md"
+  ]
+}

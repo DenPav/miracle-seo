@@ -1,0 +1,26 @@
+{
+  "skill": "seo-setup",
+  "should_trigger": [
+    "Set up SEO for my site example.com",
+    "Connect DataForSEO to my agent",
+    "I want to start doing SEO for my online shop, where do I begin?",
+    "Connect my WordPress site so you can make SEO changes",
+    "Update my competitors and target markets",
+    "Learn our brand voice from the website",
+    "Richte SEO für meine Website ein",
+    "Set up SEO for my physio clinic in Kendal"
+  ],
+  "should_not_trigger": [
+    "Find keywords for running shoes",
+    "Audit my site for broken links",
+    "Write a blog post about trail running",
+    "Build a Google Ads campaign",
+    "Why did my rankings drop last week?"
+  ],
+  "expected_outputs": [
+    ".marketing/context/business.md",
+    ".marketing/context/brand-voice.md",
+    ".marketing/preferences.md",
+    ".marketing/research-log.jsonl"
+  ]
+}

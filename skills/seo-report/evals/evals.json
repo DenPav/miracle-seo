@@ -1,0 +1,25 @@
+{
+  "skill": "seo-report",
+  "should_trigger": [
+    "Make an SEO report for my client",
+    "Give me one report with the audit and the keyword plan",
+    "Run the weekly SEO check",
+    "Which keywords moved this week?",
+    "Why did my rankings drop last week?",
+    "Are the fixes we approved live on the site?",
+    "Erstelle einen SEO-Bericht für unseren Kunden"
+  ],
+  "should_not_trigger": [
+    "Audit my site",
+    "Find keywords for my shop",
+    "Write a blog post",
+    "Make a Google Ads performance report",
+    "Fix the titles on my site",
+    "Which old pages lost traffic over the last 6 months?"
+  ],
+  "expected_outputs": [
+    ".marketing/reports/YYYY-MM-DD-seo-report.html",
+    ".marketing/reports/YYYY-MM-DD-seo-report.md",
+    ".marketing/reports/YYYY-MM-DD-issues.csv"
+  ]
+}

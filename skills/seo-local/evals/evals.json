@@ -1,0 +1,23 @@
+{
+  "skill": "seo-local",
+  "should_trigger": [
+    "How does my shop rank in Google Maps around Berlin?",
+    "Check my Google Business Profile",
+    "Do local SEO for my 3 dental clinics",
+    "Compare our reviews with local competitors",
+    "continue local",
+    "Wie ranke ich in Google Maps rund um meine drei Filialen?",
+    "Why does my second location not show up in Google Maps results?"
+  ],
+  "should_not_trigger": [
+    "Find keywords for my online shop",
+    "Write a reply to this Google review",
+    "Audit my site",
+    "Run Google Ads for my local business",
+    "Make a location page template"
+  ],
+  "expected_outputs": [
+    ".marketing/seo/local-grid.csv",
+    ".marketing/reports/YYYY-MM-DD-local.md"
+  ]
+}

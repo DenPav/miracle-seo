@@ -1,0 +1,22 @@
+{
+  "skill": "seo-links",
+  "should_trigger": [
+    "Check my backlinks",
+    "Which sites link to my competitors but not to me?",
+    "Do I have toxic links? Should I disavow?",
+    "Compare my link profile with my competitors",
+    "Find link building prospects",
+    "Перевір посилання на мій сайт і знайди сайти для лінкбілдингу"
+  ],
+  "should_not_trigger": [
+    "Fix broken internal links on my site",
+    "Send outreach emails to bloggers",
+    "Find keyword gaps with competitors",
+    "Audit my site",
+    "Buy backlinks for my shop"
+  ],
+  "expected_outputs": [
+    ".marketing/seo/backlinks.csv",
+    ".marketing/reports/YYYY-MM-DD-links.md"
+  ]
+}

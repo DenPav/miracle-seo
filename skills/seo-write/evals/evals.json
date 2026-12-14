@@ -1,0 +1,23 @@
+{
+  "skill": "seo-write",
+  "should_trigger": [
+    "Write the next page from the content plan",
+    "Write a blog post for the keyword trail running shoes for women",
+    "Make an SEO brief for this topic",
+    "Update our old guide about running shoe sizes",
+    "Draft the comparison page from the plan in our brand voice",
+    "Schreib den nächsten Artikel aus dem Content-Plan in der Sie-Form",
+    "Write the page in British English for my UK shop"
+  ],
+  "should_not_trigger": [
+    "Make a content plan",
+    "Publish the approved draft to WordPress",
+    "Write a LinkedIn post",
+    "Fix the meta descriptions on all pages",
+    "Find keywords for my shop"
+  ],
+  "expected_outputs": [
+    ".marketing/seo/briefs/<item_id>.md",
+    ".marketing/seo/drafts/<item_id>.md"
+  ]
+}

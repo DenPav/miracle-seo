@@ -1,0 +1,10 @@
+{
+  "name": "miracle-seo",
+  "version": "0.1.0",
+  "description": "SEO agent skills that do the full cycle: DataForSEO data, audit, keywords, content, pages and approved changes in WordPress, Shopify, Webflow, Wix and Framer.",
+  "author": { "name": "DenPav" },
+  "homepage": "https://github.com/DenPav/miracle-seo",
+  "repository": "https://github.com/DenPav/miracle-seo",
+  "license": "MIT",
+  "keywords": ["seo", "dataforseo", "wordpress", "shopify", "webflow", "content", "audit"]
+}

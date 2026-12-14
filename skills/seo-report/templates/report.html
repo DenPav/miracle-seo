@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{report_title}} · {{site_name}} · {{date}}</title>
+<style>
+  :root {
+    --brand: {{brand_color}};          /* from the site; fallback #1f4fd1 */
+    --brand-ink: {{brand_ink}};        /* text color on --brand; #ffffff or #000000 */
+    --ink: #1b1f24; --muted: #5b6573; --line: #e3e7ec; --bg: #ffffff; --panel: #f6f8fa;
+    --blocker: #b42318; --high: #c2410c; --medium: #a16207; --low: #4a5568;
+    --good: #2f7d32; --bad: #b42318;
+    --font: {{font_stack}};            /* from the site; fallback system-ui, sans-serif */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ebef; --muted: #a3adba; --line: #2c333c; --bg: #12161b; --panel: #1a2027;
+            --good: #5cc461; --bad: #ff7b6b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); }
+  header { background: var(--brand); color: var(--brand-ink); padding: 28px 16px; border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  header .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  header img { max-height: 40px; max-width: 160px; background: #fff; border-radius: 6px; padding: 4px; }
+  h1 { font-size: 24px; margin: 0; } h2 { font-size: 20px; margin: 36px 0 12px; } h3 { font-size: 16px; margin: 20px 0 8px; }
+  .muted { color: var(--muted); }
+  .warning { border-left: 4px solid var(--bad); background: var(--panel); padding: 10px 14px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card b { display: block; font-size: 26px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  table.grid { width: auto; } table.grid td { text-align: center; min-width: 44px; border: 1px solid var(--line); }
+  .scroll { overflow-x: auto; }
+  .sev { display: inline-block; padding: 1px 8px; border-radius: 999px; color: #fff; font-size: 12px; }
+  .blocker { background: var(--blocker); } .high { background: var(--high); }
+  .medium { background: var(--medium); } .low { background: var(--low); }
+  .up { color: var(--good); } .down { color: var(--bad); }
+  ol.actions li { margin-bottom: 8px; }
+  footer { margin: 48px 0 32px; font-size: 13px; color: var(--muted); }
+  @media print { header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .scroll { overflow: visible; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">{{logo_img}}<div><h1>{{report_title}}</h1><div>{{site_name}} · {{market}} · {{date}}</div></div></div></header>
+<main class="wrap">
+
+<section id="summary">
+<h2>{{label_summary}}</h2>
+{{warning_block}}
+<p>{{summary_text}}</p>
+<ol class="actions">{{top_actions_li}}</ol>
+<div id="also-check"><h3>{{label_also_check}}</h3><ul>{{also_check_li}}</ul></div>
+</section>
+
+<section id="health">
+<h2>{{label_health}}</h2>
+<div class="cards">{{health_cards}}</div>
+</section>
+
+<section id="visibility">
+<h2>{{label_visibility}}</h2>
+<div class="cards">{{visibility_cards}}</div>
+{{visibility_changes}}
+</section>
+
+<section id="local">
+<h2>{{label_local}}</h2>
+<div class="cards">{{local_cards}}</div>
+{{local_grids}}
+<p>{{local_text}}</p>
+</section>
+
+<section id="plan">
+<h2>{{label_plan}}</h2>
+<div class="scroll"><table><thead><tr>{{plan_head}}</tr></thead><tbody>{{plan_rows}}</tbody></table></div>
+</section>
+
+<section id="issues">
+<h2>{{label_issues}}</h2>
+<div class="scroll"><table><thead><tr>{{issues_head}}</tr></thead><tbody>{{issues_rows}}</tbody></table></div>
+</section>
+
+<section id="method">
+<h2>{{label_method}}</h2>
+<p class="muted">{{method_text}}</p>
+</section>
+
+</main>
+<footer class="wrap">{{footer_text}}</footer>
+</body>
+</html>

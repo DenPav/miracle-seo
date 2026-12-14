@@ -1,0 +1,22 @@
+{
+  "skill": "seo-competitors",
+  "should_trigger": [
+    "What keywords do my competitors rank for that I do not?",
+    "Compare my site with competitor.com in search",
+    "Where do competitors beat me in Google?",
+    "Which competitors get cited in AI Overviews for my topics?",
+    "Find quick wins where a competitor is just above me",
+    "Welche Keywords haben meine Wettbewerber, die mir fehlen?"
+  ],
+  "should_not_trigger": [
+    "Find my competitors",
+    "Do keyword research for my shop",
+    "Audit my site",
+    "Which sites link to my competitors but not to me?",
+    "Write a comparison page"
+  ],
+  "expected_outputs": [
+    ".marketing/seo/gaps.csv",
+    ".marketing/reports/YYYY-MM-DD-competitors.md"
+  ]
+}

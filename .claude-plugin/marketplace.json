@@ -1,0 +1,11 @@
+{
+  "name": "miracle",
+  "owner": { "name": "DenPav" },
+  "plugins": [
+    {
+      "name": "miracle-seo",
+      "source": "./",
+      "description": "Full-cycle SEO skills based on DataForSEO data."
+    }
+  ]
+}

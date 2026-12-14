@@ -1,0 +1,23 @@
+{
+  "skill": "seo-fix",
+  "should_trigger": [
+    "Fix the missing meta descriptions on my site",
+    "Apply the SEO fixes from the audit in WordPress",
+    "Add alt text to my product images in Shopify",
+    "Publish the approved page update",
+    "Undo the last batch of SEO changes",
+    "Publish the approved update of an existing page",
+    "Виправ мета-описи на сторінках категорій"
+  ],
+  "should_not_trigger": [
+    "Audit my site",
+    "Build a new landing page",
+    "Write a blog post",
+    "Find keywords for my shop",
+    "Set up redirects for the whole site migration"
+  ],
+  "expected_outputs": [
+    ".marketing/changes/log.jsonl",
+    ".marketing/reports/YYYY-MM-DD-fixes.md"
+  ]
+}

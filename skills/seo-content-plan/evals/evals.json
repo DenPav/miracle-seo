@@ -1,0 +1,23 @@
+{
+  "skill": "seo-content-plan",
+  "should_trigger": [
+    "What content should we write next?",
+    "Make a content plan for the next 3 months",
+    "Which pages should we update, merge or delete?",
+    "Turn the keyword gaps into a content roadmap",
+    "Which old pages are losing traffic over the last months?",
+    "Welche Seiten sollen wir in den nächsten 3 Monaten schreiben oder überarbeiten?"
+  ],
+  "should_not_trigger": [
+    "Write a blog post about trail running",
+    "Find keywords for my shop",
+    "Audit my site",
+    "Build a landing page template",
+    "Plan our social media posts",
+    "Why did my rankings drop last week?"
+  ],
+  "expected_outputs": [
+    ".marketing/seo/content-plan.csv",
+    ".marketing/reports/YYYY-MM-DD-content-plan.md"
+  ]
+}

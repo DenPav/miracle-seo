@@ -1,0 +1,21 @@
+{
+  "skill": "seo",
+  "should_trigger": [
+    "Do SEO for my site",
+    "What should I do next for SEO?",
+    "Run the full SEO cycle",
+    "Where are we with our SEO work?",
+    "continue seo",
+    "Зроби SEO для мого сайту"
+  ],
+  "should_not_trigger": [
+    "Find keywords for running shoes",
+    "Fix the meta descriptions",
+    "Write a blog post",
+    "Run Google Ads",
+    "Make a LinkedIn post"
+  ],
+  "expected_outputs": [
+    ".marketing/reports/YYYY-MM-DD-cycle.md"
+  ]
+}
