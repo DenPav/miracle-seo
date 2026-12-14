@@ -1,6 +1,6 @@
 ---
 name: seo-links
-description: Use for backlinks - the site's link profile compared with competitors, risky spam links (a disavow draft only after a manual action or bought links), and up to 50 link prospects: sites with links to at least 2 competitors and no link to the site. Writes the prospects for later outreach. Run seo-setup first. For keyword gaps against competitors, see seo-competitors. For internal links, see seo-fix.
+description: Use for backlinks - the site's link profile compared with competitors, risky spam links (a disavow draft only after a manual action or bought links), and up to 50 link prospects, which are sites with links to at least 2 competitors and no link to the site. Writes the prospects for later outreach. Run seo-setup first. For keyword gaps against competitors, see seo-competitors. For internal links, see seo-fix.
 metadata:
   version: 0.1.0
   suite: miracle
