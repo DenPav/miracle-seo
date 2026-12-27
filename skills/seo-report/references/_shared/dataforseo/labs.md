@@ -37,9 +37,9 @@ Keep: `location_code`, `language_code`, `metrics.organic.etv`, `metrics.organic.
 
 Procedure:
 1. Sort the items by `metrics.organic.etv`, highest first.
-2. Select the first item as the primary market.
+2. Select the first item as the primary market. Check it with one L4 call for that market: `limit: 3` and `order_by: ["ranked_serp_element.serp_item.etv,desc"]`. One keyword can have more than half of the market `etv`. One page can have it too: add the rows with the same `relative_url`. Then show the keyword and its page to the user. Show the markets also by `metrics.organic.count` and `estimated_paid_traffic_cost`. Ask the user to confirm the primary market (Miracle SEO rule). Tested on 2026-12-18: for a French software site, one blog post on "whatsapp web" had 285,712 of the 347,389 `etv` in Italy (82%). Italy came first in L1, but France was the home market.
 3. A market passes when it has 10% or more of the primary `etv` and 300 or more ranked keywords (`metrics.organic.count`). Show 5 markets or fewer. Show `estimated_paid_traffic_cost` next to `etv`: a market with much traffic but a low paid-traffic value can be less important than a market with less traffic.
-4. Add a passing market in a different language only if the site has pages in that language. Signs: an `hreflang` link, a language folder or subdomain, or `<html lang>` of that language. A language without pages is not a market. Tell the user its share of `etv`. Tested on 2026-12-04: a US cookware shop without Spanish pages had 40% of its US `etv` in US Spanish. The cause was brand and product names that are the same in both languages.
+4. Add a passing market in a different language only if the site has pages in that language. Signs: an `hreflang` link, a language folder or subdomain, or `<html lang>` of that language. A language without pages is not a market. Tell the user its share of `etv`. Tested on 2026-12-04: a US cookware shop without Spanish pages had 40% of its US `etv` in US Spanish. The cause was brand and product names that are the same in both languages. Also check a language with a large `etv` share but few keywords: send L4 for it with `limit: 5`, ordered by `etv`. The top keywords can be the brand name as a common word of that language. Then it is not a market, also when the site has pages in that language. Tested on 2026-12-17: an app named "Planta" had 6,084 `etv` from 77 keywords in US Spanish. "Planta" is the Spanish word for "plant".
 5. A market in another country with the primary language uses the same pages. Examples: the US and India for a UK site in English, Mexico for a site in Spain. Show these markets in a separate list, also when they are below the limits of step 3. Show the share of the primary `etv`, `metrics.organic.count` and `estimated_paid_traffic_cost` of each. Show up to 3, with the most `etv` first. Do not hide them. Add one only if the user asks. Tested on 2026-12-05: a UK site had 2,043 keywords in US English and 1,497 in the UK. The US had only 8.8% of the UK `etv`. The spelling or the words can be different (es-ES and es-MX, pt-PT and pt-BR, en-GB and en-US). Then tell the user that the pages use the `spelling` of `brand-voice.md`. Offer a separate keyword run for that market only on request.
 6. Keep each market that the user named in the questionnaire, also when it is below these limits. Mark it `primary: false` and tell the user its share of `etv`. Only the primary market gets keyword and SERP work in a cycle.
 7. If the primary market has fewer than 300 keywords, the site is small. Then show each market with 30% or more of the primary `etv` and 20 or more ranked keywords to the user, and ask. Use the language rule of step 4.
@@ -56,6 +56,8 @@ Cost: a fixed part for the call and a part for each market (row).
 ```
 
 Keep from `metrics.organic`: `etv` (estimated monthly visits), `count` (ranked keywords), `pos_1`, `pos_2_3`, `pos_4_10`, `pos_11_20`, `is_new`, `is_up`, `is_down`, `is_lost`, `estimated_paid_traffic_cost`.
+
+For paid search, keep `metrics.paid.count` (paid keywords) and `metrics.paid.etv`. AI mode can hide the `paid` block when it is 0; full mode returned `count: 0` (tested on 2026-12-15).
 
 ## L3. Find organic competitors
 
@@ -170,6 +172,7 @@ Map the fields to `keywords.csv`:
 
 Monthly searches (season). `keyword_data.keyword_info.monthly_searches` has the searches of each month. The documentation says "as available for the past twelve months" (checked on 2026-12-07). But a response can have many more months. Tested on 2026-12-07: L10 in full mode gave 92 months (March 2019 to October 2026) for "testimonial widget", newest first. In round 10, it gave 96 months (November 2018 to October 2026) for 50 of 50 keywords. The newest month was October 2026, not November. L4 (AI mode) and L5 (full mode) gave exactly 12 months (tested on 2026-12-07). So only L10 gives the 24 months for the trend check. In full mode it is a list of `year`, `month` and `search_volume`. In AI mode it is an object with pairs such as `"2026-01": 450000` (measured on 2026-12-04 in L4 and L5 responses). Do these steps:
 1. Sort the entries by year and month. Do not trust the order of the response.
+1a. Find the months without data. The history can have gaps: a month with 0 when the keyword has searches in other months. Tested on 2026-12-18 (L10, United Kingdom, full history): "private dentist" had 5,400 searches but 0 in each month from 2024-01 to 2025-10. "dental implants" and "teeth whitening" had no gap. A keyword without `search_volume` can have 0 in all months. Read these months as "no data", not as 0 ("Season" in `methods.md`).
 2. Use the newest 12 entries for the peak months. Keep the newest 24 entries for the trend check.
 3. Apply the peak, "no season" and "falling trend" rules of "Season" in `methods.md`.
 4. For each kept keyword, write `peak_months` to `keywords.csv` (workspace contract): the peak months (1 to 12), separated by `|`. Leave it empty when no month is a peak, when the keyword has no season, or when it falls.
@@ -383,7 +386,7 @@ Keep: `domain`, `keywords_count`, `avg_position`, `etv`, `visibility`.
 
 - `keywords` accepts up to 200 keywords. Use keywords without a brand name. Else the shops that sell the brand come first.
 - The endpoint has no `exclude_domains`. Remove the domains of `platform-domains.md` from the result yourself, or put up to 8 short lists in `filters`.
-- For a local business, add `"local_pack"` to `item_types`. Then the businesses of the local results are in the list too.
+- For a local business, do not rely on `"local_pack"` in `item_types`: the local pack rows came back as one row `www.google.com` (tested on 2026-12-16). Use M3 (`local.md`) for the local businesses.
 - Show `keywords_count` (the number of the keywords that the domain ranks for), not `intersections`.
 - Cost: a fixed part for the call and a part for each row. Tested on 2026-12-04: 12 category keywords of a shoe brand gave product competitors (on.com, llbean.com, dsw.com), when L3 gave resellers.
 

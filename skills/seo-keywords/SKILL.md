@@ -2,7 +2,7 @@
 name: seo-keywords
 description: Use for keyword research, keyword clusters, the keyword-to-page map, or pages that compete for the same keyword (cannibalization). Collects the site's own keywords, with competitor keywords and seed terms as extra sources, adds volume, difficulty and intent, groups them by Google top-10 overlap and maps each group to a page. Run seo-setup first. For competitor gaps, see seo-competitors. For the page plan, see seo-content-plan.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   suite: miracle
 ---
 
@@ -20,6 +20,7 @@ This skill makes the keyword list of the site, groups the keywords into clusters
 4. If `seo/serp-queue.csv` has rows with `status: queued` or `posted`, a run did not finish. Ask the user to continue it or start a new run.
 5. Read [DataForSEO basics](references/_shared/dataforseo/basics.md) and [keyword methods](references/_shared/methods.md).
 6. Read the profile of each type in `business_types` (`references/_shared/profiles/<type>.md`). It says which keywords and pages matter most for this type of business.
+7. If `core/icp.md` or `core/jtbd.md` exists, read it with [read Core files](references/_shared/core/read-core.md). Do its reminder one time, before step 2. In a run of several skills, follow the full-run rule of that file: only the first skill that uses Core items reminds the user. The main items that this skill uses are the segments, `not_icp` and the main jobs.
 
 ## Procedure
 
@@ -40,6 +41,7 @@ For competitor rows, leave `current_rank` and `current_url` empty. They are the 
 1. For each offer or topic in `business.md`, write 1 or 2 short search terms that a customer or reader types. Examples: "serp api", "trail running shoes", "emergency plumber". Use the language and the spelling of the market. Do not use brand names or model names. They give few results.
    - Local business: also write the main term with the town of each location, for example "physio kendal". With more than 10 terms, use the sequence in "Seed terms" in [seeds and filters](references/seeds-and-filters.md).
    - Publisher: write the question forms that readers type ("what to see in <place>"), not only the topic name.
+   - Core seed terms: if `core/icp.md` or `core/jtbd.md` exists, write up to 3 more terms from the customer words. They come in addition to the limit of 10 terms. Use "Core seed terms" in [seeds and filters](references/seeds-and-filters.md). Write `source: labs_core` for their rows.
 2. Send each term to `keyword_suggestions/live` (recipe L5), `limit: 50`. Keep `limit: 50` also when the responses come inline: fewer rows miss keywords. Use 10 terms or fewer. The responses can come inline (17 to 40 KB each in a test on 2026-12-05). If they do and your tool can start sub-agents, give the L5 calls to one sub-agent. It writes only the kept fields of each row to a TSV file in `cache/`.
    - Never type a row by hand, also not in a sub-agent. A sub-agent saves the text of each response to a file and makes the TSV from that file with a script (`jq` or Node.js). If a response went to a file, read it with a script yourself. Tell the sub-agent this rule in its prompt. Tested on 2026-12-07: a sub-agent typed 40 rows of inline responses by hand. Typed rows can have wrong numbers.
 3. If step 2 gives fewer than 50 new keywords, also send the terms to `keyword_ideas/live` (recipe L5), `limit: 100`. Read the first 20 rows. If fewer than half are about the offers, do not keep the rows. Keyword Ideas uses the product categories of the seeds, and it can return a different topic.
@@ -55,6 +57,7 @@ Follow [keyword methods](references/_shared/methods.md) and [seeds and filters](
 1. Remove duplicates (also word forms, accents and synonym groups), keywords in a different language, and brand terms of other companies. Keep the exceptions of filter 3: comparison, integration, platform terms and the brands in `partner_brands`.
    - Duplicates and Google Ads groups: the same volume and CPC alone never make a group. Rows are one group only when they also have the same monthly values. They must also be forms of one search (the same words, or the same `core_keyword`). See "Google Ads groups" in [seeds and filters](references/seeds-and-filters.md). Keep one row with the sequence of filter 1 in [keyword methods](references/_shared/methods.md). The form with the site's best rank comes before a seed term. Copy the best `current_rank` and `current_url` of the group to the kept row. Write the other rows to `keywords.csv` with `status: rejected` and the note `same Google Ads group` (or `duplicate of <kept keyword>`). See "Estimated search value and filters" in [seeds and filters](references/seeds-and-filters.md).
 2. Remove keywords for products or services that the business does not sell. Ask one time about adjacent products. See "Adjacent products" in [seeds and filters](references/seeds-and-filters.md).
+   - If `core/icp.md` has `not_icp` groups, show the keywords that match them in the same question. Use "Not the customer" in [seeds and filters](references/seeds-and-filters.md). Reject only the keywords that the user confirms.
 3. Add missing difficulty with recipe L7 and missing intent with recipe L6. Follow "Fill the gaps": most L4 and L5 rows without difficulty also get no value from L7.
    - Local business: check the town names first (see "Town names that other places share"). Then get the local volume of all kept keywords, also of the keywords with a town name. Do the duplicate filter again with the local values. See "Local businesses" in [seeds and filters](references/seeds-and-filters.md).
 4. Calculate `est_value` with "Estimated search value" in [keyword methods](references/_shared/methods.md). Show the 30 keywords with the highest value to the user. Tell the user that the volume of a keyword with a town name is the local volume. Ask which keywords are not about the business. Write them to `keywords.csv` with `status: rejected`. They do not go to the SERP batches, and the other skills skip them.
@@ -72,7 +75,7 @@ Write the list to `seo/keywords.csv`.
 
 ### Step 4. Check the cost
 
-1. Count the calls of steps 1 to 3 and the SERP tasks. Use the table in [seeds and filters](references/seeds-and-filters.md). The SERP batch is 1 task for each keyword, and it is the largest part of the cost. The Labs calls grow with the number of competitors and seed terms, and with the extra calls of Step 3.6. The comparison call (`b2b_saas`, `app`) adds 1 call. A local business adds 1 K1 call for each town in the local volume step (maximum 3 towns). Each county or city fallback adds 1 call. K1 local volume is expensive for each call.
+1. Count the calls of steps 1 to 3 and the SERP tasks. Use the table in [seeds and filters](references/seeds-and-filters.md). The SERP batch is 1 task for each keyword, and it is the largest part of the cost. The Labs calls grow with the number of competitors and seed terms, and with the extra calls of Step 3.6. The comparison call (`b2b_saas`, `app`) adds 1 call. The Core candidates add 1 L10 call. A local business adds 1 K1 call for each town in the local volume step (maximum 3 towns). Each county or city fallback adds 1 call. K1 local volume is expensive for each call.
 2. Multiply the counts by the current prices in [costs](references/_shared/dataforseo/costs.md). Each SERP task costs 2 times the base `serp.task_post` price, because the spam check is on by default (see "Base prices only" in costs.md). The SERP batch is a large spend. Before a large batch, follow "Spend approval" in [costs](references/_shared/dataforseo/costs.md): show the estimate and wait for approval.
 
 ### Step 5. Get the top 10 results for each keyword
@@ -102,7 +105,7 @@ For a local business, send the SERP tasks for the town, not for the country. See
    - `--local` and `--towns`: give both when `business_types` has `local`. `--local` turns off the head-term sign (local volumes are small). `--towns` gives the town names of the service area. The script ignores them when it compares the words of a Google Ads group. It always ignores the English "near me" words. Give the forms of other languages with `--towns` too.
    - `--info-max-cpc`: the median `cpc` of the offer keywords (active rows about an offer, intent commercial or transactional, `cpc` above 0). Give it when 5 or more such rows exist. Not for a publisher. An informational keyword then uses the lower of its `cpc` and this value ("Value of one visit" in methods.md).
    - `--synonyms`: a file in `cache/`. Each line is one group of words with the same meaning, separated by commas, in the language of the site. Examples: "gift, present, hamper"; "baby, new parent"; "alternative, alternatives, competitors, vs". The page check of `--site-urls` uses them. Write the groups from the offers, the category names and the menu of the site. See "Page check" in [clusters](references/clusters.md).
-   - `--brand`: a brand cluster whose best own page is the home page (rank 1 to 3) gets `exists` and `keep`. The other own pages are sitelinks. Also give the own other brands of the section "Own other sites" in `business.md` (for example a brand that the business bought).
+   - `--brand`: a brand cluster whose best own page is the home page (rank 1 to 3) gets `exists` and `keep`. The other own pages are sitelinks. Also give the brands of `own_other_sites` in `business.md` (for example a brand that the business bought). Older files have them in the body, section "Own other sites".
    - `--site-urls`: always give it when you have the sitemap URLs (from `seo-setup` or `seo-audit`) or the crawl pages. Save the sitemap URLs to `cache/` as a list with one URL on each line. For each `missing` cluster, the script writes the best own page whose slug, title or H1 has all words of a cluster keyword to `probable_url`. It is a mark for the page check, not a decision.
 
    Read these summary fields: `new_page_head_terms` and `other_type_serps` (clusters that get position 11 to 20), `equal_volume_cpc_rows_counted_once` and `not_processed_keywords`. Also read `missing_with_own_url`, `probable_pages`, `kept_decisions` and `decisions_to_check`. Do the page check first for the clusters in `missing_with_own_url` and `probable_pages`. The site has a page for them below position 20, or a page with the same words in the slug. If that page is live and has the same intent, set `exists` and `optimize`, not `create`.
@@ -131,7 +134,7 @@ Do not change the site. `seo-fix` makes the changes after the user approves them
 ### Step 8. Report
 
 1. Show the user a summary in 10 lines or fewer: number of keywords, clusters, missing pages, cannibalized clusters, top 5 clusters by value. Call the value "estimated search value", not income. Say in one sentence how it is calculated.
-2. Write `reports/YYYY-MM-DD-keywords.md` with the top 20 clusters and all cannibalization cases.
+2. Write `reports/YYYY-MM-DD-keywords.md` with the top 20 clusters and all cannibalization cases. If you read Core files, add the report line of [read Core files](references/_shared/core/read-core.md) and the count of `labs_core` rows that stayed.
 3. Recommend the next skill: `seo-content-plan` for missing pages, or `seo-fix` for cannibalization.
 
 ## Data recipes

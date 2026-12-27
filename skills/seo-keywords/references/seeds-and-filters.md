@@ -61,6 +61,36 @@ Do this only when `business_types` has `b2b_saas` or `app`, and the site has int
 - Use 10 seed terms or fewer. If you have more, use this sequence: the main service without a town, the main service with each town (local only), the other offers.
 - The main category term of each offer must be in the list. Examples: "testimonial software" for a testimonial tool, "christmas hampers" for a hamper shop. `keyword_suggestions` does not always return the seed term itself. After Step 2, look for each seed term in the rows. Send the missing seed terms to L10 (in the comparison call of `b2b_saas` and `app`, or in one call). If a main term has no data, tell the user and ask for the words that customers use (Miracle SEO rule). In a test on 2026-12-07, the list of a testimonial tool had no row for "testimonial software".
 
+### Core seed terms
+
+The Miracle Core skills write `core/icp.md` and `core/jtbd.md`. Read them with [read Core files](_shared/core/read-core.md). They have the words of the customers. These words can find searches that the offer names do not find (Miracle SEO rule).
+
+1. Take the segments with priority 1 to 3 and the main job of each one. Skip `outdated` items.
+2. Read `words` of each segment, and `situation`, `forces.push`, `forces.anxiety` and `desired_outcomes` of each job.
+3. Write up to 6 candidate terms in the market language, 1 to 4 words each. Prefer a thing in a situation, a trigger or a question: "kitchen too small", "zero hours holiday", "tekst condoleancekaart". Do not use a feeling alone ("relax after work"). Customers say feelings, but they seldom search them (Miracle SEO rule).
+4. Do not use full sentences or brand names. Do not repeat a seed term of the offers or a form of it. A term can contain an offer word when it adds a job word, for example "tekst geboortekaartje".
+5. Write 2 search forms of each candidate, for example "zero hours holiday" and "holiday pay zero hours". The short form can have no data when a longer form has many searches. In a test on 2026-12-17 (UK), "zero hours holiday" had no row and "holiday pay zero hours" had 1,600 searches.
+6. Send all forms in one L10 call (up to 12 terms). Rank each candidate by its form with the highest `keyword_info.search_volume`. Keep the 3 best candidates, and send that form of each to L5. Do not send a candidate without volume to L5. In a test on 2026-12-17 (France), "sport pour décompresser" and "sport pause déjeuner" had no volume in L10 and gave 0 rows in `keyword_suggestions`.
+7. Health triggers (an injury, a pregnancy, an illness) bring medical questions. Skip a health candidate before the L10 call when the site has no page with expert review on that topic. Filter 4 removes the medical rows of the other terms that the business cannot answer.
+8. A term from a confirmed item counts as confirmed, also when a draft item has the same words. A term only from draft items gets the note `core draft` in the report.
+9. After filter 4, count the kept rows of each term. Name each term with fewer than 5 kept rows in the report. If all terms have fewer than 5, say that the customer words and the search words are different. This is also a finding for the Miracle Core skills.
+10. Group 7 of "Keywords that always stay" in [keyword methods](_shared/methods.md) keeps the best Core rows in the keyword limit. Report the kept rows and the rows that got a place.
+
+### Not the customer
+
+`not_icp` in `core/icp.md` lists the groups that are not customers, each with its `words`. Example: students who search for free material.
+
+1. Find the kept keywords that contain a word of a `not_icp` group, or a form of that word in the market language.
+   - Also find the keywords with a sector or role word of the group name, for example "hospitality". Do not use a place word or an object word of the group name, for example "salle" (room).
+   - Also find the keywords about the object and the need of the group together, for example "spinning bike" for a group of home-bike buyers. One generic word ("shift", "scheduling") is not enough. Show these keywords in a separate line "possible match".
+   - Skip own brand terms.
+   - Skip a keyword when the matched word is part of an own offer phrase in that keyword. Example: "gratis" in "gratis proefdruk" when the shop offers a free proof. Use the offers of `business.md` and the phrases of `words_to_use`. Also use other words for an own offer, for example "cours de vélo en salle" for an indoor cycling class.
+   - Do not skip a keyword only because it also has a category word. Example: "gratis verjaardagskaart via whatsapp" stays a match, although "verjaardagskaart" is a word to use.
+   - Mark a match of a one-word item (for example "free" or "gratis") as `one-word match`. The user then checks the meaning.
+2. Show the matches to the user with the group name and the reason, maximum 20 keywords, highest volume first. If more match, add one line for each group with the count and 3 examples. The user can confirm a full group. Ask in the question of "Adjacent products".
+3. Write the keywords that the user confirms to `keywords.csv` with `status: rejected` and the note `not_icp: <group>`.
+4. Keep the keywords that the user does not confirm. A `draft` group never rejects a keyword without the user's answer.
+
 ### Partner brands
 
 `partner_brands` in `business.md` lists the brands that a multi-brand shop sells and the brands that a publisher writes about or links to. Filter 3 keeps their brand, product and model keywords. If the field is empty for a multi-brand shop, read the brand list from the brand pages of the site. Examples: the `product_brand` sitemap on WooCommerce, a `/brands/` page, the `vendor` values of a Shopify shop (see question 2 in the `seo-setup` questionnaire). Show it to the user to confirm. Write it to `partner_brands`.
@@ -136,7 +166,7 @@ These rules are only for `seo-keywords`:
 
 - Filter 1 joins a Google Ads group only with the rule in "Google Ads groups" below.
 - Filter 3 keeps the brands in `partner_brands` (see "Partner brands"). Filter 4 asks about adjacent products (see "Adjacent products").
-- Own other brands: the section "Own other sites" of `business.md` can name brands that the business bought. Their names are own brand terms, not brands of a different company. Filter 3 keeps them. Give them to `cluster.mjs` with `--brand`.
+- Own other brands: `own_other_sites` in `business.md` (in older files, the body section "Own other sites") can name brands that the business bought. Their names are own brand terms, not brands of a different company. Filter 3 keeps them. Give them to `cluster.mjs` with `--brand`.
 - A keyword with `status: rejected` in `keywords.csv` stays rejected in the next run. Do not add it again, and do not add its word forms. Exception: a row with the note `same Google Ads group` or `duplicate of <keyword>` is a duplicate, not a "not about the business" decision. Its kept form stays `active`.
 - Write each row that filter 1 removes to `keywords.csv` with `status: rejected` and the note (`same Google Ads group`, or `duplicate of <kept keyword>`). Do not leave it out of the file. Else `seo-competitors` finds it again as a gap (tested on 2026-12-07: "online form creator" came back as a quick win).
 - Filter 5 (volume less than 10): if fewer than 50 keywords are left, send L4 and L5 again with `search_volume > 0`.

@@ -6,19 +6,20 @@
 
 ## Basis of rules
 
-Each SEO rule in the skills has a basis. The basis tells the user how strong the rule is. All skills use these 3 labels:
+Each rule in the skills has a basis. The basis tells the user how strong the rule is. All skills use these 4 labels:
 
 | Label | Meaning | How a skill shows it |
 |---|---|---|
 | `google` | An official Google source says it (see the list below). | No mark is necessary. In a report, you can name the source. |
+| `vendor` | An official page of another AI or search platform says it: OpenAI, Anthropic, Perplexity or Microsoft (see the list below). | Name the platform, for example "(OpenAI)". |
 | `practice` | Common SEO practice. Many experts use it, but Google does not say it. | In prose, write "(common practice)" after the rule. |
-| `miracle` | Our own assumption: a score, a threshold, a weight or a default that we selected. | In prose, write "(Miracle SEO rule)" after the rule. |
+| `miracle` | Our own assumption: a score, a threshold, a weight or a default that we selected. | In prose, write "(Miracle <direction> rule)" after the rule, for example "(Miracle SEO rule)" or "(Miracle GEO rule)". |
 
 Use the labels in this way:
-- In a rule table, add a `Basis` column with one of the 3 labels.
+- In a rule table, add a `Basis` column with one of the 4 labels.
 - Do not add a label to procedural steps: API calls, file writes, cost checks and approval gates.
 - A rule with 2 parts can have 2 labels, for example "google + miracle" (Google gives the metric, Miracle SEO selects the severity).
-- In a client report, never show a `practice` or `miracle` rule as a Google rule. Do not write "Google says" or "Google requires" for these rules.
+- In a client report, never show a `practice` or `miracle` rule as a Google rule. Do not write "Google says" or "Google requires" for these rules. Never show a `vendor` rule as a Google rule, or a rule of one platform as a rule of another platform.
 - No skill promises a ranking. Google says that no one can guarantee a first place in its results.
 - When a Google page changes, update the rule and the date in the list below.
 
@@ -47,6 +48,20 @@ Agents of this repository read these pages on 2026-12-07. Write a new Google fac
 | About Search Console (queries, clicks, indexing problems, alerts for spam and security issues) | `https://support.google.com/webmasters/answer/9128668` |
 | Merchant Center free listings (products on Google at no cost, product data feed) | `https://support.google.com/merchants/answer/9199328` |
 | Merchant listing structured data (`Product` with `Offer`; `shippingDetails` and `hasMerchantReturnPolicy` are recommended; Merchant Center settings come before the markup) | `https://developers.google.com/search/docs/appearance/structured-data/merchant-listing` |
+| Generative AI controls (`nosnippet`, `max-snippet`, `data-nosnippet`, `noindex`, Search Console setting; `Google-Extended` does not control AI Overviews) | `https://developers.google.com/search/docs/fundamentals/gen-ai-controls` |
+| `Google-Extended` token (training and grounding outside Search; no effect on Search) | `https://developers.google.com/crawling/docs/google-extended` |
+| Generative AI performance report in Search Console (AI Overviews and AI Mode) | `https://support.google.com/webmasters/answer/16984139` |
+
+Official pages of other platforms (label `vendor`), read on 2026-12-15. The facts are in `geo/platform-rules.md`.
+
+| Platform | Source |
+|---|---|
+| OpenAI crawlers (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`) | `https://developers.openai.com/api/docs/bots` |
+| ChatGPT search (how sites can appear) | `https://help.openai.com/en/articles/9237897-chatgpt-search` |
+| Anthropic crawlers (`ClaudeBot`, `Claude-User`, `Claude-SearchBot`) | `https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler` |
+| Perplexity crawlers (`PerplexityBot`, `Perplexity-User`) | `https://docs.perplexity.ai/guides/bots` |
+| Bing Webmaster Tools AI Performance report | `https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview` |
+| Bing AI training and grounding preferences | `https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/` |
 
 ## Estimated search value
 
@@ -207,9 +222,10 @@ Sign 5 is true when the offer share is less than 1 in 3. Say in the report the s
 Some keywords have a peak month, for example gifts before Christmas, garden products in spring or tax software before the tax date. The season rules are Miracle SEO rules.
 
 - Data: `monthly_searches` of the keyword: `keyword_info` (L10), `keyword_data.keyword_info` (L4, L5) or the K1 response. A response can have more than 12 months (see "Monthly searches" in `labs.md`). Sort the entries by year and month, and use the newest 12 only.
+- Months without data: a month with 0 is "no data", not a value, when the keyword has searches in other months. A keyword without `search_volume` has no data in all months. Leave these months out of the median and the peak test. If 3 or more of the newest 12 months have no data, write no `peak_months`. Tested on 2026-12-18 with Labs (L10) in the United Kingdom: "private dentist" had 5,400 searches but 0 in each month from 2024-01 to 2025-10.
 - Peak month: a month of these 12 with 2 times or more their median, and 30% or more of their highest month. A keyword can have more than one peak month. The main peak is the highest month. Round 10 evidence (2026-12-07): "easter hamper" had 320 searches in December and a median of approximately 115, but 22,200 in March. Without the 30% part, December was a peak, and the plan put the Easter update in December.
 - No season: a keyword with more than 4 peak months has no season. Write no `peak_months`.
-- Falling trend: when 24 or more months exist, compare each of the newest 3 months with the same month one year before. If all 3 are lower by half or more, the keyword falls. This is a trend, not a season: write no `peak_months`, and say "falling" in the report. With fewer than 24 months, say "no data for the trend". Round 10 evidence (2026-12-07): "facebook reviews widget" had peaks in November to March only because the searches fell from 210 to 50. The plan put a false season item first.
+- Falling trend: when 24 or more months exist, compare each of the newest 3 months with the same month one year before. If all 3 are lower by half or more, the keyword falls. A month without data in one of the 2 years gives no comparison. Then say "no data for the trend". This is a trend, not a season: write no `peak_months`, and say "falling" in the report. With fewer than 24 months, say "no data for the trend". Round 10 evidence (2026-12-07): "facebook reviews widget" had peaks in November to March only because the searches fell from 210 to 50. The plan put a false season item first.
 - `seo-keywords` writes the peak months of each kept keyword to `peak_months` in `keywords.csv` (workspace contract). Then the other skills need no cache and no new call.
 
 A month is a season of the site when one of these is true:
@@ -288,8 +304,9 @@ The keyword limit of `seo-keywords` (150 by default) sorts by estimated search v
 | 4 | Integration and platform terms (filter 3) | 15 | 1/10 |
 | 5 | A `local` business: local keywords (a town, a region, a postal code or "near me") with a local volume | 60 | 2/5 |
 | 6 | Brand and product terms of `partner_brands`, and of brands that a publisher writes about | 30 | 1/5 |
+| 7 | Core terms: rows with `source: labs_core` that are not brand terms (from the customer words of the Miracle Core files) | 10 | 1/15 |
 
-1. Fill the groups in the sequence of the table. Inside a group, sort by estimated search value. In group 6, take the term with the highest volume of each brand first.
+1. Fill the groups in the sequence of the table. Inside a group, sort by estimated search value. In group 6, take the term with the highest volume of each brand first. In group 7, take the best row of each Core seed term first. Then take the second best of each term, up to 3 rows of each term. Then take the other Core rows by value.
 2. A keyword in 2 groups counts once, in the first group.
 3. Stop a group at its quota. The keywords above the quota join the value sort of step 4.
 4. Fill the rest of the limit with all other keywords, by estimated search value. Unused quota goes to this step.
@@ -297,7 +314,7 @@ The keyword limit of `seo-keywords` (150 by default) sorts by estimated search v
 6. A local keyword with an empty local volume is not in group 5. It joins the value sort with value 0.
 7. Tell the user how many keywords of each group did not get a place.
 
-For another limit, multiply the share by the limit and round down. Example: for 100, the quotas are 33, 6, 13, 10, 40 and 20.
+For another limit, multiply the share by the limit and round down. Example: for 100, the quotas are 33, 6, 13, 10, 40, 20 and 6.
 
 ### Rejected keywords
 

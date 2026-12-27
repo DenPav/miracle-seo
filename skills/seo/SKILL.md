@@ -2,7 +2,7 @@
 name: seo
 description: Use when the user wants SEO done end to end, asks "what should I do next for SEO", or wants the status of their SEO work. Checks what is done in the .marketing workspace, runs the Miracle SEO skills in the correct sequence (setup, keywords, audit, competitors, content plan, report), then the approved writing and fixes, with one spend approval for the full cycle. For one task only, use the specific seo-* skill.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   suite: miracle
 ---
 
@@ -23,9 +23,9 @@ This skill runs the full SEO cycle. It reads the workspace, finds what is missin
 
 ### Step 1. Show the status and the plan
 
-1. Show the status table.
+1. Show the status table. If `.marketing/core/` exists, add one line under the table: the Core files and the count of draft main items. See [read Core files](references/_shared/core/read-core.md). Do not do the confirmation step here. The first selected skill that uses Core items does it for the main items of all selected skills.
 2. Select the steps that are missing or old. Use the sequence in [cycle](references/cycle.md).
-3. Add `seo-local` if `business_types` has `local`. If `locations` has entries but `business_types` has no `local` (an online-first shop), offer `seo-local` as an option for up to 5 locations. Do not offer it for locations that have their own website ("Own other sites" in `business.md`). Their local work belongs to the project of that website.
+3. Add `seo-local` if `business_types` has `local`. If `locations` has entries but `business_types` has no `local` (an online-first shop), offer `seo-local` as an option for up to 5 locations. Do not offer it for locations that have their own website (`own_other_sites` in `business.md` with `kind: location_site`). Their local work belongs to the project of that website.
 4. Add `seo-links` if the user asks for links, or one time each quarter (Miracle SEO rule). In the first cycle, offer it as an option.
 5. `markets` can have a second language for the same country. If the site has pages in that language, offer a second `seo-keywords` run for it. Show the other countries with the same language from the market list of `seo-setup` (keywords and value) in one line. Add one only if the user asks.
 6. Calculate the total estimated cost of the selected steps. Count the calls, tasks and crawl pages of each step (see [cycle](references/cycle.md)). Multiply them by the current prices in [costs](references/_shared/dataforseo/costs.md). The cost of `seo-local` and of local keywords changes with the number of locations.

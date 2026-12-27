@@ -1,6 +1,6 @@
 # Site style
 
-The HTML report uses the look of the user's site, so an agency can send it to the client as it is.
+The HTML report uses the look of the user's site, so an agency can send it to the client without changes.
 
 ## Find the values
 

@@ -46,7 +46,8 @@ Rules for SERP sub-agents (write them into the task text of each sub-agent):
 ]
 ```
 
-- Do not send `"resolve_poisoned_results": false`. The API uses `true` when the field is not in the request (tested on 2026-12-04, although the documentation gives `false` as the default). `true` costs 2 times the base price, but it removes spam results. With `false`, a test gave 7 results with look-alike shops for a brand keyword in the US. 100 of 100 UK results were not usable.
+- The default of `resolve_poisoned_results` is `true` (documentation page of 2026-12-26). A task without the field costs 2 times the base price. Tested on 2026-12-27: the same price as with `true`, and 2 times the price with `false`.
+- Do not send `"resolve_poisoned_results": false`. `true` costs more, but it removes spam results. With `false`, a test gave 7 results with look-alike shops for a brand keyword in the US. 100 of 100 UK results were not usable.
 - The full-mode response has each task `id` with its `tag` in `data.tag`, and the real `cost`. One task is approximately 0.8 to 1.1 KB. Write the `id` and `tag` pairs to the work list at once. Then you do not need S2. If your tool saves the response to a file, read it with `jq '.tasks[] | [.id, .data.tag]'`.
 - Some agent tools save the response in a wrapper: the file starts with `[{"type":"text","text":"`. Then use `jq '.[0].text | fromjson | .tasks[] | [.id, .data.tag]'` (tested on 2026-12-04).
 - Send 25 tasks or fewer in each call (approximately 25 to 30 KB). The response comes inline. Copy each `id` with its `data.tag` from the response text into the work list. Do not type an ID from memory. The price is for each task, so more calls do not cost more.
@@ -136,9 +137,12 @@ Keep for each item with `type: organic`: `rank_group`, `domain`, `url`, `title` 
 
 - Tested on 2026-12-05 on a task for "dentist augusta" with a city `location_name`. The result had 3 `local_pack` items with `domain`, `phone`, `cid` and `rating`. It also had 10 organic items, an AI Overview, images and People Also Ask. The response was approximately 12 to 14 KB in AI mode. S3 for the same task had only the organic items.
 - Send S5 in AI mode. With `noAiMode: true`, one response is 27 to 77 KB and comes inline (measured on 2026-12-05). In AI mode, check the row with the organic URLs (rule 5 of "Size of a SERP result and sub-agents"). AI mode removed the tag from S3 (tested on 2026-12-06).
-- The local pack rank of the site is the `rank_group` of the `local_pack` item whose `domain` is the site host (with or without `www.`). If no item has the domain, compare the `title` with the business name. If the site is not in the local pack, the rank is empty.
+- The local pack rank of the site is the `rank_group` of the `local_pack` item whose `domain` is the site host (with or without `www.`). If no item has the domain, compare the `title` with the business name (see the AI mode fact below). If the site is not in the local pack, the rank is empty.
 - `rank_group` of an organic item counts only organic items. `rank_absolute` counts all items on the page. Use `rank_group` for `site_rank`, as in S3.
-- The response has more items than S3, so it uses more agent tokens. Use S5 only for local businesses, or for keywords that need the SERP features.
+- The response has more items than S3, so it uses more agent tokens. Use S5 only for local businesses, or for keywords that need the SERP features. An example is People Also Ask for the public voice of Miracle Core.
+- A result with an AI Overview text was 25 to 35 KB in AI mode. A result with a `popular_products` item was 61 KB and went to a file (tested on 2026-12-16). Product SERPs with an AI Overview were 30 to 80 KB in AI mode (tested on 2026-12-18). Give more than 2 S5 results to a sub-agent.
+- AI mode has no `data.tag` in S5. Keep the task `id` next to the keyword.
+- In AI mode, `local_pack` items can have `domain: www.google.com`, a Google `url` and no `cid`. Tested on 2026-12-18 with a country `location_code` in Poland: all 3 items. Then find the site's place by `title`, not by `domain`.
 
 ## Check a batch for poisoned results
 

@@ -2,7 +2,7 @@
 name: seo-report
 description: Use to make the unified SEO report (one-file HTML in the client's site style, Markdown and CSV) from the audit, keywords, competitor gaps and content plan. The main problem of the business comes first, then severity. Also use for scheduled monitoring - weekly rank checks of the top keywords and a check that approved fixes are live. Run seo-setup first, then any of seo-audit, seo-keywords, seo-competitors, seo-content-plan.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   suite: miracle
 ---
 

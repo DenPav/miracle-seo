@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.1.0 (not released)
+## 0.2.0 (2026-12-27)
+
+Miracle SEO now uses the files of [Miracle Core](https://github.com/DenPav/miracle-core), if they exist in `.marketing/core/`. Without these files, all skills work as before.
+
+- `seo-setup` shows the competitors and the customer segments of Miracle Core. You confirm them, and do not type them again.
+- `seo-keywords` adds up to 3 seed terms from the words of your customers. It shows the keywords of groups that are not your customers, and rejects only the ones that you confirm.
+- `seo-write` uses the jobs, the questions, the words and the proven claims of your customers. Search intent stays first. Before a new page, it looks for an own page about the same keyword.
+- A skill that uses draft Core items reminds you to confirm them.
+- New field `own_other_sites` in `business.md` for your other sites and brands. `seo-setup` moves the old body section "Own other sites" to this field.
+- `seo-local` finds review replies with `has_owner_answer`.
+- The spam check of Google results is on by default in DataForSEO, and it doubles the task price. The recipe says this now (tested on 2026-12-27).
+- Workspace contract 1.19.0.
+
+## 0.1.0 (2026-12-14)
 
 - Add the workspace contract (`.marketing/` folder, version 1.8.0), the authoring rules and the check scripts.
 - Add 12 skills: `seo`, `seo-setup`, `seo-keywords`, `seo-audit`, `seo-competitors`, `seo-content-plan`, `seo-report`, `seo-write`, `seo-fix`, `seo-pages`, `seo-links`, `seo-local`.
@@ -9,7 +22,7 @@
 - Add business-type profiles: e-commerce, B2B and SaaS, local, app, publisher.
 - Add the scripts `cluster.mjs` (keyword clusters by SERP overlap) and `grid.mjs` (Google Maps grid points).
 - Add install manifests for Claude Code, Codex, Cursor and Gemini CLI.
-- Apply the fixes from a full-cycle test on dataforseo.com on 2026-12-04. The real cost of the test was USD 1.28. Main changes:
+- Apply the fixes from a full-cycle test on dataforseo.com on 2026-12-04. Main changes:
   - Recipe L1 gets all markets.
   - On-Page filters for 4 checks have no `checks.` prefix.
   - `seo-fix` has a preview mode when the CMS has no write method.
@@ -18,7 +31,7 @@
   - The content plan score has a relevance factor.
   - Keyword research uses 150 keywords by default.
   - Smaller calls for agent tools without a shell.
-- Apply the fixes from a second full-cycle test on dataforseo.com on 2026-12-04. The real cost of the test was USD 1.25. Main changes:
+- Apply the fixes from a second full-cycle test on dataforseo.com on 2026-12-04. Main changes:
   - SERP tasks send `"resolve_poisoned_results": false`. Without it, the API used `true`, and each Google organic task cost 2 times more.
   - SERP task IDs come from the `task_post` response, so the agent does not copy them from `tasks_ready`.
   - New keywords come from `keyword_suggestions` with short offer terms. `keyword_ideas` is a second option with a topic check.
@@ -28,7 +41,7 @@
   - The language filter does not trust the language flag alone. Competitor brand terms are removed for all intents, except comparison terms.
   - `cluster.mjs` uses the live SERP URL before the Labs URL, keeps the `www.` form of URLs, and gives the rank of the primary keyword.
 - Apply the fixes from 8 scenario tests on 2026-12-04. The tests used 7 live sites on 5 CMSs and one synthetic test set. The sites were e-commerce, local (1 and 5 locations), German B2B SaaS, publisher, app and a Ukrainian shop. Main changes:
-  - SERP tasks keep the default spam check (`resolve_poisoned_results`). The earlier `false` value gave poisoned results: look-alike shops, feed and page-2 URLs, and fewer than 8 results. A Google organic task costs USD 0.0012. A new check and `cluster.mjs` stop before clusters are made from such results.
+  - SERP tasks keep the default spam check (`resolve_poisoned_results`). The earlier `false` value gave poisoned results: look-alike shops, feed and page-2 URLs, and fewer than 8 results. A new check and `cluster.mjs` stop before clusters are made from such results.
   - Workspace contract 1.9.0: one `run_id` form (`<kind>-<domain-slug>-<YYYYMMDDTHHMM>`) and the page types `review`, `deals` and `news`. Also a `status` column in `local-grid.csv`, location IDs and coordinates, `app_stores`, `language_paths`, and `address` and `spelling` in the brand voice.
   - Reports show money in the user's currency next to USD, with a rate from the user or a web search. CSV files stay in USD.
   - New shared file `methods.md`: one copy of the keyword filters and the estimated value rules for `seo-keywords`, `seo-competitors` and `seo-content-plan`. A publisher uses a maximum CPC of 2.00 (`cluster.mjs --max-cpc`).
@@ -37,7 +50,7 @@
   - `seo-audit` sets the crawl limit from the sitemap size, because DataForSEO charges the full `max_crawl_pages`.
   - `cluster.mjs` keeps the cluster IDs and decisions of an earlier run. It counts all own URLs in the top 10 and accepts `--lang-prefixes`.
   - `seo-pages` writes a page package when the CMS has no create method. Image method `own` for product and app images.
-  - One set of cost estimates: `seo-keywords` USD 0.44 for 150 keywords (up to 0.75), a full cycle approximately USD 1.30.
+  - One set of cost estimates for all skills.
 - Apply the fixes from 7 verification tests on 2026-12-04 and 2026-12-05. The sites were a US Shopify shop, a dental practice with 3 offices, a Spanish travel blog and a US SaaS site. Also a Squarespace studio, a Polish WooCommerce shop and dataforseo.com. Main changes:
   - New value model in `methods.md` ("Estimated search value"). It uses local volume for local businesses and a click rate by expected position (0.15, 0.04, 0.01). Publishers use the RPM (default USD 10 or USD 3, stated in the report). A cap stops values above the search value of the full site. Values above the cap show as "more than <cap>". Reports say "estimated search value", never income.
   - `cluster.mjs` uses this model (`--rpm`, `--cap`). It ignores an old Labs rank 1 to 10 that the live SERP does not show. It keeps the brand cluster (`--brand`) and skips rejected keywords.
@@ -47,7 +60,7 @@
   - The poisoned-SERP check uses only the signals of each row. Many one-keyword clusters are normal.
   - `seo-audit`: site checks by hand when the crawl summary has none, and pages not checked from the sitemap count. Also `custom_robots_txt` for parameter copies, and the language redirect check.
   - New CMS guides `squarespace.md` and `other.md`. All skills that read a CMS guide fall back to `other.md`.
-  - Local: K1 with `noAiMode: true` and a county or city fallback, the local pack rank (S5) and review issues. The report top 5 has one local action. `seo-local` costs USD 0.07 for 1 location.
+  - Local: K1 with `noAiMode: true` and a county or city fallback, the local pack rank (S5) and review issues. The report top 5 has one local action.
   - Recipe fixes: L12 without `order_by`, and SERP batches of 100 with a last call of 25 tasks or fewer. L1 adds a language market only when the site has pages in it.
   - Report top 5 always has 5 actions, and severe problems come before text problems. A B2B plan has one comparison item each month.
   - Measured agent token ranges (SERP 6,000 to 9,500 for each keyword, grid 4,000 to 15,000 for each point) are shown before big batches.

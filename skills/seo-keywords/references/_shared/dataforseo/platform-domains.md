@@ -12,11 +12,14 @@ Send these domains in `exclude_domains` when you look for competitors (recipe L3
 4. Add the user's own other sites, for example country shops (`allbirds.co.uk` for `allbirds.com`) and old brand domains. Ask the user for them.
 5. Do not add a group that has the user's real competitors:
    - For a `publisher`, do not add "Media and publishers". Other media sites are its competitors. Ask the user which ones to keep.
-   - For an `app`, do not add "App stores" to the competitor list. The store listing of the app is the user's own result. Other apps are competitors.
+   - For an `app`, add the group "App stores and app links" to `exclude_domains`, as for other businesses. The store listing of the app is the user's own result, not a competitor. Other apps are competitors.
 6. Some domains of the list can be real competitors. Ask the user about them, and keep each domain that the user names (common practice):
    - a platform on which the user sells;
    - a large retailer or department store that sells its own products of the user's type under its own name. Example: own-label hampers for a hamper shop;
-   - review platforms and software directories (`trustpilot.com`, `g2.com`) when the user sells review, testimonial or survey software.
+   - review platforms and software directories (`trustpilot.com`, `g2.com`) when the user sells review, testimonial or survey software;
+   - B2B marketplaces (`faire.com`, `ankorstore.com`) for a business that sells to shops. They are channel rivals. Show them to the user.
+   - chains of clinics or services in the list (for example a dental chain or an insurer with clinics) for a business of the same trade;
+   - retailers that sell the same products as the user (for example drugstores for a cosmetics brand). Show them as a separate group.
 7. If L3 still returns a site that is not a competitor, add it in the run and tell the user. Large local marketplaces, price-comparison sites, classifieds and directories of the market are not competitors.
 
 National franchises (for example `rotorooter.com`) are competitors of a local business only where they have a local office. Ask the user.
@@ -59,6 +62,12 @@ Software review media and comparison sites (not competitors of a software busine
  "producthunt.com", "alternativeto.net", "saashub.com"]
 ```
 
+Large software and web platforms. They rank for the guides and templates of many fields. When the business sells the same kind of tool, ask the user:
+
+```json
+["canva.com", "adobe.com", "ibm.com", "ionos.com"]
+```
+
 Integration and automation platforms (they rank for "<app> + <app>" terms of all software):
 
 ```json
@@ -82,7 +91,8 @@ Media and publishers (not for a `publisher`):
 Local directories and maps (global brands):
 
 ```json
-["yelp.com", "tripadvisor.com", "mapquest.com", "foursquare.com"]
+["yelp.com", "tripadvisor.com", "mapquest.com", "foursquare.com", "local.yahoo.com", "vagaro.com", "massagebook.com",
+ "birdeye.com", "npiprofile.com"]
 ```
 
 App stores and app links (not as competitors for an `app`; see step 5):
@@ -92,6 +102,31 @@ App stores and app links (not as competitors for an `app`; see step 5):
 ```
 
 ## By market
+
+France, directories, booking and fitness platforms, media:
+
+```json
+["pagesjaunes.fr", "leboncoin.fr", "mappy.com", "classpass.fr", "gymlib.com", "urbansportsclub.com", "sortiraparis.com",
+ "timeout.fr", "lefigaro.fr", "leparisien.fr", "doctolib.fr", "tripadvisor.fr", "yelp.fr"]
+```
+
+France, government, hosting and marketing media (not for a `publisher` about marketing):
+
+```json
+["francenum.gouv.fr", "ionos.fr", "blogdumoderateur.com", "codeur.com", "lafabriquedunet.fr"]
+```
+
+Netherlands, marketplaces, price comparison, classifieds and directories:
+
+```json
+["bol.com", "marktplaats.nl", "amazon.nl", "beslist.nl", "kieskeurig.nl", "tweakers.net", "goudengids.nl", "telefoonboek.nl", "nl.wikipedia.org"]
+```
+
+Italy, marketplaces, price comparison and directories:
+
+```json
+["amazon.it", "ebay.it", "subito.it", "trovaprezzi.it", "idealo.it", "kijiji.it", "paginegialle.it", "manomano.it", "eprice.it"]
+```
 
 United States, local services and home services (directories, review and referral sites, and retailers):
 
@@ -108,7 +143,8 @@ United States, kitchen, home and department-store retailers. They are not compet
 
 ```json
 ["williams-sonoma.com", "surlatable.com", "crateandbarrel.com", "wayfair.com", "costco.com", "kohls.com",
- "macys.com", "bedbathandbeyond.com", "potterybarn.com", "westelm.com", "overstock.com", "samsclub.com"]
+ "macys.com", "bedbathandbeyond.com", "potterybarn.com", "westelm.com", "overstock.com", "samsclub.com",
+ "ikea.com", "livingspaces.com", "ashleyfurniture.com", "allmodern.com", "mattressfirm.com", "slumberland.com"]
 ```
 
 United States, pets and veterinary: directories, insurers, chains, retailers and associations (for a vet clinic or a pet business):
@@ -137,9 +173,21 @@ United Kingdom, media, retailers, directories, health, government and HR advice:
  "bbc.co.uk", "dailymail.co.uk", "thesun.co.uk", "mirror.co.uk", "independent.co.uk", "theguardian.com",
  "express.co.uk", "telegraph.co.uk", "mumsnet.com", "which.co.uk", "moneysavingexpert.com", "gov.uk",
  "tesco.com", "sainsburys.co.uk", "argos.co.uk", "johnlewis.com", "yell.com", "cylex-uk.co.uk", "thomsonlocal.com",
- "nhs.uk", "csp.org.uk", "doctify.com", "whatclinic.com", "treatwell.co.uk", "fresha.com", "bupa.co.uk",
- "nuffieldhealth.com"]
+ "nhs.uk", "cqc.org.uk", "csp.org.uk", "doctify.com", "whatclinic.com", "treatwell.co.uk", "fresha.com", "bupa.co.uk",
+ "nuffieldhealth.com", "tuc.org.uk", "thesalarycalculator.co.uk", "omnicalculator.com"]
 ```
+
+`bupa.co.uk` (Bupa Dental Care) and `nuffieldhealth.com` run clinics. For a dental, physio or health clinic in the United Kingdom, remove them from the list. Ask the user if they are competitors (step 6). Tested on 2026-12-17: for a dental group in London, `bupa.co.uk` had the most shared keywords (161).
+
+Ireland, marketplaces, directories, media, government and tourism:
+
+```json
+["donedeal.ie", "adverts.ie", "goldenpages.ie", "amazon.ie", "amazon.co.uk", "ebay.ie", "independent.ie",
+ "irishtimes.com", "rte.ie", "thejournal.ie", "irishexaminer.com", "tripadvisor.ie", "gov.ie",
+ "citizensinformation.ie", "discoverireland.ie", "visitdublin.com", "ireland.com"]
+```
+
+For a tourism business in Ireland, ask before you remove the tourism sites.
 
 Germany, Austria and Switzerland, government, law, unions, marketplaces, price comparison, recipe portals and software directories:
 
@@ -150,6 +198,15 @@ Germany, Austria and Switzerland, government, law, unions, marketplaces, price c
  "amazon.de", "ebay.de", "kaufland.de", "zalando.de", "galaxus.de", "mediamarkt.de", "billiger.de", "geizhals.de",
  "ladenzeile.de", "chefkoch.de", "vivino.com", "de.wikipedia.org"]
 ```
+
+Germany, health insurers, legal portals and finance advice (they rank for the rules and benefits of many fields):
+
+```json
+["tk.de", "aok.de", "barmer.de", "dak.de", "arbeitsrechte.de", "juraforum.de", "anwalt.de",
+ "arbeitsvertrag.org", "finanztip.de"]
+```
+
+For an insurer, a law firm or a legal portal, these domains can be competitors. Ask the user.
 
 Supermarket chains (for example `rewe.de`, `edeka.de`, `lidl.de`, `aldi-sued.de`) are not competitors of a specialist shop. They are also not on the list, because they can be competitors of a general food shop. Ask the user. Tested on 2026-12-05: for a German delicatessen, the first rows of L3 were rewe.de, chefkoch.de and kaufland.de.
 
@@ -168,6 +225,12 @@ Poland, marketplaces, price comparison, classifieds and directories:
  "pl.wikipedia.org", "pl.pinterest.com"]
 ```
 
+Poland, drugstore and beauty chains. They sell many brands. For a brand of cosmetics, fragrance or household products, they sell the same products. Show them apart, and ask the user if they are competitors (step 6):
+
+```json
+["rossmann.pl", "hebe.pl", "superpharm.pl", "dm.pl", "notino.pl", "douglas.pl", "sephora.pl"]
+```
+
 Spain, marketplaces, travel, booking and directories:
 
 ```json
@@ -176,6 +239,15 @@ Spain, marketplaces, travel, booking and directories:
  "expedia.es", "hoteles.com", "skyscanner.es", "civitatis.com", "getyourguide.com", "viator.com", "thefork.es",
  "spain.info", "rumbo.es", "edreams.es"]
 ```
+
+Spain, government, public consumer offices, dictionaries and company data:
+
+```json
+["boe.es", "rae.es", "dle.rae.es", "wordreference.com", "einforma.com", "comunidad.madrid", "madrid.es",
+ "sede.madrid.es", "gencat.cat", "juntadeandalucia.es", "consumoresponde.es", "administracion.gob.es", "europa.eu"]
+```
+
+Spanish public bodies use many domain forms. In L12, add `not_like` filters on `domain` for `%gob.es%`, `%.gva.es%`, `%euskadi.eus%`, `%.gal%` and `%.cat%`. First check that no real competitor has these endings. Tested on 2026-12-17: `%gob.es%` alone left 12 public sites in 20 rows.
 
 For a travel `publisher`, the booking and tour sites are often its affiliate partners. They are not competitors. Remove them, and keep them in the list of partner brands.
 

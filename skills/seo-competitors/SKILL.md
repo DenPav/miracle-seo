@@ -2,7 +2,7 @@
 name: seo-competitors
 description: Use to compare the site with its search competitors - keywords they rank for and the site does not, page types they have and the site lacks, AI Overview citations and featured snippets they win, and quick wins where a competitor is just above the site. Writes the gaps for the content plan. Run seo-setup first. For the site's own keywords, see seo-keywords. For backlinks of competitors, see seo-links.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   suite: miracle
 ---
 
@@ -52,7 +52,7 @@ Follow [gap recipes](references/gap-recipes.md) for each competitor:
 1. Remove brand terms of other companies, keywords in other languages and keywords for products that the business does not sell. Use the filters in [keyword methods](references/_shared/methods.md). Filter 3 keeps the brands in `partner_brands`. For filter 4, use the product categories of a broad business. The adjacent product categories that the user did not accept in `seo-keywords` have `status: rejected` in `keywords.csv`.
    - Remove the keywords with `status: rejected` in `keywords.csv`, and their word forms. The user already said that they are not about the business. Some rejected rows have the note `same Google Ads group` or `duplicate of <keyword>`. They are duplicates of a kept keyword. Remove these gaps too: the kept keyword covers them.
    - Also remove a gap that is one Google Ads group with a keyword of `keywords.csv`. Signs: the same `search_volume`, `cpc` and monthly values. Also a form of the same search: the same words, or the same `core_keyword` (filter 1 in [keyword methods](references/_shared/methods.md)). The same numbers alone are not a sign: different searches can have the same numbers. Tested on 2026-12-07: "online form creator" came back as a quick win, but L10 gives it the `core_keyword` "online form builder", a kept keyword.
-   - Remove the brand terms of the own other brands ("Own other sites" in `business.md`, for example a brand that the user bought). They are not gaps. If the site has no page that answers them, tell the user in the report.
+   - Remove the brand terms of the own other brands, for example a brand that the user bought. They are in `own_other_sites` in `business.md` (in older files, the body section "Own other sites"). They are not gaps. If the site has no page that answers them, tell the user in the report.
    - Do not show keywords with `status: not_processed` in `keywords.csv` as gaps. They are real keywords that the keyword limit cut. They are already in the keyword list, and `seo-content-plan` can use them.
 2. Remove keyword gaps and quick wins that are already in `keyword-map.csv` (any action), or that are a word-form variant of a keyword in the map. Also remove a gap when `serp-queue.csv` has a `site_rank` for the keyword. Write the `cluster_id` in the report instead. `seo-content-plan` already has these keywords from the map.
 3. Calculate `est_value` with "Estimated search value" in [keyword methods](references/_shared/methods.md). A gap is a new page, so use the click rate for a new page. A quick win uses the click rate of its expected position.

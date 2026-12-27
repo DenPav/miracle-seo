@@ -25,6 +25,9 @@ What this page gives that the top results do not give.
   - points to cover
 - H2:
 
+## Job and message
+Optional, from the Miracle Core files. Segment and job IDs, the job statement, 1 to 3 desired outcomes, words to use and words to avoid. Mark each draft item.
+
 ## Questions to answer
 -
 

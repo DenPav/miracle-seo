@@ -13,9 +13,9 @@ The user selected analysis only. Do not write reply drafts.
 For each place:
 - Average rating of the last 50 reviews, and of the 10 newest. A difference of 0.3 or more is a trend (Miracle SEO rule).
 - Recent rating: the average of the last 50 reviews of the business against the median of the competitors' last 50, and against the profile `rating`. The profile rating includes old reviews, so it can hide a fall.
-- Reply rate: reviews with `owner_answer`, divided by all reviews.
-- Unanswered negative reviews: rating 1 or 2 without `owner_answer`. Count them in the newest and the lowest-rating reviews together, with each review one time. Write how many are in the last 90 days and how many are older.
-- Date of the newest review and date of the newest `owner_answer` (`owner_timestamp`). A long time since the last reply shows that nobody manages the reviews.
+- Reply rate: reviews with `has_owner_answer: true`, divided by all reviews.
+- Unanswered negative reviews: rating 1 or 2 with `has_owner_answer: false`. Count them in the newest and the lowest-rating reviews together, with each review one time. Write how many are in the last 90 days and how many are older.
+- Date of the newest review and date of the newest owner answer (`owner_timestamp`). A long time since the last reply shows that nobody manages the reviews.
 - Review speed: reviews per 30 days. Calculate it from the dates of the reviews that you have: number of reviews ÷ days between the oldest and the newest review × 30.
 - If all 50 reviews are from the last 90 days, the place gets reviews faster than the sample shows. Say "50 or more in <days> days". Send R1 again with a higher `depth` only if the user wants the exact number (charged for each 10 reviews).
 

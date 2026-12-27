@@ -70,6 +70,7 @@ Use it to find the `place_id` of the user's business and of the 3 main local com
 - If the place is not in the result, send M3 again with the street address and the city in `keyword`. Tested on 2026-12-04: a search by name did not find a renamed profile; a search by address found it.
 - Keep `latitude` and `longitude` of the place. Send M3 with `noAiMode: true` when you need them for the grid. AI mode rounds them to 3 decimals (approximately 100 m, tested on 2026-12-04). Full mode gives 7 decimals.
 - Exclude the user's own places and other places of the same brand when you name the competitors.
+- Skip items with `type: maps_paid_item` (ads). Tested on 2026-12-18: the first item for "dentist" in Soho, London was an ad.
 - Use as competitors only places whose `category` or `additional_categories` match the category or the main service of the user. Skip stores, shelters, and services inside a store (for example "ShotVet @ PetSmart"). Tested on 2026-12-05: for "veterinarian" in a small town, 2 of the first 3 other places were vaccination services inside pet stores. If fewer than 3 places are left, send M3 again with `depth: 20`. The price is for each SERP of up to 100 results (documentation, checked on 2026-12-06). `additional_categories` and `is_directory_item` are fields of each place in the documentation.
 - For a town name that repeats in other regions, send the coordinates of the town or the full `location_name` (`<town>,<region>,<country>`). See the town check in K1 (`labs.md`).
 - For the spam-listing check of `seo-local`, keep these fields of the first 10 places: `rank_group`, `title`, `domain`, `url`, `phone`, `address`, `is_claimed`, `rating.votes_count` and `rating_distribution`. All are fields of a `maps_search` item (documentation, checked on 2026-12-07). Tested on 2026-12-07 with "hvac contractor" in Denver. 5 of the 10 places had a website on a `.site`, `.online`, `.homes` or `.best` domain. Their names had the form "<word> HVAC Service". Their reviews had almost only 4 and 5 stars. Some places have no `domain` and no `address`. In AI mode, a field with no value is not in the item.
@@ -83,6 +84,7 @@ Use it to find the `place_id` of the user's business and of the 3 main local com
 ```
 
 Keep: `title`, `category`, `address`, `phone`, `url`, `book_online_url`, `local_business_links`, `is_claimed`, `rating`, `rating_distribution`, `total_photos`, `place_topics`, `work_time.work_hours.timetable`, `description`, `latitude`, `longitude`.
+- `place_topics` can hold staff names, for example "dr" and a name. Replace each such key with `[name]` before you save the cache (workspace contract, rule 11). Tested on 2026-12-18 with P1: 9 such keys for dentists in 2 of 4 London areas.
 
 - AI mode rounds `latitude` and `longitude` to 3 decimals and removes fields with the value `null`. Send G1 with `noAiMode: true` when you need exact coordinates or need to know that a field is empty.
 - Remove the query string (for example `utm_` parameters) from `url` before you compare it with the site.
@@ -100,9 +102,11 @@ Keep: `title`, `category`, `address`, `phone`, `url`, `book_online_url`, `local_
    "depth": 50, "sort_by": "newest", "tag": "<run_id>|reviews|<place_id>" }]
 ```
 
-Use the `run_id` of the grid of the same run (`grid-...`, recipe M1).
+Use the `run_id` of the grid of the same run (`grid-...`, recipe M1). If the run has no grid, use a `run_id` of the kind of the skill, for example `comp` or `voice` (workspace contract).
 
 Use `depth` in steps of 10. You pay for each 10 reviews. The default `depth` is 10 and the maximum is 4,490 (documentation).
+
+`sort_by` values: `newest`, `highest_rating`, `lowest_rating`, `relevant` (default) (documentation, checked on 2026-12-15). Tested on 2026-12-15: the 40 newest reviews of 6 clinics had almost only 5 stars. `lowest_rating` with `depth: 10` returned their 1 to 3 star reviews and 3 complaint themes.
 
 - With `depth: 50`, a busy place can have all 50 reviews inside a few weeks. Then the review speed is higher than 50 in 90 days. Calculate the speed from the dates: reviews in 30 days = 50 ÷ (days between the oldest and the newest review) × 30. Tested on 2026-12-04: 4 of 7 places had all 50 reviews inside 90 days.
 - For an exact count in 90 days, send the task again with `depth: 100` (10 times the cost of 10 reviews). Do this only for the user's places.
@@ -112,6 +116,10 @@ Use `depth` in steps of 10. You pay for each 10 reviews. The default `depth` is 
 
 `GET /v3/business_data/google/reviews/task_get/<id>`. No cost. The results stay available for 30 days. Status `40601` or `40602` means that the task is not ready: follow "Task readiness" in `serp.md`.
 
-Keep for each item: `timestamp`, `rating.value`, `review_text`, `original_language`, `owner_answer`, `owner_timestamp`, `review_highlights`.
+Keep for each item: `review_id`, `review_url`, `timestamp`, `rating.value`, `review_text`, `original_review_text`, `original_language`, `owner_timestamp`, `review_highlights`, and `has_owner_answer` (true when `owner_answer` has a value). Do not keep the text of `owner_answer`: it often names the reviewer and the staff. Replace the names of staff and reviewers in the review texts with `[name]`.
 
-A review without `owner_answer` has no reply from the owner.
+When `original_review_text` has a value, `review_text` is a Google translation into `language_code`. Quote `original_review_text`, and write `original_language` as the language (tested on 2026-12-16: English reviews of a French task came as French translations).
+
+`owner_timestamp` is calculated from "time ago" text: use it only as an approximate month. An edited review gets the date of the edit as `timestamp` (tested on 2026-12-15).
+
+A review without `owner_answer` has no reply from the owner. In the cache, it has `has_owner_answer: false`.

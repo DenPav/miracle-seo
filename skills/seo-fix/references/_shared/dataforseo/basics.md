@@ -165,7 +165,7 @@ Source: the `appendix/errors` documentation page. These are the codes that the r
 | 40102 | No search results | This is not an error in your request. Write that there is no data. |
 | 40104 | The account is not verified | Tell the user to complete the verification in the DataForSEO dashboard. |
 | 40200, 40210 | Payment required, or the balance is too low | Stop all calls. Tell the user to add funds. |
-| 40202, 40209 | Too many calls in one minute, or more than 30 calls at the same time | Wait 60 seconds. Then send fewer calls at the same time. |
+| 40202, 40209 | Too many calls in one minute, or more than 30 calls at the same time | Wait 60 seconds. Then send fewer calls at the same time. `appendix/user_data` has its own limit of 6 calls in one minute for the account (`rates.limits.minute.appendix.user_data`, read on 2026-12-16). Other sessions on the same account count too. |
 | 40203 | The daily cost limit of the account is reached | Stop. Tell the user that they can change the limit in the DataForSEO dashboard. |
 | 40501, 40503, 40506 | Invalid field, invalid body or unknown field | Read `status_message`. Correct the request. Do not send it again without a change. |
 | 40504 | The two domains have more than 10 million common keywords | Use different domains. |
@@ -175,15 +175,15 @@ Source: the `appendix/errors` documentation page. These are the codes that the r
 ## Log and cache
 
 Before each call:
-1. Make the `params_key`. Sort the request fields by name. Join them as `field=value` pairs with `;`. Do not include `tag`. For a list field, write `field=[N:<hash>]`. N is the number of items. `<hash>` is the first 8 hex characters of the SHA-1 hash of the items joined with `|`. Then two lists of the same size give different keys.
+1. Make the `params_key`. Sort the request fields by name. Join them as `field=value` pairs with `;`. Do not include `tag`. For a list field, write `field=[N:<hash>]`. N is the number of items. `<hash>` is the first 8 hex characters of the SHA-1 hash of the items joined with `|`. Then two lists of the same size give different keys. An item that is itself a list (for example a filter condition) is its compact JSON text, without spaces: `["main_domain","<>","example.com"]`. The operators `and` and `or` are items too.
 2. Look in `.marketing/research-log.jsonl` for the same `endpoint` and `params_key`.
 3. If the data is not too old (see the workspace contract), use the cached file.
 
 After each call:
-1. Write the rows that you need to `.marketing/cache/<endpoint-slug>/<YYYY-MM-DD>-<params-key-slug>.json`. Make the slug with the rules in the workspace contract ("Cache file names"). Then two calls with a different `offset` do not write the same file.
-2. Add one line to `research-log.jsonl` with the estimated cost.
+1. Write the rows that you need to `.marketing/cache/<endpoint-slug>/<YYYY-MM-DD>-<params-key-slug>.json`. Make the slug with the rules in the workspace contract ("Cache file names"). Then two calls with a different `offset` do not write the same file. A sub-agent saves the response that it got. When the tool saved a file, save the full JSON without the fields of persons (`profile_name`, `profile_url`, `profile_image_url`, `user_profile`, `author` of reviews and of `responses`). Also remove the text of owner and developer answers. Else save a JSON list of the kept fields, with the field names of the recipe. Never use short or new key names. Never save names of persons. Replace the names of persons in review texts with `[name]` before you save (workspace contract, rule 11).
+2. Add one line to `research-log.jsonl` with the estimated cost. Write `endpoint` as the full path with `/v3/`, as in the example of the workspace contract.
 
-The AI-mode response has no `cost` field, so the log has estimates only. For a large run, read `money.balance` from `user_data` before and after the run. Use `noAiMode: true`. The response is approximately 440 KB, so read it with `jq`. The difference is the real cost.
+The AI-mode response has no `cost` field, so the log has estimates only. For a large run, read `money.balance` from `user_data` before and after the run. Use `noAiMode: true`. The response is approximately 440 KB, so read it with `jq`. The difference is the real cost only when no other run uses the account at the same time. Else add the `cost` values of full-mode responses.
 
 ## Cost control
 

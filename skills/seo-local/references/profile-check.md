@@ -45,8 +45,8 @@ A place with 2 or more signs is a suspected spam listing (Miracle SEO rule). One
 
 | Check (`check` value) | Problem when | Severity | Basis |
 |---|---|---|---|
-| `review_reply_rate` | fewer than 50% of the last 50 reviews have `owner_answer` | medium | google + miracle |
-| `review_unanswered_negative` | 3 or more reviews with rating 1 or 2 and no `owner_answer`, of any date. Use the reviews with the lowest rating (see review analysis). Old reviews stay visible on the profile. | high; medium when all of them are older than 1 year | practice + miracle |
+| `review_reply_rate` | fewer than 50% of the last 50 reviews have `has_owner_answer: true` | medium | google + miracle |
+| `review_unanswered_negative` | 3 or more reviews with rating 1 or 2 and `has_owner_answer: false`, of any date. Use the reviews with the lowest rating (see review analysis). Old reviews stay visible on the profile. | high; medium when all of them are older than 1 year | practice + miracle |
 | `review_recent_rating` | the average of the last 50 reviews is 0.5 or more below the median of the competitors' last 50, or 0.5 or more below the profile `rating` | medium; high when 0.8 or more below the competitor median | miracle |
 | `review_speed` | fewer than half of the competitor median, in reviews for each 30 days | medium; high when the business is weak in the map results (see below) | google + miracle |
 | `review_trend` | the average of the 10 newest reviews is 0.3 or more below the average of the last 50 | medium | miracle |

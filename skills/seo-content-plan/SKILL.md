@@ -2,7 +2,7 @@
 name: seo-content-plan
 description: Use to decide which pages to create, update, merge or remove in the next 3 months. Combines the keyword map, competitor gaps, audit issues and pages that lose traffic over months into one ranked plan for the team's capacity. Run seo-keywords first; seo-competitors and seo-audit make the plan better. To write a page from the plan, see seo-write. To build new page layouts, see seo-pages.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   suite: miracle
 ---
 

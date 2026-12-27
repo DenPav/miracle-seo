@@ -16,7 +16,7 @@ Use this profile when `business_types` has `b2b_saas`.
 
 - A lead, a demo request or a sign-up is worth more than a visit. Rank pages near the conversion first (Miracle SEO rule). The demo, contact and sign-up pages are priority pages.
 - Long sales cycles: guides help with first contact. Comparison pages help near the decision.
-- Use the ICP in `context/icp.md` if it exists. Write for the job title of the buyer.
+- Use the ICP in `core/icp.md` if it exists. Write for the job title of the buyer.
 
 ## Typical risks
 

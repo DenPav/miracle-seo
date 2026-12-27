@@ -7,7 +7,7 @@ Use the market from `business.md`. Do each recipe for each of the 3 competitors.
 These domains are not business competitors, also when they share many keywords with the site:
 
 - Retailers and resellers that sell the user's products (for example a shoe store that sells the user's brand).
-- Other sites and brands of the user, for example country shops (`brand.co.uk`, `brand.ca`) and brands that the user bought ("Own other sites" in `business.md`). Their brand terms are own brand terms, not gaps.
+- Other sites and brands of the user, for example country shops (`brand.co.uk`, `brand.ca`) and brands that the user bought (`own_other_sites` in `business.md`). Their brand terms are own brand terms, not gaps.
 - Marketplaces, directories and review platforms. See `platform-domains.md`.
 - Government sites, law texts, unions, chambers and law firms.
 - Integration partners of the user (for example a payroll tool that the software connects to).
@@ -96,7 +96,7 @@ Cost: 1 call for each competitor (AI Overview), plus the featured snippet calls.
    - The competitor gets 10% or more of its traffic from it.
    - The competitor has 3 or more pages of this type with traffic. This finds the service pages of a small local competitor, whose home page gets most of the traffic.
 6. Do not count competitor pages about topics that the business does not sell. Example: profile pages about adult or spam domains on an SEO tool site.
-7. Do not count `location` pages for an online-first business with fewer than 3 locations (Miracle SEO rule). Also do not count them when the locations have their own website ("Own other sites" in `business.md`). City pages of a chain are not a gap for an online shop. A `location` gap is a real location or a town with real local content. It is never a set of town pages with the same text (Google: doorway abuse).
+7. Do not count `location` pages for an online-first business with fewer than 3 locations (Miracle SEO rule). Also do not count them when the locations have their own website (`own_other_sites` in `business.md`). City pages of a chain are not a gap for an online shop. A `location` gap is a real location or a town with real local content. It is never a set of town pages with the same text (Google: doorway abuse).
 8. `b2b_saas` and `app`: also look for comparison pages of all confirmed competitors, not only the 3 selected. Read their L4 rows in the cache of `seo-keywords`. A URL in the top 20 with "-vs-", "alternative", "compare" or "competitors" is a comparison page. Use the same words in the market language. A competitor with 2 or more such pages gives one `page_type` row `comparison`, if the site has no comparison page. Comparison terms often have a volume below 20, so the volume filter of L9 removes them. In a test on 2026-12-05, most UK comparison terms had a volume of 10.
 
 Write one row for each missing page type with `gap_type: page_type` and the `page_type`. In `competitor_url`, write the competitor page of that type with the most traffic. In `est_value`, write the sum of `metrics.organic.estimated_paid_traffic_cost` of the competitor pages of that type. This is the competitor's value, not a value for the site. Write the sum of `etv` in the report, and say that it is the competitor's traffic.

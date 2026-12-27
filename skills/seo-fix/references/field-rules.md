@@ -47,7 +47,7 @@ Google cuts the text by width in pixels, not by characters. One character in Jap
 ## Internal links
 
 - Add a link only where the text already talks about the topic of the target page.
-- Use anchor text that describes the target. Do not use the exact same anchor text on all pages (common practice).
+- Use anchor text that describes the target. Do not use the same anchor text on all pages (common practice).
 - Add a maximum of 3 new links to one page in one batch (Miracle SEO rule).
 - Repair a broken link by pointing it to the live page with the same topic. If there is none, remove the link and keep the text.
 

@@ -24,10 +24,10 @@ Ask these questions in one message. Some agent tools accept only 4 questions in 
   - A shop with many brands (more than 20): write all brands to `partner_brands`. Do not ask the user to select some. Show the 20 brands with the most products and the total count. Ask the user to remove brands that it does not sell any more.
 - Question 6: if the user gives only a name, find the domain with a web search. Show it to the user to confirm.
 - Question 6, check each domain: request the home page. If it redirects to a different domain (the brand now belongs to a group), use the final domain and the path of the brand section. Example: `rotaready.com` redirects to `theaccessgroup.com/en-gb/our-brands/rotaready-evo/`. Write the domain and the `path`.
-- Question 6, own other brands: a brand that the business bought or renamed still has searches for its name. Write the brand name and its domain in the body, section "Own other sites". Add the domain to `exclude_domains` of L3. `seo-keywords` treats its brand terms as own brand terms. `seo-competitors` does not show them as gaps. If the old domain still exists, send one HEAD request to its home page and to 2 main pages. If they do not redirect (301) to the matching pages of the site, tell the user. Without the redirects, the searches and the links of the old brand do not help the site (common practice). The site also needs a page that answers a search for the old brand name, for example an "about" section that names it.
+- Question 6, own other brands: a brand that the business bought or renamed still has searches for its name. Write the brand name and its domain to `own_other_sites` with `kind: old_brand` (or `sister_brand` for a brand that the owner still sells). Add the domain to `exclude_domains` of L3. `seo-keywords` treats its brand terms as own brand terms. `seo-competitors` does not show them as gaps. If the old domain still exists, send one HEAD request to its home page and to 2 main pages. If they do not redirect (301) to the matching pages of the site, tell the user. Without the redirects, the searches and the links of the old brand do not help the site (common practice). The site also needs a page that answers a search for the old brand name, for example an "about" section that names it.
 - Question 6, a section of a big site: some competitors are one section of a large domain, for example Wirecutter (`nytimes.com/wirecutter/`). Write the domain and the `path` (`/wirecutter/`). The other skills then use only the rows of that section.
 - Question 7: read the addresses from the contact page, the footer or the locations page. Show them to the user to confirm. Ask for the phone of a location only if the site does not show it. Do not ask for each location one by one.
-- Question 7, own website: the locations can have their own website (for example the stores on `brand-stores.com`). Then write that domain in the body, section "Own other sites". Add it to `exclude_domains` of L3. Do not write the locations to `locations`. Local work for them belongs to the project of that website.
+- Question 7, own website: the locations can have their own website (for example the stores on `brand-stores.com`). Then write that domain to `own_other_sites` with `kind: location_site`. Add it to `exclude_domains` of L3. Do not write the locations to `locations`. Local work for them belongs to the project of that website.
 - Question 7, service area: ask for the towns or the radius that the business serves. Write them in the body of `business.md`, section "Service area".
 - Question 9: if the answer is "no" or "I do not know", tell the user this. With a product feed in Google Merchant Center, products can show at no cost (Google: free listings). They can show in Google Search, the Shopping tab, Google Images and Maps. Google does not guarantee that the products show. Search results do not need it. `seo-report` repeats this advice.
 - Question 8: tell the user that search data are in USD. Reports show their currency next to USD.
@@ -39,10 +39,10 @@ Ask these questions in one message. Some agent tools accept only 4 questions in 
 |---|---|
 | 1 | `domain` |
 | 2 | `offers` (for a publisher, the topics; for an app, the main jobs; for a broad business, the main categories) with the URL of the page; brands of other companies to `partner_brands` |
-| 3 | body text, section "Customers"; also helps to set `business_types` |
+| 3 | body text, section "Customers"; also helps to set `business_types`. If `core/icp.md` exists, write one line with the names of its priority segments and a link to the file |
 | 4 | `conversion_goals`: buy → `purchase`, book an appointment → `booking`, call us → `call`, lead form, demo or sales call → `lead`, sign up or trial → `signup`, install → `install`, visit → `visit`, subscribe → `subscribe`, read articles → `pageview`, affiliate links → `affiliate_click` |
 | 5 | `markets` (check with recipe L1) |
-| 6 | `competitors` with `source: user`, in the order that the user gives (`priority`); own other sites and own other brands go to the body, section "Own other sites", and their domains to `exclude_domains` of L3 |
+| 6 | `competitors` with `source: user`, in the order that the user gives (`priority`); own other sites and own other brands go to `own_other_sites` (`brand`, `domain`, `kind`), and their domains to `exclude_domains` of L3 |
 | 7 | `locations`: for each location `id` (slug of the name), `name`, `address`, `phone`, `page` (URL of the location page). `seo-local` adds `gbp_place_id`, `latitude` and `longitude`. See the local rule below. |
 | 8 | `average_order_value`, or `rpm` and `affiliate_rpm` for a publisher, and `currency` (ISO code, for example GBP) |
 | 9 | `merchant_center`: `yes`, `no` or `unknown` (only for `ecommerce`) |
@@ -63,7 +63,7 @@ A site can have more than one type. Example: a hardware store with 3 shops where
 ### Local rule
 
 - Add `local` only when most sales come from the locations or the service area (Miracle SEO rule).
-- Locations with their own website (for example the stores on a separate domain) are not locations of this project. Do not add `local` for them. Write the domain in "Own other sites".
+- Locations with their own website (for example the stores on a separate domain) are not locations of this project. Do not add `local` for them. Write the domain to `own_other_sites` with `kind: location_site`.
 - An online-first shop with some physical stores is not automatically `local`. Write its locations in `locations`, and write "online first" in the body. The `seo` skill then offers `seo-local` as an option for up to 5 locations.
 - A business with more than 5 locations: ask the user to select up to 5 locations for the local work, for example the main stores. This is a Miracle SEO rule to limit the cost.
 

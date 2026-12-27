@@ -2,7 +2,7 @@
 name: seo-local
 description: Use for local SEO of a business with physical locations or a service area - Google Business Profile check, name-address-phone consistency, a 5 x 5 Google Maps rank grid around each location, comparison with local competitors, review analysis, and location page checks. Run seo-setup first. For the site's own keywords, see seo-keywords. To fix pages, see seo-fix.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   suite: miracle
 ---
 
@@ -15,7 +15,7 @@ This skill checks how a local business appears in Google Maps and in local resul
 ## Before you start
 
 1. Read `.marketing/context/business.md`, `context/brand-voice.md` and `preferences.md`.
-2. If `business_types` does not have `local`, ask the user if the business has locations that customers visit. If not, stop. If the business sells mostly online and has only one shop or service point, tell the user that local work is optional. Ask the user to confirm it. If the locations have their own website (see "Own other sites" in `business.md`, or ask), stop. Local work belongs to the project of that website.
+2. If `business_types` does not have `local`, ask the user if the business has locations that customers visit. If not, stop. If the business sells mostly online and has only one shop or service point, tell the user that local work is optional. Ask the user to confirm it. If the locations have their own website (see `own_other_sites` in `business.md`, or ask), stop. Local work belongs to the project of that website.
 3. If `locations` is empty, read the locations from the site: the contact page, the footer or a locations page. Show the list to the user and ask them to confirm it. Ask only for the data that the site does not show. Save each location with the fields in the workspace contract. Give each one an `id`: a slug of the name, for example `fort-wayne`.
 4. If there are more than 5 locations, ask the user to select up to 5 for this run. Example: the locations with the most sales. The cost and the agent work grow with each location.
 5. Read [DataForSEO basics](references/_shared/dataforseo/basics.md), [local recipes](references/_shared/dataforseo/local.md) and the [local profile](references/_shared/profiles/local.md).
