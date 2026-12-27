@@ -31,6 +31,6 @@ Tested on 2026-12-07: each row has `page`, `status_code` and `page_summary` with
 
 ## Write
 
-Write one issue for each page with an equivalent live page: `broken_backlinks-<url-slug>`, `category: links`, `severity: medium` (`high` when the page has 10 or more referring main domains). Evidence: the status, the number of referring main domains, and 2 linking domains. Fix: "Redirect <old URL> to <live URL> with a 301." `seo-fix` makes the redirects.
+Write one issue for each page with an equivalent live page: `broken_backlinks-<url-slug>`, `category: links`, `severity: medium` (`high` when the page has 10 or more referring main domains). Evidence: the status, the number of referring main domains, and 2 linking domains. Fix: "Redirect <old URL> to <live URL> with a 301." `seo-fix` recommends the redirects with source and target. The user makes them.
 
 In the links report, write a table: old URL, status, referring main domains, live URL, action. Round 10 evidence (2026-12-07): a SaaS site had 878 broken backlinks. Most went to deleted customer pages, but some went to old product pages.

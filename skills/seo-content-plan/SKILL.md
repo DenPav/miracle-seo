@@ -2,7 +2,7 @@
 name: seo-content-plan
 description: Use to decide which pages to create, update, merge or remove in the next 3 months. Combines the keyword map, competitor gaps, audit issues and pages that lose traffic over months into one ranked plan for the team's capacity. Run seo-keywords first; seo-competitors and seo-audit make the plan better. To write a page from the plan, see seo-write. To build new page layouts, see seo-pages.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   suite: miracle
 ---
 
@@ -52,7 +52,7 @@ Follow [decay](references/decay.md).
 
 ### Step 3. Score and sort
 
-Follow [scoring](references/scoring.md). The score uses the estimated search value, the relevance, the chance to rank and the effort. All values use one scale in USD, with the value cap of [keyword methods](references/_shared/methods.md). Apply the site strength rule and the rules of the business-type profile. Then keep the candidates for the reserved monthly slots. Then apply the plan size limits to the other candidates.
+Follow [scoring](references/scoring.md). The score uses the added search value (what the work can add), the relevance, the chance to rank and the effort. All values use one scale in USD, with the value cap of [keyword methods](references/_shared/methods.md). Apply the site strength rule and the rules of the business-type profile. Then keep the candidates for the reserved monthly slots. Then apply the plan size limits to the other candidates.
 
 ### Step 4. Make the 3-month plan
 
@@ -64,17 +64,17 @@ Follow [scoring](references/scoring.md). The score uses the estimated search val
 6. Keep the items of an earlier plan that have a status after `planned`. Do not move them.
 7. Set the linked gaps and issues to `status: planned`.
 
-Write `seo/content-plan.csv`. Write `est_value` in USD.
+Write `seo/content-plan.csv`. Write `est_value` and `added_value` in USD.
 
 ### Step 5. Show the plan and ask for approval
 
-1. Show the plan for the current month as a table: action, page or topic, primary keyword, monthly searches, estimated search value, effort. Effort comes from the action: `update` and `redirect` are low, `merge` is medium, `new` is high.
+1. Show the plan for the current month as a table: action, page or topic, primary keyword, monthly searches, rank now, estimated added search value, effort. Effort comes from the action: `update` and `redirect` are low, `merge` is medium, `new` is high.
 2. Show values in the user's `currency` with "approximately" and the USD value. Use the rules in the [workspace contract](references/_shared/workspace-contract.md), rule 5. Show a value above the value cap as "more than <cap>". Show a value below 1 unit of the currency as "less than 1", for example "less than £1". For a comparison item, add "near the decision; low search volume". Add the sentence about the value from "Estimated search value" in [keyword methods](references/_shared/methods.md). Under the table, say that the item values do not add up to an income. The site will not get all these positions at the same time. Never call the value income.
 3. Show prune items as a separate list. For each item, show the first action that fits: improve, merge or remove.
 4. Ask the user to approve, remove or move items.
 5. Set `status: rejected` for removed items. Do not delete them. If the user says that the keyword is not about the business, also set `status: rejected` for it in `keywords.csv`.
 6. Write `reports/YYYY-MM-DD-content-plan.md`. Start with the season when it is near (month, keywords, searches). When it is late (the peak is now), give the quick changes and the month when the work for the next peak starts. If there is no monthly data, say that the season was not checked. Then the 3 months, the local tasks of this month (local business), the size of the backlog and the number of dropped candidates. In Markdown tables, write joined sources with " + ", not with `|`.
-7. Recommend `seo-write` for the first new page or update, and `seo-fix` for merges and redirects. If the plan has no `new` item in the 3 months, say that `seo-pages` has no work now.
+7. Recommend `seo-write` for the first new page or update, and `seo-fix` for merges and redirects. `seo-fix` recommends each redirect with source and target, and the user makes it. If the plan has no `new` item in the 3 months, say that `seo-pages` has no work now.
 
 ## Data recipes
 
@@ -111,4 +111,4 @@ The file formats are in the [workspace contract](references/_shared/workspace-co
 - `seo-audit`: adds the content issues.
 - `seo-write`: writes the brief and the draft for each item.
 - `seo-pages`: builds a new layout or template when a page type is missing.
-- `seo-fix`: makes merges and redirects.
+- `seo-fix`: recommends merges and redirects with source and target. The user makes them.

@@ -1,43 +1,46 @@
 # Scoring
 
-`score = min(est_value, value cap) × relevance × chance ÷ effort`
+`score = min(added_value, value cap) × relevance × chance ÷ effort`
 
 The score is a Miracle SEO rule for sorting. All numbers in this file (values, relevance, chance, effort, profile multipliers, reserved slots and plan size) are Miracle SEO rules, not Google rules. See "Basis of rules" in [keyword methods](_shared/methods.md).
 
 ## Estimated value
 
-All values use one scale: the estimated search value in USD for each month. The model, the click rates, the value of one visit and the value cap are in "Estimated search value" in [keyword methods](_shared/methods.md). Write `est_value` in USD in `content-plan.csv`. Keep the value above the cap in the file, but use the cap in the score.
+All values use one scale: the estimated search value in USD for each month. The model, the click rates, the value of one visit and the value cap are in "Estimated search value" in [keyword methods](_shared/methods.md). The score uses `added_value`: what the work can add. Write `est_value` and `added_value` in USD in `content-plan.csv`. Keep a value above the cap in the file, but use the cap in the score.
 
 For a `publisher`, a page value from L8 uses page views, not ad cost. In the table below, use `metrics.organic.etv × the value of one visit` in place of `estimated_paid_traffic_cost`. The value of one visit is the publisher rule in [keyword methods](_shared/methods.md).
 
-| Item source | `est_value` |
+| Item source | `added_value` |
 |---|---|
-| Cluster, `keyword` gap, `quick_win`, `serp_feature` | `est_value` of the source row |
+| Cluster, `keyword` gap, `quick_win`, `serp_feature` | `added_value` of the source row. If the row has none, calculate it from the rank |
+| Update of a page at rank 1 to 3 with an open issue, a merge, a SERP feature or a near season | 0.1 × `current_value` of the cluster: the work protects the visits. Without such a reason, do not plan the update |
 | Decay, with Search Console | clicks lost in 3 months ÷ 3 × the value of one visit of the page (`estimated_paid_traffic_cost ÷ etv` of the page from L8, as in "Cluster and item values" of methods.md; publisher: the publisher rule) |
 | Decay, without Search Console | the decay value in [decay](decay.md) |
 | Local issue (location page, profile, reviews) | 0.1 × the value of the location's clusters in `keyword-map.csv` |
 | Issue only (no other source for the page) | 0.1 × `estimated_paid_traffic_cost` of the page from L8. Empty if the page is not in L8. A `local` business: 0.1 × the sum of `est_value` of the clusters in `keyword-map.csv` with this page as `target_url` (local volume). Empty if no cluster has the page. Never use L8 for a local business: L8 is national and can include other businesses with the same name. |
-| `page_type` gap | 0.1 × the competitor value of the gap, but not more than the highest `est_value` in `keyword-map.csv` |
+| `page_type` gap | 0.1 × the competitor value of the gap, but not more than the highest `added_value` in `keyword-map.csv` |
 | `prune` | 0. Prune items are not scored. They are in a separate list. |
 
 A `page_type` gap has the competitor's traffic value. It can be 1,000 times more than a cluster value. The rule above puts it on the same scale. Do not show the value of a `page_type` item in reports.
 
-For a joined item, use the highest `est_value` of its sources. Do not add them.
+`est_value` of an item is the `est_value` of its source row. If the source has no `est_value` (decay, issue, local issue), write the `added_value` in both columns.
+
+For a joined item, use the source with the highest `added_value`. Do not add the values.
 
 If a value is empty, use the lowest value of the other items in the plan. Say this in the report.
 
 ## Recalculate after the page check
 
-The page check of [candidates](candidates.md) can change a `new` item to `update`, or find that a target URL is dead. Then calculate `est_value` again with the rules of [keyword methods](_shared/methods.md):
+The page check of [candidates](candidates.md) can change a `new` item to `update`, or find that a target URL is dead. Then calculate `est_value` and `added_value` again with the rules of [keyword methods](_shared/methods.md):
 - A page exists that does not rank: the keywords without a rank get the click rate of positions 11 to 20.
 - A `new` item with a sign of a hard keyword (methods, "Click rate"): positions 11 to 20.
-- An update for a keyword with a page-type sign: positions 11 to 20 when the page ranks 11 or lower.
+- An update for a keyword with a page-type sign: the page keeps its position group, so `added_value` is 0 for ranks 1 to 20. Look for another primary keyword of the cluster.
 - The primary keyword changed ("Primary keyword of the item" in [candidates](candidates.md)): use the value of the new primary keyword and its cluster.
 - Another page type in the top 10 ("Page type of the top 10" in [candidates](candidates.md)): positions 11 to 20 and the lower chance.
 - The target changed to the category page ("Category target" in [candidates](candidates.md)): use the rank of the category page.
 - An informational keyword: use the lower of its `cpc` and the median `cpc` of the offer keywords ("Value of one visit" in methods). Do this also when `keyword-map.csv` used the full `cpc`.
 
-Do not keep the value of `keyword-map.csv` when the item changed. Write the new value to `content-plan.csv`. Tested in round 6 (2026-12-05): 7 clusters with a page found by the page check kept their `new` value, 4 times too high.
+Do not keep the values of `keyword-map.csv` when the item changed. Write the new values to `content-plan.csv`. Tested in round 6 (2026-12-05): 7 clusters with a page found by the page check kept their `new` value, 4 times too high.
 
 ## Relevance
 
@@ -66,14 +69,14 @@ If the site is weak, multiply the chance of `new` items and of updates of pages 
 
 ## Chance
 
-The expected position gives the click rate of the value (see [keyword methods](_shared/methods.md)). The chance is the probability that the page gets to that position.
+The target position gives the click rate of `est_value` (see [keyword methods](_shared/methods.md)). The chance is the probability that the page gets to that position.
 
-| Situation | Expected position | Chance |
+| Situation | Target position | Chance |
 |---|---|---|
-| Update, the page ranks 1 to 3 | 1 to 3 | 0.2 (the value is already won; the update protects it) |
-| Update, the page ranks 4 to 10 | 4 to 10 | 0.8 |
+| Update, the page ranks 1 to 3 | the rank now | 0.6 (the update protects the visits; the value is 0.1 × `current_value`) |
+| Update, the page ranks 4 to 10 | 3 | 0.4 |
 | Update, the page ranks 11 to 20 | 4 to 10 | 0.6 |
-| Update, the page ranks 11 to 20, and a page-type sign (methods, "Click rate") | 11 to 20 | 0.3 |
+| Update, the page ranks 4 to 20, and a page-type sign (methods, "Click rate") | the group of the rank now | 0.1 |
 | Update, the page ranks 21 or lower, or does not rank | 11 to 20 | 0.3 |
 | Update, the page ranks 21 or lower, or does not rank, and a sign of a hard keyword (methods, "Click rate") | 11 to 20 | 0.1 |
 | Update from a content issue | the rank of the page | 0.6 |
@@ -86,6 +89,8 @@ The expected position gives the click rate of the value (see [keyword methods](_
 | New page, difficulty empty | 11 to 20 | 0.3 |
 | New page type from a `page_type` gap | — | 0.3 |
 | Merge or redirect | the best rank of the pages | 0.7 |
+
+A move from rank 4 to 10 into the top 3 is harder than a move from page 2 to page 1. So its chance is lower.
 
 Use the rank of the primary keyword. If an item matches 2 rows, use the lower chance when one row has a sign of a hard keyword. Else use the higher chance.
 
@@ -111,7 +116,7 @@ After the score, apply the rules of each business-type profile. The multipliers 
 - Local: multiply the score of location pages and service + town pages by 1.5. Plan a service + town page only for a town with real local content (see `seo-pages`). Examples: the team or the office that serves the town, jobs done there, local reviews, local prices or local rules. Else plan one "areas we serve" page that lists the towns. Google calls many town pages that send users to one page doorway abuse. Do not plan bulk pages that differ only by the town name.
 - App: multiply the score of feature, use-case and comparison pages by 1.5.
 
-Write the final score in the report. Set `priority` 1 for the highest score. If 2 items have the same score, put the item with the higher `est_value` (without the cap) first.
+Write the final score in the report. Set `priority` 1 for the highest score. If 2 items have the same score, put the item with the higher `added_value` (without the cap) first.
 
 ## Reserved monthly slots
 
@@ -140,7 +145,7 @@ Find the peak months with "Season" in [keyword methods](_shared/methods.md). Use
 3. If the peak is in the current month, the page work is late for this peak. Do not put the item first. Write the quick changes of "Season" in methods in the report. Plan the item 1 to 2 months before the next peak of the keyword, normally in the backlog with `peak_month`.
 4. If the peak is more than 3 months away, put the item in the backlog. Write the peak month in the report.
 
-When the season of the site is near (methods, "Season"), the season item is the first item of the current month. Select the item with the highest score of the season keywords. Use an update of the page for the season (for example a gift category), else a `new` item after the page check. Add it also when the value cut or the plan size limits would drop it. Its estimated search value must be above 0, and its relevance must be 1. Before it becomes first, check on the site that the business offers it. Look for a page, a product, a service or a feature (for example in the import list of a software tool). If you do not find it, ask the user in the plan question. Write the season in the first lines of the plan report: the month, the number of keywords and their searches in that month.
+When the season of the site is near (methods, "Season"), the season item is the first item of the current month. Select the item with the highest score of the season keywords. Use an update of the page for the season (for example a gift category), else a `new` item after the page check. Add it also when the value cut or the plan size limits would drop it. Its `est_value` must be above 0, and its relevance must be 1. Before it becomes first, check on the site that the business offers it. Look for a page, a product, a service or a feature (for example in the import list of a software tool). If you do not find it, ask the user in the plan question. Write the season in the first lines of the plan report: the month, the number of keywords and their searches in that month.
 
 When the season of the site is late (the peak is the current month), say it in the first lines of the plan report. Say that page work is late for this peak. Give the quick changes for this week and the month when the work for the next peak starts. Round 10 evidence (2026-12-07): on 7 December, a hamper shop plan put a "cheese hamper" update first. The last order date was 22 December, so the update came too late. The next peaks of the shop (Valentine's Day, Mother's Day, Easter) got no early item.
 

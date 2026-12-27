@@ -2,7 +2,7 @@
 name: seo-competitors
 description: Use to compare the site with its search competitors - keywords they rank for and the site does not, page types they have and the site lacks, AI Overview citations and featured snippets they win, and quick wins where a competitor is just above the site. Writes the gaps for the content plan. Run seo-setup first. For the site's own keywords, see seo-keywords. For backlinks of competitors, see seo-links.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   suite: miracle
 ---
 
@@ -55,13 +55,13 @@ Follow [gap recipes](references/gap-recipes.md) for each competitor:
    - Remove the brand terms of the own other brands, for example a brand that the user bought. They are in `own_other_sites` in `business.md` (in older files, the body section "Own other sites"). They are not gaps. If the site has no page that answers them, tell the user in the report.
    - Do not show keywords with `status: not_processed` in `keywords.csv` as gaps. They are real keywords that the keyword limit cut. They are already in the keyword list, and `seo-content-plan` can use them.
 2. Remove keyword gaps and quick wins that are already in `keyword-map.csv` (any action), or that are a word-form variant of a keyword in the map. Also remove a gap when `serp-queue.csv` has a `site_rank` for the keyword. Write the `cluster_id` in the report instead. `seo-content-plan` already has these keywords from the map.
-3. Calculate `est_value` with "Estimated search value" in [keyword methods](references/_shared/methods.md). A gap is a new page, so use the click rate for a new page. A quick win uses the click rate of its expected position.
+3. Calculate `est_value` and `added_value` with "Estimated search value" in [keyword methods](references/_shared/methods.md). A gap is a new page, so use the click rate for a new page. Its `added_value` is the same as its `est_value`. A quick win uses the click rate of its target position. Its `added_value` is `est_value` minus the value at `own_rank`. Sort the gaps by `added_value`.
    - `local` business: Labs volumes and ranks are national. Send the gap and quick-win keywords that are not in `keywords.csv` in one K1 call for the location of `seo-keywords`. Before you keep a quick win, look for its rank in the town in `serp-queue.csv`, or send recipe S4 for the town. In a test on 2026-12-05, a national rank 8 was rank 1 to 2 in the town.
 4. Make the `gap_id` with the rule in [gap recipes](references/gap-recipes.md). Write all rows to `seo/gaps.csv` with `status: open`.
 
 ### Step 5. Report
 
-1. Show a summary in 10 lines or fewer. Give the number of gaps of each type and the 5 gaps with the highest value. Call the value "estimated search value", not income. List the page types that the site lacks.
+1. Show a summary in 10 lines or fewer. Give the number of gaps of each type and the 5 gaps with the highest `added_value`. Call it "estimated added search value", not income. List the page types that the site lacks.
 2. Write `reports/YYYY-MM-DD-competitors.md` with a table for each gap type.
 3. If the report has AI Overview gaps, tell the user what Google says about its AI features. No special markup, schema or AI text file (for example `llms.txt`) is necessary. The page must be indexed and must be eligible to show with a snippet (no `nosnippet`). The site must also be included in the generative AI features setting of Search Console. These features use the core ranking and quality systems of Search, so the fix is a better page for the keyword.
 4. Recommend `seo-content-plan` as the next skill.

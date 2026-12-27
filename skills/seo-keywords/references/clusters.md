@@ -83,7 +83,7 @@ A URL from Labs, the SERP or a sitemap can be dead. Before you write a page as `
 3. 404 or 410: the page is not the target. Look in the crawl for a page with the same title or the same last part of the slug (for example `/resources/free-rota-template` for `/free-rota-template/`). Use the live page. Write one `high` row `is_4xx_code-<url-slug>` to `issues.csv` (`category: crawl`, `source: seo-keywords`), with the live page in `fix`. If `seo-audit` already has a row for the URL, do not write a second row.
 4. A redirect (301, 302, 307, 308): use the final URL if it returns 200 and is on the site.
 
-After a change from `missing` to `exists`, the value changes too: a page that exists has a different click rate. Run `cluster.mjs` again, or recalculate `est_value` with "Estimated search value" in methods.md.
+After a change from `missing` to `exists`, the value changes too: a page that exists has a different click rate. Run `cluster.mjs` again, or recalculate the 3 values with "Estimated search value" in methods.md.
 
 ## Pages that are not the target
 

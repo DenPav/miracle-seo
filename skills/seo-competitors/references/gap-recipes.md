@@ -80,7 +80,7 @@ Recipe L11 for the competitor, two times:
 1. `"item_types": ["ai_overview_reference"]`
 2. `"item_types": ["featured_snippet"]`
 
-Keep only keywords that are in `keywords.csv`, or keywords with intent and offers that match the business. Keep at most 20 rows for each competitor, by value. These keywords have no SERP data, so `seo-content-plan` cannot join their synonyms with the SERP rule. Many rows give near-duplicate plan items. Write `gap_type: serp_feature`. Put the feature name in the report: `ai_overview` or `featured_snippet`.
+Keep only keywords that are in `keywords.csv`, or keywords with intent and offers that match the business. Keep at most 20 rows for each competitor, by `added_value`. These keywords have no SERP data, so `seo-content-plan` cannot join their synonyms with the SERP rule. Many rows give near-duplicate plan items. Write `gap_type: serp_feature`. Put the feature name in the report: `ai_overview` or `featured_snippet`.
 
 An empty featured snippet result is normal for many domains. Send call 2 for 1 competitor first. If it returns 0 rows, do not send it for the other competitors.
 
@@ -141,7 +141,7 @@ Make the slugs with rule 10 of the workspace contract (lower-case ASCII, transli
 
 Use "Estimated search value" in [keyword methods](_shared/methods.md). It gives the click rate, the empty `cpc` rule, the publisher value and the upper limit. The values are in USD.
 
-Local business: the volume of a Labs gap is national. Use the local `search_volume` of the same keyword (or word form) in `keywords.csv`. If the keyword is not there, get it with one K1 call (Step 4.3 of the skill). If K1 has no data, leave `search_volume` and `est_value` empty. Never use the national volume (see "Volume" in methods.md).
+Local business: the volume of a Labs gap is national. Use the local `search_volume` of the same keyword (or word form) in `keywords.csv`. If the keyword is not there, get it with one K1 call (Step 4.3 of the skill). If K1 has no data, leave `search_volume`, `est_value` and `added_value` empty. Never use the national volume (see "Volume" in methods.md).
 
 For `page_type` rows, use the sum of `metrics.organic.estimated_paid_traffic_cost` of the competitor pages of that type.
 

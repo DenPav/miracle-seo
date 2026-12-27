@@ -13,7 +13,7 @@ Miracle SEO is a set of 12 skills for your AI agent. With them, your agent:
 - 🛠️ fixes the site
 - 📊 makes reports
 
-You approve each change, and you can undo it. Miracle SEO works in Claude Code, Codex, Cursor, Gemini CLI and more than 70 other agent tools.
+You approve each change, and you can undo the changes in the log. Miracle SEO works in Claude Code, Codex, Cursor, Gemini CLI and more than 70 other agent tools.
 
 ## ✨ Why Miracle SEO is different
 
@@ -21,7 +21,7 @@ You approve each change, and you can undo it. Miracle SEO works in Claude Code, 
 - **The full cycle in one system.** Research, audit, competitors, plan, content, fixes and monitoring share one workspace. Each skill makes the next one better.
 - **Safe changes on your live site.** WordPress, Shopify, Webflow, Wix and Framer. Nothing goes live before you approve it.
 - **It sounds like you.** Drafts use the brand voice of your site.
-- **It remembers.** You answer a question one time. The agent saves your choices.
+- **It remembers.** The agent saves your choices and your business profile. It does not start from zero each time.
 - **No cost surprises.** Before a large batch, the agent shows the cost and waits for your approval.
 
 ## 💬 What you can do
@@ -33,8 +33,8 @@ You approve each change, and you can undo it. Miracle SEO works in Claude Code, 
 | "Find keywords for my shop" | `seo-keywords` | 150 keywords with volume, difficulty and intent, in groups. One group needs one page. You also see which of your pages compete for the same keyword. |
 | "Audit my site" | `seo-audit` | The problems that stop Google, sorted by severity and value. You fix the most important problems first. |
 | "Where do my competitors beat me?" | `seo-competitors` | The keywords and page types that bring visits to your competitors and not to you. Plus quick wins. |
-| "What content should we write next?" | `seo-content-plan` | A ranked 3-month plan that fits your team. Each item says what to do and why it is worth the work. |
-| "Write the next page from the plan" | `seo-write` | A draft in your brand voice that is ready to publish, with checked facts and internal links. |
+| "What content should we write next?" | `seo-content-plan` | A ranked 3-month plan that fits your team. The first items are the ones where the work can add the most value. |
+| "Write the next page from the plan" | `seo-write` | A draft in your brand voice that is ready for your review, with checked facts and internal links. |
 | "Fix the missing meta descriptions" | `seo-fix` | Better titles, descriptions, headings, alt text and links on your live site. You approve each batch and can undo it. |
 | "Build the new comparison page" | `seo-pages` | A new page in your CMS, with images, that looks like the rest of your site. |
 | "Make an SEO report for my client" | `seo-report` | A report in your client's colors, ready to send. Plus a weekly check of your rankings and fixes. |
@@ -74,6 +74,8 @@ Then:
 
 The agent shows the plan and the cost, and waits for your approval.
 
+A full cycle is a large task. It can use more than 1 million tokens of your AI model and more than one session. The Google results check alone takes 35 to 45 minutes for 100 keywords. For a smaller start, ask for one skill, for example "Audit my site". See [Cost](#-cost).
+
 ## ✅ How Miracle SEO follows Google's guidance
 
 The skills follow Google Search Central and the Google Business Profile guidelines. Each SEO rule has a basis label:
@@ -92,7 +94,7 @@ Miracle SEO is the first part of the Miracle suite. Each part covers one directi
 |---|---|---|
 | **Miracle SEO** | Research, audit, content and fixes for organic search | Available |
 | [Miracle Core](https://github.com/DenPav/miracle-core) | Competitor profiles, ideal customer profile, jobs, positioning and market data | Available |
-| Miracle GEO | Visibility in AI answers: ChatGPT, Gemini, Perplexity, AI Overviews | Planned |
+| Miracle GEO | Visibility in AI answers: ChatGPT, Gemini, Perplexity, AI Overviews | In development |
 | Miracle Paid Search | Google Ads and Microsoft Ads: keywords, campaign structure, bids, landing pages | Planned |
 | Miracle Paid Social | Meta and LinkedIn ads, video ad creation | Planned |
 | Miracle Social | Social media, LinkedIn posts, creator and influencer work | Planned |
@@ -188,7 +190,7 @@ Your agent tool also uses tokens of its AI model. The large steps run in sub-age
 
 ## 🧪 Tested on
 
-On 2026-12-04 we ran the full cycle on 7 live sites and one synthetic test set. We did not change any site.
+On 2026-12-04 we ran the full cycle on 7 live sites and one synthetic test set. We did not change any site. So the changes on a live site through a CMS connection are not tested yet. Start with a small batch.
 
 | Site type | CMS | Market | Size |
 |---|---|---|---|
@@ -227,7 +229,7 @@ The tests found problems. Examples: national keywords for local businesses, too 
 ## 🛡️ Safety
 
 - **You approve each change.** The skills prepare changes in batches. Nothing goes live before you approve the batch.
-- **Undo.** Each change goes into `.marketing/changes/log.jsonl` with the old value. You can undo a change or a full batch.
+- **Undo.** Each change goes into `.marketing/changes/log.jsonl` with the old value. You can undo a logged change or a full batch. Changes that you make by hand are not in the log.
 - **No secrets in files.** You log in to DataForSEO and your CMS in your agent tool. The skills never ask for passwords or keys in the chat.
 - **No made-up numbers.** The numbers come from API responses. The reports mark estimates as estimates.
 - **No deletion.** The skills do not delete pages, products or images. They recommend redirects, but you make them.
@@ -252,6 +254,7 @@ Details and sources are in the [CMS guides](skills/seo-fix/references/_shared/cm
 
 - The audit does not check structured data yet.
 - Search data give money values in US dollars. Reports show your currency next to them, with a dated exchange rate and its source.
+- The money values use average click rates. Your real click rates can be different, for example when Google shows an AI Overview.
 - Page speed values are lab values from Lighthouse, not data from real users.
 - Large data pulls run in batches. Some agent tools need more than one session for them. The skill tells you when.
 

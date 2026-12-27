@@ -2,7 +2,7 @@
 
 # Workspace contract
 
-Version: 1.19.0
+Version: 1.20.0
 
 This document sets the structure of the `.marketing/` folder. All repositories of the Miracle suite use this structure. A skill from one repository reads the files that a skill from a different repository wrote. This is how the skills give value to each other.
 
@@ -175,6 +175,9 @@ reports:
 content:
   draft_level: full                # full, outline, brief
   items_per_month: ask             # number of content items the team can do in one month
+value_model:
+  click_rates: []                  # optional; the site's own click rates for rank 1, 2, 3, 4 to 10 and 11 to 20 ("Click rate" in methods.md); empty: the table
+  click_rates_date: ""             # ISO date of the Search Console data
 core:
   schedule:
     enabled: false                 # monthly Miracle Core run (competitor offers, claims and new reviews)
@@ -399,17 +402,26 @@ The body has the difference table and the options that the user did not select.
 
 `keywords.csv` has no value column. Calculate the estimated value of a keyword with the formula below.
 
-Estimated search value: `est_value = volume × click rate × value of one visit`, in USD for each month. The click rate comes from the expected position: 0.15 for positions 1 to 3, 0.04 for 4 to 10, 0.01 for 11 to 20. The value of one visit is `cpc` (a local business uses the national `cpc` when the local one is empty). A publisher never uses `cpc`: it uses `rpm ÷ 1,000`, and `(rpm + affiliate_rpm) ÷ 1,000` for commercial and transactional keywords. A local business uses only local volume. No cluster, gap or plan item shows more than the search value of the full site. All skills use this model for keywords, clusters, gaps and plan items. The full rules are in "Estimated search value" in `methods.md` of the SEO repository. Reports call it "estimated search value", never income.
+Estimated search value: `volume × click rate × value of one visit`, in USD for each month. There are 3 values:
+- `current_value`: with the click rate of the rank now.
+- `est_value`: with the click rate of the target position.
+- `added_value`: `est_value − current_value`, never below 0. It is what the work can add. Clusters, gaps and plan items are sorted by it.
+
+The click rates, the target positions, the value of one visit and the value cap are in "Estimated search value" in `methods.md`. All skills use this model. Reports call it "estimated search value", never income. The value of one visit is `cpc`. A publisher never uses `cpc`: it uses its page RPM and affiliate RPM. A local business uses only local volume.
 
 ## seo/keyword-map.csv
 
 | Column | Type | Note |
 |---|---|---|
-| cluster_id | text | stable: a new run keeps the ID of a cluster with the same primary keyword |
+| cluster_id | text | stable: a new run keeps the ID of a cluster with the same primary keyword and the same market |
 | cluster_name | text | |
 | primary_keyword | text | |
+| location_code | integer | the market of the cluster. One cluster never has keywords of 2 markets. Files before contract 1.20.0 do not have it |
+| language_code | text | the language of the market |
 | total_volume | integer | |
-| est_value | number | estimated search value in USD for each month; the sum of the keyword values |
+| est_value | number | estimated search value at the target position, in USD for each month; the sum of the keyword values |
+| current_value | number | the value at the rank now; 0 if the site does not rank in the top 20 |
+| added_value | number | `est_value − current_value`: what the work can add. The rows are sorted by it. Files before contract 1.20.0 do not have it: calculate it, do not read it as 0 |
 | target_url | text | full URL without the query string, except an identity parameter (Shopify `/collections/vendors?q=<brand>` and `/collections/types?q=<type>`; see "Normalize a URL" in `serp.md`); empty if no page exists |
 | current_rank | integer | |
 | page_status | text | exists, missing, cannibalized, wrong_intent |
@@ -456,7 +468,8 @@ Opportunities from competitors. `seo-content-plan` reads this file.
 | own_url | text | empty if the site does not rank |
 | own_rank | integer | empty if the site does not rank |
 | page_type | text | product, category, landing, comparison, guide, location, tool, profile, post, review, deals, news, other; empty if unknown |
-| est_value | number | the keyword formula; for `page_type`, the competitor's traffic value (`estimated_paid_traffic_cost`) |
+| est_value | number | the value at the target position; for `page_type`, the competitor's traffic value (`estimated_paid_traffic_cost`) |
+| added_value | number | what the work can add: `est_value` minus the value at `own_rank`; without `own_rank`, the same as `est_value`; empty for `page_type` |
 | status | text | open, planned, done, rejected |
 | found_at | date | |
 
@@ -539,7 +552,7 @@ Site and location checks with a fixed ID:
 - `seo-local` (`category: local`, `<check>-<location-id>`): `review_reply_rate`, `review_unanswered_negative`, `review_recent_rating`, `review_speed` (medium or high), `review_trend`, `page_exists`, `unique_text`, `one_page_per_location`, `name_extra_words`, `sab_address_visible`, `sab_area_too_large`, `chain_consistency`.
 - `seo-local`, more checks: `nap_citation_mismatch` (medium or high), `hours_claim_conflict`, `maps_spam_listings`, `booking_link_mismatch` (medium).
 - `seo-content-plan`: `is_4xx_code-<url-slug>` (crawl, high) for a target URL from Labs, the SERP or a sitemap that returns 404 or 410.
-- `seo-links`: `broken_backlinks-<url-slug>` (links, medium or high) for a page with backlinks that returns 4xx or 5xx and has an equivalent live page. The fix is a 301 redirect; `seo-fix` makes it.
+- `seo-links`: `broken_backlinks-<url-slug>` (links, medium or high) for a page with backlinks that returns 4xx or 5xx and has an equivalent live page. The fix is a 301 redirect. `seo-fix` recommends it with source and target. The user makes it.
 
 ## seo/drafts/<item_id>.md and seo/page-packages/<item_id>.md
 
@@ -564,7 +577,8 @@ Never write reviews, ratings, test claims ("we tested"), prices or addresses tha
 | cluster_id | text | |
 | primary_keyword | text | |
 | page_type | text | product, category, landing, comparison, guide, location, tool, profile, post, review, deals, news, other |
-| est_value | number | |
+| est_value | number | the value at the target position |
+| added_value | number | what the work can add. The score uses it |
 | priority | integer | 1 is the highest |
 | due_month | text | `YYYY-MM`; empty for `backlog` |
 | peak_month | integer | optional; the next peak month (1 to 12) of the primary keyword ("Season" in `methods.md`); empty if no peak or no data |
@@ -574,7 +588,7 @@ Never write reviews, ratings, test claims ("we tested"), prices or addresses tha
 | brief_path | text | `seo-write` writes it with the brief |
 | draft_path | text | `seo-write` writes it with the draft |
 
-`est_value` is the estimated search value in USD, on the same scale for all items. `seo-content-plan` calculates it. It can be more than the value cap in `methods.md`. Reports then show "more than <cap>". `item_id` is stable: `p` and 3 or more digits, for example `p001`. A new plan run keeps the IDs of the earlier items.
+`est_value` and `added_value` are in USD, on the same scale for all items. `seo-content-plan` calculates them. Another skill that adds an item can leave `added_value` empty. The values can be more than the value cap in `methods.md`. Reports then show "more than <cap>". `item_id` is stable: `p` and 3 or more digits, for example `p001`. A new plan run keeps the IDs of the earlier items.
 
 ## Status values and who sets them
 

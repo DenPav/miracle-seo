@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 (2026-12-27)
+
+- New value model. The skills now sort work by `added_value`: what the work can add. Before, a keyword at rank 1 could be first in the list, although nothing could be won.
+  - `keyword-map.csv` has `current_value`, `est_value` and `added_value`. `gaps.csv` and `content-plan.csv` have `added_value`.
+  - A page at rank 4 to 10 has the target position 3. Before, it had no better target.
+- New click rates: 0.12, 0.045 and 0.035 for ranks 1, 2 and 3; 0.015 for ranks 4 to 10; 0.003 for ranks 11 to 20. The source and its limits are in `methods.md`. All money values are lower than before. Do not compare them with older reports.
+- `cluster.mjs --click-rates` uses the site's own click rates from Search Console.
+- `cluster.mjs` never puts keywords of 2 markets in one cluster. The map has `location_code` and `language_code`. `--market` updates one market and keeps the others. Older maps still work.
+- One rule for redirects in all skills: `seo-fix` recommends them, and you make them. When you say that a redirect is done, `seo-fix` checks it.
+- `seo-fix` reads the current value again before each write. If someone changed the field after your approval, it stops and asks you.
+- The README says what is not tested yet and how large a full cycle is.
+- Workspace contract 1.20.0.
+
 ## 0.2.0 (2026-12-27)
 
 Miracle SEO now uses the files of [Miracle Core](https://github.com/DenPav/miracle-core), if they exist in `.marketing/core/`. Without these files, all skills work as before.
@@ -10,7 +23,7 @@ Miracle SEO now uses the files of [Miracle Core](https://github.com/DenPav/mirac
 - A skill that uses draft Core items reminds you to confirm them.
 - New field `own_other_sites` in `business.md` for your other sites and brands. `seo-setup` moves the old body section "Own other sites" to this field.
 - `seo-local` finds review replies with `has_owner_answer`.
-- The spam check of Google results is on by default in DataForSEO, and it doubles the task price. The recipe says this now (tested on 2026-12-27).
+- The spam check of Google results is on by default in DataForSEO, and it changes the task price. The recipe says this now (tested on 2026-12-27).
 - Workspace contract 1.19.0.
 
 ## 0.1.0 (2026-12-14)
@@ -32,7 +45,7 @@ Miracle SEO now uses the files of [Miracle Core](https://github.com/DenPav/mirac
   - Keyword research uses 150 keywords by default.
   - Smaller calls for agent tools without a shell.
 - Apply the fixes from a second full-cycle test on dataforseo.com on 2026-12-04. Main changes:
-  - SERP tasks send `"resolve_poisoned_results": false`. Without it, the API used `true`, and each Google organic task cost 2 times more.
+  - SERP tasks send `"resolve_poisoned_results": false`. Without it, the API used `true`, and each Google organic task cost more.
   - SERP task IDs come from the `task_post` response, so the agent does not copy them from `tasks_ready`.
   - New keywords come from `keyword_suggestions` with short offer terms. `keyword_ideas` is a second option with a topic check.
   - Recipes L4 and L8 have a main-host filter, so subdomain rows are not paid for.
@@ -52,7 +65,7 @@ Miracle SEO now uses the files of [Miracle Core](https://github.com/DenPav/mirac
   - `seo-pages` writes a page package when the CMS has no create method. Image method `own` for product and app images.
   - One set of cost estimates for all skills.
 - Apply the fixes from 7 verification tests on 2026-12-04 and 2026-12-05. The sites were a US Shopify shop, a dental practice with 3 offices, a Spanish travel blog and a US SaaS site. Also a Squarespace studio, a Polish WooCommerce shop and dataforseo.com. Main changes:
-  - New value model in `methods.md` ("Estimated search value"). It uses local volume for local businesses and a click rate by expected position (0.15, 0.04, 0.01). Publishers use the RPM (default USD 10 or USD 3, stated in the report). A cap stops values above the search value of the full site. Values above the cap show as "more than <cap>". Reports say "estimated search value", never income.
+  - New value model in `methods.md` ("Estimated search value"). It uses local volume for local businesses and a click rate by expected position (0.15, 0.04, 0.01). Publishers use the RPM (with a default by market, stated in the report). A cap stops values above the search value of the full site. Values above the cap show as "more than <cap>". Reports say "estimated search value", never income.
   - `cluster.mjs` uses this model (`--rpm`, `--cap`). It ignores an old Labs rank 1 to 10 that the live SERP does not show. It keeps the brand cluster (`--brand`) and skips rejected keywords.
   - Keywords that always stay after the value cut: own brand, comparison, integration, quick wins, local terms and `partner_brands`. Rejected keywords keep `status: rejected`, and the later skills skip them.
   - Workspace contract: `rpm`, `partner_brands`, competitor `priority`, `keywords.csv` `status` and `serp-queue.csv` `pack_rank`. Also the `cms` values `squarespace` and `other`, a `note` in the change log and the fixed site and local issue IDs.

@@ -20,11 +20,11 @@ Severity of the effect: a problem that stops pages from loading, from indexing o
 
 Join issues of the same page and the same fix into one action. Skip an issue with the same `check` and the same fix as an action that is already in the list. Example: a slow template on 2 pages is one action.
 
-Do not compare the `est_value` of an issue with the `est_value` of a plan item. They use different methods.
+Do not compare the `est_value` of an issue with the value of a plan item. They use different methods.
 
 One issue has one owner. A plan item and an `seo-fix` change for the same page and the same field are one action. Do not show both.
 
-Write each action as one sentence with a verb: "Redirect HTTP to HTTPS on all pages." Add the estimated search value if it exists. Use the wording and the value cap in "Estimated search value" in [keyword methods](_shared/methods.md): show a value above the cap as "more than <cap>". Exceptions:
+Write each action as one sentence with a verb: "Redirect HTTP to HTTPS on all pages." Add the value if it exists. For a plan item, use the estimated added search value (`added_value`, or `est_value` when it is empty). For an issue, use the estimated search value. Use the wording and the value cap in "Estimated search value" in [keyword methods](_shared/methods.md): show a value above the cap as "more than <cap>". Exceptions:
 - Do not show the value of a plan item from a `page_type` gap. It is the competitor's traffic value, not a value for the site.
 - Do not show the value of a site-wide or template issue on the home page, for example image alt text or render-blocking files. The home page value is the brand traffic, not the effect of the fix.
 - If you do not show a value, show the monthly searches and the current rank, for example "201,000 searches a month, rank 11".
@@ -77,7 +77,7 @@ Add this section only when `business_types` has `local` and `seo/local-grid.csv`
 
 ## Content plan table
 
-Columns: month, action, page or topic, primary keyword, monthly searches, estimated search value, effort. Only the 3 months of the plan. Write the backlog size in one sentence.
+Columns: month, action, page or topic, primary keyword, monthly searches, rank now, estimated added search value (`added_value`), effort. Only the 3 months of the plan. Write the backlog size in one sentence.
 
 Add one sentence under the table, in the user's language: "The values of the items do not add up to an income. The site will not get all these positions at the same time."
 
@@ -127,7 +127,7 @@ The warning says: the Google results of this run look wrong, so ranks, page grou
 Write 3 to 5 short sentences:
 - The data sources: DataForSEO (with the date of the data) and Search Console, if connected.
 - The estimated search value: the sentence from "Estimated search value" in [keyword methods](_shared/methods.md). It is an estimate for sorting, not income or a forecast. For a publisher, give the page RPM and the affiliate RPM, and say which one is a default.
-- Speed: say which data type the report shows. See "Speed data" below.
+- Speed: say which data type the report shows. See "Speed data" above.
 - Ranks: a rank from a SERP check is from one location and one device. Real users can see different results.
 - Basis: the scores, the severities and the thresholds are Miracle SEO rules for sorting (see "Basis of rules" in [keyword methods](_shared/methods.md)). Do not call them Google rules. No one can guarantee a ranking.
 - The crawl page limit, if the crawl stopped at it.

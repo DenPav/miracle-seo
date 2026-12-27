@@ -2,7 +2,7 @@
 name: seo-fix
 description: Use to fix SEO issues on the live site through the connected CMS - SEO titles, meta descriptions, H1 headings, image alt text, internal links and canonical links - in batches that the user approves, with a log and undo. Also applies approved page updates from seo-write. Recommends 301 redirects but does not make them. Run seo-audit or seo-keywords first. To build new pages, see seo-pages.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   suite: miracle
 ---
 
@@ -33,7 +33,7 @@ This skill changes the site to fix the issues that other skills found. It prepar
 
 1. Take the open issues with a fix in [allowed changes](references/allowed-changes.md). Skip an issue whose `issue_id` is in `source_id` of an item in `content-plan.csv` that is not `rejected`: the page update of `seo-write` applies that fix. One issue has one owner skill (see "Owner of an issue" in [allowed changes](references/allowed-changes.md)). Sort them by severity, then by `est_value`.
 2. Add the approved updates from `seo-write`.
-3. Put the issues that are not allowed in a "recommendations" list. Example: redirects. Also add the plan items with `action: merge`, `redirect` or `prune` and `status: planned` for the current month, with the exact source and target URLs. When the user says that such a change is done, read the live page. Then set the item to `status: published`.
+3. Put the issues that are not allowed in a "recommendations" list. Example: redirects. Also add the plan items with `action: merge`, `redirect` or `prune` and `status: planned` for the current month, with the exact source and target URLs. When the user says that such a change is done, check it. For a redirect, request the old URL without following redirects. The status must be 301 or 308, and the location must be the target URL. The target must return 200. Then set the item to `status: published` and a linked issue to `live`. Else tell the user what is wrong, and keep the status.
 4. Some issue rows are for many pages: `url` is empty, or the issue ID ends in `-all`. For such a row, get up to 9 example pages with recipe O3 in [On-Page recipes](references/_shared/dataforseo/onpage.md), 3 pages in each call. Use the crawl task ID from `research-log.jsonl`. Put the pages in the batch. Tell the user that the template can have the same problem on more pages.
 5. Read the CMS guide for the `cms` value, or `other.md`. If the CMS has no method for a field, put the change in a "manual changes" list. Example: image alt text on WordPress. Give the user the exact old and new values, so they can make the change in the CMS.
 
@@ -73,10 +73,11 @@ Do not continue without a clear approval of the batch.
 ### Step 5. Publish the approved changes
 
 1. Set `status: approved` for each approved change in the log, and `approved` for its issue. Set `status: rejected` for the other changes, and set their issues back to `open`.
-2. Make or publish each approved change in the CMS. Follow the CMS guide.
-3. After each change, read the field again. If it has the new value, set `status: published`. Else set `status: failed` and keep the error message.
-4. Set the linked issue to `status: live`. For a page text change from `seo-write`, set the item in `content-plan.csv` to `status: published`.
-5. Tell the user the result: published, failed, and the next batch.
+2. Before each change, read the current value of the field again. If it is not the `before` value of the log, someone changed it after the approval. Do not write. Set the change back to `drafted` with the new `before` value. Show it to the user and ask again.
+3. Make or publish the approved change in the CMS. Follow the CMS guide.
+4. After each change, read the field again. If it has the new value, set `status: published`. Else set `status: failed` and keep the error message.
+5. Set the linked issue to `status: live`. For a page text change from `seo-write`, set the item in `content-plan.csv` to `status: published`.
+6. Tell the user the result: published, failed, stopped because the value changed, and the next batch.
 
 In preview mode, the user makes the changes. After approval:
 1. Set the changes to `status: approved` and the linked issues to `status: planned`. Give the user the manual changes list, with the steps in the CMS guide.

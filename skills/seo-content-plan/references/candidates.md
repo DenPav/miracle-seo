@@ -43,7 +43,7 @@ If a page exists, make an `update` item for it. Calculate its value again (see "
 | `action: optimize` | `update`. A product page as target: see "Category target" below. | the type of the target page |
 | `page_status: wrong_intent` | `new` with the correct type, or `update` if the page can change type | the most frequent type in the top 10 |
 | `action: merge` or `redirect` | `merge` or `redirect` | the type of the page to keep |
-| `action: differentiate` | `update` of the other page. Its primary keyword is the best keyword of that page in `keywords.csv` (`current_url`) that is not in the cannibalized cluster. Its `est_value` is the value of that keyword, or of the cluster of that keyword. Never use the keyword or the value of the cannibalized cluster: the kept page keeps them. If the page has no other keyword, use the topic of its title and leave `est_value` empty. | the type of the other page |
+| `action: differentiate` | `update` of the other page. Its primary keyword is the best keyword of that page in `keywords.csv` (`current_url`) that is not in the cannibalized cluster. Its values (`est_value` and `added_value`) are the values of that keyword, or of the cluster of that keyword. Never use the keyword or the value of the cannibalized cluster: the kept page keeps them. If the page has no other keyword, use the topic of its title and leave the values empty. | the type of the other page |
 | `action: review` | none. Ask the user to select an action in `seo-keywords` first. | — |
 
 Write `source: keyword_map` and the `cluster_id` in `source_id`.
@@ -138,7 +138,7 @@ A removed page with no equivalent page returns 404 or 410. Redirect a removed pa
 ## Join
 
 1. If 2 candidates have the same target page, join them into one item. Keep all sources and all source IDs, separated by `|`.
-2. Join 2 `new` candidates when one of these is true. Keep the candidate with the higher `est_value`. Write the other primary keyword in the report as a secondary keyword.
+2. Join 2 `new` candidates when one of these is true. Keep the candidate with the higher `added_value`. Write the other primary keyword in the report as a secondary keyword.
    - They have the same cluster or the same primary keyword.
    - Their primary keywords have the same words after you remove word order, plural forms, hyphens and filler words. Filler words are "best", "top", "free", "in", "for", "near" and the same words in the market language. Example: "fitness app" and "best fitness apps".
    - Their top 10 results in `serp-queue.csv` share 3 or more URLs.
@@ -147,6 +147,6 @@ A removed page with no equivalent page returns 404 or 410. Redirect a removed pa
    - A `page_type` gap item and keyword gaps of the same page type. Use the keyword with the highest value as the primary keyword.
 3. If 2 candidates have the same primary keyword, keep one, also when the target URLs differ.
 4. A target URL can be a language version for another market (a folder in `language_paths` of `business.md`) or a feed URL (`/feed/`). Then use the page in the primary language.
-5. Use the primary keyword of the candidate with the highest `est_value` that names an offer (filter 6 in [keyword methods](_shared/methods.md)). Never use an empty primary keyword when a joined candidate has one. For synonyms with the same volume, use the head-term rule of filter 1, not the shortest form.
+5. Use the primary keyword of the candidate with the highest `added_value` that names an offer (filter 6 in [keyword methods](_shared/methods.md)). Never use an empty primary keyword when a joined candidate has one. For synonyms with the same volume, use the head-term rule of filter 1, not the shortest form.
 
 Two single-keyword candidates can ask the same question in different words. If the rules above do not join them, show them to the user as a pair. The user decides.

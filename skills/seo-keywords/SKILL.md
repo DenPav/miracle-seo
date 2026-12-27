@@ -2,7 +2,7 @@
 name: seo-keywords
 description: Use for keyword research, keyword clusters, the keyword-to-page map, or pages that compete for the same keyword (cannibalization). Collects the site's own keywords, with competitor keywords and seed terms as extra sources, adds volume, difficulty and intent, groups them by Google top-10 overlap and maps each group to a page. Run seo-setup first. For competitor gaps, see seo-competitors. For the page plan, see seo-content-plan.
 metadata:
-  version: 0.2.0
+  version: 0.3.0
   suite: miracle
 ---
 
@@ -92,7 +92,9 @@ For a local business, send the SERP tasks for the town, not for the country. See
    ```bash
    node <skill-folder>/scripts/cluster.mjs --dir .marketing/seo --domain <domain> --subdomains <subdomains from business.md, comma-separated> --brand "<brand of business.md and its other spellings, comma-separated>" --cap <USD> [--lang-prefixes <folders in language_paths of the other languages, comma-separated>] [--rpm <USD> --affiliate-rpm <USD>] [--other-type-domains @<file>] [--ignore-domains @<platform domains file>,@<file>] [--site-urls <sitemap URL list>,<crawl pages CSV>] [--synonyms <file>] [--local --towns "<town1>,<town2>"] [--info-max-cpc <USD>]
    ```
-   The script calculates the estimated search value with "Estimated search value" in [keyword methods](references/_shared/methods.md). The click rate comes from the rank of the site and `keyword_difficulty`.
+   The script calculates `current_value`, `est_value` and `added_value` with "Estimated search value" in [keyword methods](references/_shared/methods.md). It sorts the map by `added_value`: what the work can add.
+   - `--market`: give it when `keywords.csv` has 2 or more markets, for example `--market 2372:en`. Run the script one time for each market, with the other options of that market. It keeps the map rows of the other markets. The same keyword in 2 countries makes 2 clusters, because each market has its own results, volume and page.
+   - `--click-rates`: only when the site's own Search Console data agrees with the conditions of "Click rate" in methods.md.
    - `--cap`: always give it. Use `metrics.organic.estimated_paid_traffic_cost` of L2 (or of the primary L1 row) from the cache of `seo-setup`. For a `publisher`, use the RPM formula of "Value cap" in methods.md, on the same scale as its keyword values. If the value is 0 or missing, use the fallback of "Value cap". The script counts the clusters above the cap.
    - `--rpm` and `--affiliate-rpm`: for a `publisher`, give `rpm` of `business.md` in USD, or the default of methods.md. If it has `affiliate_click`, also give `affiliate_rpm` in USD, or `rpm` when it is empty. A publisher never uses the CPC.
    - `--other-type-domains`: the domains of a page type that the site does not have. Save them to a file in `cache/`, one domain on each line, and give `@<file>`. The script then applies the page-type sign of a hard keyword ("Click rate" in methods.md). Use the groups of [platform domains](references/_shared/dataforseo/platform-domains.md) and the domains of this type that you see in `serp-queue.csv`:
@@ -116,7 +118,7 @@ For a local business, send the SERP tasks for the town, not for the country. See
 4. Check each cluster with `page_status: missing` or `exists`. Set `page_status: wrong_intent` if the target page type does not match the results. See [clusters](references/clusters.md).
 5. Do the page check for each `missing` cluster: compare with the titles, H1 and slugs of the crawl and the sitemaps, with transliteration and synonyms. Also check the `current_url` of its keywords in `keywords.csv`. A URL that returns 200 can be a soft 404. See [clusters](references/clusters.md).
    - Check that each `target_url` and each page that you find returns 200: the status in the crawl, or one HEAD request without redirects. A 404, 410 or redirect is not a target. Find the live page, and write the dead URL as an issue. See "Live target" in [clusters](references/clusters.md).
-   - If the page check changes a cluster from `missing` to `exists`, write the page to `keyword-map.csv` and run `cluster.mjs` again. It recalculates `est_value` with the click rate of a page that exists, and it keeps your decision. Without Node.js, recalculate by hand.
+   - If the page check changes a cluster from `missing` to `exists`, write the page to `keyword-map.csv` and run `cluster.mjs` again. It recalculates the values with the click rate of a page that exists, and it keeps your decision. Without Node.js, recalculate by hand.
    - If the page check finds 2 or more own pages for a `missing` cluster, write `cannibalized`, the target page and `competing_urls`. If you decide that 2 pages do not compete (different intents, see [cannibalization](references/cannibalization.md)), write `exists`, `keep` and `competing_urls`. The script keeps these values in the next run.
    - When the crawl of `seo-audit` finishes after this step, do the page check again with the crawl.
 6. Correct targets in other language folders, feed URLs and the brand cluster. See "Pages that are not the target" in [clusters](references/clusters.md).
@@ -129,12 +131,12 @@ Follow [cannibalization](references/cannibalization.md) for each cluster with `p
 2. Recommend one action for each other page: `merge`, `redirect` or `differentiate`.
 3. Add one row to `seo/issues.csv` for each cluster. Use `category: keywords` and `check: cannibalization`.
 
-Do not change the site. `seo-fix` makes the changes after the user approves them.
+Do not change the site. `seo-fix` changes links and canonical links after the user approves them. It recommends redirects and merges with source and target, and the user makes them.
 
 ### Step 8. Report
 
-1. Show the user a summary in 10 lines or fewer: number of keywords, clusters, missing pages, cannibalized clusters, top 5 clusters by value. Call the value "estimated search value", not income. Say in one sentence how it is calculated.
-2. Write `reports/YYYY-MM-DD-keywords.md` with the top 20 clusters and all cannibalization cases. If you read Core files, add the report line of [read Core files](references/_shared/core/read-core.md) and the count of `labs_core` rows that stayed.
+1. Show the user a summary in 10 lines or fewer: number of keywords, clusters, missing pages, cannibalized clusters, top 5 clusters by `added_value`. Call it "estimated added search value", not income. Give the number of clusters that the site already wins (rank 1 to 3), and their `current_value`. Say in one sentence how it is calculated.
+2. Write `reports/YYYY-MM-DD-keywords.md` with the top 20 clusters by `added_value` and all cannibalization cases. If you read Core files, add the report line of [read Core files](references/_shared/core/read-core.md) and the count of `labs_core` rows that stayed.
 3. Recommend the next skill: `seo-content-plan` for missing pages, or `seo-fix` for cannibalization.
 
 ## Data recipes
@@ -177,4 +179,4 @@ The file formats are in the [workspace contract](references/_shared/workspace-co
 - `seo-setup`: must run first.
 - `seo-competitors`: keyword gaps against each competitor.
 - `seo-content-plan`: turns missing and weak clusters into a page plan.
-- `seo-fix`: makes the approved merge and redirect changes.
+- `seo-fix`: recommends merges and redirects with source and target. The user makes them.

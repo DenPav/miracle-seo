@@ -38,14 +38,18 @@
 //                  contains a brand name and has the intent `navigational`. Google shows the home page and
 //                  other pages of the site (sitelinks) for it. When the home page is the best own page and
 //                  ranks 1 to 3, the cluster is not cannibalized: the script writes `exists` and `keep`.
-// Value of a keyword (methods.md, "Estimated search value"):
-//   search_volume x click rate at the expected position x value of one visit.
-//   Click rate: 0.15 (the site ranks 1 to 3), 0.04 (ranks 4 to 20, or a new page with keyword_difficulty 0 to 30),
-//   0.01 (ranks lower than 20, a page of the cluster exists but does not rank for the keyword, or a new page with
-//   keyword_difficulty 31 or more or empty). The rank is the SERP rank, else the Labs rank 11 or lower.
-//   A rank of 11 to 20 gets 0.01 when the SERP is of another page type (--other-type-domains): better text alone
-//   does not move the page into the top 10 of such a keyword.
-//   A new page also gets 0.01 (position 11 to 20) when one of these is true:
+// Three values of a keyword (methods.md, "Estimated search value"), each: search_volume x click rate x value of one visit.
+//   current_value: with the click rate of the rank now (0 when the site does not rank in the top 20).
+//   est_value:     with the click rate of the target position.
+//   added_value:   est_value - current_value. It is what the work can add. The map is sorted by it.
+//   Click rates: rank 1: 0.12, rank 2: 0.045, rank 3: 0.035, rank 4 to 10: 0.015, rank 11 to 20: 0.003.
+//   Target: rank 1 to 3 keeps its rank (added_value 0). Rank 4 to 10: rank 3. Rank 11 to 20: 4 to 10.
+//   A new page with keyword_difficulty 0 to 30: 4 to 10. All others (ranks lower than 20, a page of the cluster
+//   exists but does not rank for the keyword, a new page with a higher or empty keyword_difficulty): 11 to 20.
+//   The rank is the SERP rank, else the Labs rank 11 or lower.
+//   A page that ranks 4 to 20 keeps its group when the SERP is of another page type (--other-type-domains):
+//   better text alone does not move the page up for such a keyword.
+//   A new page also gets the target 11 to 20 when one of these is true:
 //   - head term: the volume is more than 10 times the median volume of the keywords that the site ranks for
 //     (SERP rank or Labs rank). The rule needs 5 or more such keywords.
 //   - other page type: more than half of the top URLs are on --other-type-domains.
@@ -67,7 +71,14 @@
 //                  guides for a shop, directories for a local business), separated by commas, or @<file> with
 //                  one domain on each line. Subdomains count too.
 // --cap:          the value cap of the site in USD (methods.md, "Value cap"). The script writes the calculated
-//                  value, and counts the clusters above the cap in the summary.
+//                  value, and counts the clusters with an added_value above the cap in the summary.
+// --click-rates:  the site's own click rates from Search Console, for example "0.2,0.09,0.06,0.02,0.004": the rates
+//                  for rank 1, 2, 3, 4 to 10 and 11 to 20. See "Click rate" in methods.md for the conditions.
+// --market:       one market of keywords.csv, as <location_code>:<language_code>, for example 2372:en. The script then
+//                  reads and changes only the rows of this market, and keeps the map rows of the other markets.
+//                  Use it when keywords.csv has 2 or more markets: --lang-prefixes, --brand, --towns, --cap, --rpm and
+//                  the other options are different for each market. Without it, the script still never puts
+//                  2 markets in one cluster.
 // --ctr:          old option: one click rate for all keywords. It replaces the click rates by position.
 //                  Use it only to compare with an earlier run.
 // Rows of keywords.csv with status "rejected" are not clustered. They keep their row, without a cluster.
@@ -125,7 +136,7 @@ function fail(msg) { console.error(`Error: ${msg}`); process.exit(1); }
 const warn = (msg) => console.error(`Warning: ${msg}`);
 
 // ---------- Arguments ----------
-const known = new Set(["dir", "domain", "subdomains", "lang-prefixes", "brand", "threshold", "ctr", "max-cpc", "rpm", "affiliate-rpm", "cap", "other-type-domains", "site-urls", "ignore-domains", "synonyms", "towns", "info-max-cpc"]);
+const known = new Set(["dir", "domain", "subdomains", "lang-prefixes", "brand", "threshold", "ctr", "max-cpc", "rpm", "affiliate-rpm", "cap", "other-type-domains", "site-urls", "ignore-domains", "synonyms", "towns", "info-max-cpc", "click-rates", "market"]);
 const flags = new Set(["accept-short-serps", "local"]);
 const args = {};
 const argv = process.argv.slice(2);
@@ -148,6 +159,16 @@ if (!Number.isInteger(threshold) || threshold < 1) fail("--threshold must be a w
 const ctr = args.ctr === undefined ? null : Number(args.ctr);
 if (ctr !== null && !(ctr > 0 && ctr <= 1)) fail("--ctr must be a number more than 0 and not more than 1.");
 if (ctr !== null) warn(`--ctr ${ctr} replaces the click rates by position of methods.md. Use it only to compare with an earlier run.`);
+let rates = [0.12, 0.045, 0.035, 0.015, 0.003]; // rank 1, 2, 3, 4 to 10, 11 to 20 (methods.md, "Click rate")
+if (args["click-rates"] !== undefined) {
+  rates = args["click-rates"].split(",").map((x) => (x.trim() === "" ? NaN : Number(x)));
+  if (rates.length !== 5 || rates.some((x) => !(x > 0 && x <= 1))) fail('--click-rates needs 5 numbers between 0 and 1, for rank 1, 2, 3, 4 to 10 and 11 to 20. Example: "0.2,0.09,0.06,0.02,0.004".');
+  if (rates.some((x, i) => i && x > rates[i - 1])) fail("--click-rates: a lower position has a higher rate than a better position. The data is too small. Do not give the option.");
+}
+const marketKey = (l, g) => `${String(l ?? "").trim()}:${String(g ?? "").trim().toLowerCase()}`;
+const onlyMarket = args.market === undefined ? null : args.market.trim().toLowerCase();
+if (onlyMarket !== null && !/^\d+:[a-z]{2,3}([-_][a-z]+)*$/.test(onlyMarket)) fail("--market must be <location_code>:<language_code>, for example 2372:en.");
+const inMarket = (r) => onlyMarket === null || marketKey(r.location_code, r.language_code) === onlyMarket;
 const rpm = args.rpm === undefined ? null : Number(args.rpm);
 if (rpm !== null && !(rpm > 0)) fail("--rpm must be a number more than 0 (USD for 1,000 page views).");
 const cap = args.cap === undefined ? null : Number(args.cap);
@@ -332,20 +353,39 @@ function visitValue(m) {
   const cpc = intent === "informational" && infoMax !== null && m.cpc ? Math.min(m.cpc, infoMax) : m.cpc;
   return Math.min(maxCpc, cpc || fallback);
 }
-function clickRate(m, hasPage) {
+// The click rate of a rank now. 0 when the site does not rank in the top 20.
+function currentRate(m) {
+  const r = m.rank;
+  if (!(r >= 1 && r <= 20)) return 0;
+  if (ctr !== null) return ctr;
+  return r <= 3 ? rates[Math.round(r) - 1] : r <= 10 ? rates[3] : rates[4];
+}
+// The click rate of the target position (methods.md, "Click rate").
+function targetRate(m, hasPage) {
   if (ctr !== null) return ctr;
   const r = m.rank;
-  if (r >= 1 && r <= 3) return 0.15;
-  if (r >= 4 && r <= 10) return 0.04;
-  // Rank 11 to 20: expected position 4 to 10, but a SERP of another page type keeps it at 11 to 20 (methods.md, "Click rate").
-  if (r >= 11 && r <= 20) return m.otherType ? 0.01 : 0.04;
-  if (r > 20 || hasPage) return 0.01;
-  // A new page: a head term or a SERP of another page type gets position 11 to 20 (methods.md).
-  if (m.headTerm || m.otherType) return 0.01;
+  if (r >= 1 && r <= 3) return currentRate(m);
+  // Better text alone does not move a page up in a SERP of another page type.
+  if (r >= 4 && r <= 10) return m.otherType ? rates[3] : rates[2];
+  if (r >= 11 && r <= 20) return m.otherType ? rates[4] : rates[3];
+  if (r > 20 || hasPage) return rates[4];
+  // A new page: a head term or a SERP of another page type gets position 11 to 20.
+  if (m.headTerm || m.otherType) return rates[4];
   const kd = num(m.r.keyword_difficulty);
-  return Number.isFinite(kd) && kd <= 30 ? 0.04 : 0.01;
+  return Number.isFinite(kd) && kd <= 30 ? rates[3] : rates[4];
 }
-const kwValue = (m, hasPage = false) => m.vol * clickRate(m, hasPage) * visitValue(m);
+const kwValue = (m, hasPage = false) => m.vol * targetRate(m, hasPage) * visitValue(m);
+const kwCurrent = (m) => m.vol * currentRate(m) * visitValue(m);
+const round2 = (x) => Math.round(x * 100) / 100;
+// The values of a cluster: the sum of its keywords. A Google Ads group counts one time, with its best values.
+function clusterValues(groups, hasPage) {
+  let est = 0, current = 0;
+  for (const g of groups.values()) {
+    est += Math.max(...g.map((m) => kwValue(m, hasPage)));
+    current += Math.max(...g.map(kwCurrent));
+  }
+  return { est_value: round2(est), current_value: round2(current), added_value: round2(Math.max(0, est - current)) };
+}
 
 // ---------- Words ----------
 // Words: lower case, without accents, split on all characters that are not letters or digits.
@@ -429,7 +469,7 @@ const key = (k, l, g) => `${String(k).trim().normalize("NFC").toLowerCase()}|${S
 const serp = new Map();
 let urlCounts = [];
 for (const q of queue.rows) {
-  if (q.status !== "done" || !q.top_urls) continue;
+  if (!inMarket(q) || q.status !== "done" || !q.top_urls) continue;
   const urls = q.top_urls.split("|").map((u) => u.trim()).filter(Boolean);
   urlCounts.push(urls.length);
   serp.set(key(q.keyword, q.location_code, q.language_code), {
@@ -438,7 +478,7 @@ for (const q of queue.rows) {
     siteUrl: (q.site_url || "").trim(), siteRank: num(q.site_rank) || null,
   });
 }
-const notDone = queue.rows.filter((q) => q.status === "queued" || q.status === "posted").length;
+const notDone = queue.rows.filter((q) => inMarket(q) && (q.status === "queued" || q.status === "posted")).length;
 if (notDone) warn(`${notDone} rows in serp-queue.csv are not done. Finish the SERP batches first.`);
 
 // Guard against poisoned SERPs. It uses only signals of each row: normal results have 9 or 10 URLs.
@@ -450,7 +490,7 @@ const shortRows = urlCounts.filter((c) => c < 8).length;
   if (sorted.length >= 10 && shortRows * 2 > sorted.length && !args["accept-short-serps"]) {
     let failed = 0;
     for (const q of queue.rows) {
-      if (q.status !== "done" || !q.top_urls) continue;
+      if (!inMarket(q) || q.status !== "done" || !q.top_urls) continue;
       if (q.top_urls.split("|").filter((u) => u.trim()).length < 8) { q.status = "failed"; failed++; }
     }
     writeFileSync(join(dir, "serp-queue.csv"), toCsv(queue.head, queue.rows));
@@ -465,7 +505,7 @@ const seen = new Set();
 const items = [];
 let rejected = 0;
 for (const r of kw.rows) {
-  if (!String(r.keyword || "").trim()) continue;
+  if (!String(r.keyword || "").trim() || !inMarket(r)) continue;
   if (String(r.status || "").trim().toLowerCase() === "rejected") {
     rejected++;
     if ("cluster_id" in r) r.cluster_id = "";
@@ -473,12 +513,16 @@ for (const r of kw.rows) {
     continue;
   }
   const k = key(r.keyword, r.location_code, r.language_code);
-  const it = { r, k, dup: seen.has(k), vol: numOr0(r.search_volume), cpc: numOr0(r.cpc) };
+  const it = { r, k, mk: marketKey(r.location_code, r.language_code), dup: seen.has(k), vol: numOr0(r.search_volume), cpc: numOr0(r.cpc) };
   if (it.dup) warn(`Duplicate keyword counted one time: "${r.keyword}"`);
   seen.add(k);
   items.push(it);
 }
 const uniq = items.filter((it) => !it.dup);
+if (onlyMarket !== null && !items.length) fail(`keywords.csv has no active row for --market ${onlyMarket}. Check location_code and language_code.`);
+const markets = [...new Set(uniq.map((it) => it.mk))];
+if (markets.length > 1) warn(`keywords.csv has ${markets.length} markets (${markets.join(", ")}). The script makes separate clusters for each market. ` +
+  "But the other options apply to all of them. Run the script one time for each market with --market.");
 // Verbs of the languages of the keywords (language_code, for example "en" or "pt-BR").
 const langs = [...new Set(uniq.map((it) => String(it.r.language_code || "").trim().toLowerCase().split(/[-_]/)[0]).filter(Boolean))];
 verbSet = new Set(langs.flatMap((l) => (VERBS[l] || "").split(/\s+/).filter(Boolean)));
@@ -500,12 +544,14 @@ for (const it of uniq) {
 }
 
 // New-page rules of methods.md: head terms and SERPs of another page type.
-const rankedVols = uniq.filter((it) => it.rank && it.rank <= 100 && it.vol > 0).map((it) => it.vol).sort((a, b) => a - b);
 // Not for a local business (--local): its K1 volumes are small, so most service keywords would be head terms.
-const medianRankedVol = !isLocal && rankedVols.length >= 5 ? rankedVols[Math.floor((rankedVols.length - 1) / 2)] : null;
+const medianRankedVol = new Map(markets.map((mk) => {
+  const vols = uniq.filter((it) => it.mk === mk && it.rank && it.rank <= 100 && it.vol > 0).map((it) => it.vol).sort((a, b) => a - b);
+  return [mk, !isLocal && vols.length >= 5 ? vols[Math.floor((vols.length - 1) / 2)] : null];
+}));
 const isOtherType = (u) => { const h = normUrl(u).split(/[/?]/)[0]; return otherTypes.some((d) => h === d || h.endsWith("." + d)); };
 for (const it of uniq) {
-  it.headTerm = medianRankedVol !== null && it.vol > 10 * medianRankedVol;
+  it.headTerm = medianRankedVol.get(it.mk) !== null && it.vol > 10 * medianRankedVol.get(it.mk);
   it.otherType = !!(otherTypes.length && it.s && it.s.raw.length && it.s.raw.filter(isOtherType).length * 2 > it.s.raw.length);
 }
 
@@ -542,35 +588,60 @@ const isIgnored = (nu) => {
   for (const d of ignoreDomains) if (h === d || h.endsWith("." + d)) return true;
   return false;
 };
-const urlFreq = new Map();
-for (const it of withSerp) for (const u of it.s.urls) urlFreq.set(u, (urlFreq.get(u) || 0) + 1);
-const genericUrls = new Map();
-if (withSerp.length >= 30) {
+const genericUrls = new Map(); // "<market> <url>" -> number of SERPs
+for (const mk of markets) {
+  const list = withSerp.filter((it) => it.mk === mk);
+  if (list.length < 30) continue;
+  const urlFreq = new Map();
+  for (const it of list) for (const u of it.s.urls) urlFreq.set(u, (urlFreq.get(u) || 0) + 1);
   for (const [u, f] of urlFreq) {
     if (isIgnored(u)) continue;
     const home = /^(\/index\.(html?|php))?$/i.test(u.slice(hostOfNu(u).length).replace(/\?.*$/, ""));
-    if (home && f * 5 > withSerp.length) genericUrls.set(u, f);
+    if (home && f * 5 > list.length) genericUrls.set(`${mk} ${u}`, f);
   }
 }
 let ignoredUrlCount = 0;
 for (const it of withSerp) {
-  it.ov = new Set([...it.s.urls].filter((u) => !isIgnored(u) && !genericUrls.has(u)));
+  it.ov = new Set([...it.s.urls].filter((u) => !isIgnored(u) && !genericUrls.has(`${it.mk} ${u}`)));
   ignoredUrlCount += it.s.urls.size - it.ov.size;
 }
 
 // IDs and decisions of an earlier run: a cluster keeps its ID when its primary keyword had an ID.
 const old = read("keyword-map.csv", ["cluster_id", "primary_keyword"], true);
 const oldRows = old ? old.rows : [];
-const oldByKw = new Map(oldRows.map((r) => [String(r.primary_keyword).trim().normalize("NFC").toLowerCase(), r]));
+const kwText = (k) => String(k).trim().normalize("NFC").toLowerCase();
+// The market of an old map row. Maps before contract 1.20.0 have no market columns: use the market of the
+// primary keyword in keywords.csv. If it is in 2 or more markets, the market is not known ("").
+const kwMarkets = new Map();
+for (const r of kw.rows) {
+  const k = kwText(r.keyword);
+  if (!kwMarkets.has(k)) kwMarkets.set(k, new Set());
+  kwMarkets.get(k).add(marketKey(r.location_code, r.language_code));
+}
+function oldMarket(r) {
+  if (String(r.location_code ?? "").trim()) return marketKey(r.location_code, r.language_code);
+  const set = kwMarkets.get(kwText(r.primary_keyword));
+  return set && set.size === 1 ? [...set][0] : "";
+}
+const oldByKw = new Map(); // "<market> <keyword>", or " <keyword>" when the market is not known
+const otherMarketRows = [];
+for (const r of oldRows) {
+  const mk = oldMarket(r);
+  if (onlyMarket !== null && mk && mk !== onlyMarket) {
+    const [loc, lang] = mk.split(":");
+    otherMarketRows.push({ ...r, location_code: r.location_code || loc, language_code: r.language_code || lang });
+  } else oldByKw.set(`${mk} ${kwText(r.primary_keyword)}`, r);
+}
+const oldFor = (m) => oldByKw.get(`${m.mk} ${kwText(m.r.keyword)}`) || oldByKw.get(` ${kwText(m.r.keyword)}`);
 let n = Math.max(0, ...oldRows.map((r) => Number(String(r.cluster_id).replace(/^c/, "")) || 0));
-const used = new Set();
+const used = new Set(otherMarketRows.map((r) => r.cluster_id));
 const clusters = [];
 for (const hub of withSerp) {
   if (hub.cid) continue;
   const c = { hub, members: [hub] };
   hub.cid = c;
   for (const other of withSerp) {
-    if (other.cid) continue;
+    if (other.cid || other.mk !== hub.mk) continue; // never 2 markets in one cluster
     let shared = 0;
     for (const u of other.ov) if (hub.ov.has(u)) shared++;
     if (shared >= threshold) { other.cid = c; c.members.push(other); }
@@ -578,15 +649,14 @@ for (const hub of withSerp) {
   clusters.push(c);
 }
 // Give IDs: first the old ID of the hub, then the old ID of another member, else a new ID.
-const kwNorm = (m) => m.r.keyword.trim().normalize("NFC").toLowerCase();
 for (const c of clusters) {
-  const o = oldByKw.get(kwNorm(c.hub));
+  const o = oldFor(c.hub);
   if (o && !used.has(o.cluster_id)) { c.id = o.cluster_id; c.old = o; used.add(o.cluster_id); }
 }
 for (const c of clusters) {
   if (c.id) continue;
   for (const m of c.members) {
-    const o = oldByKw.get(kwNorm(m));
+    const o = oldFor(m);
     if (o && !used.has(o.cluster_id)) { c.id = o.cluster_id; c.old = o; used.add(o.cluster_id); break; }
   }
 }
@@ -658,7 +728,7 @@ const mapRows = clusters.map((c) => {
     if (!site && !serpOwn.length && Number.isFinite(labsRank) && labsRank > 10) add(m.r.current_url, labsRank);
   }
   const pages = [...own.values()].sort((a, b) => b.vol - a.vol || a.best - b.best);
-  const value = [...groups.values()].reduce((s, g) => s + Math.max(...g.map((m) => kwValue(m, pages.length > 0))), 0);
+  const values = clusterValues(groups, pages.length > 0);
   let status = "missing", action = "create";
   // `keep` only when the primary keyword (the hub) ranks 1 to 3 with the page. A smaller keyword of the cluster
   // at rank 1 to 3 does not make `keep` (Miracle SEO rule, round 10: "christmas hampers" at rank 7 had `keep`).
@@ -681,8 +751,10 @@ const mapRows = clusters.map((c) => {
     cluster_id: c.id,
     cluster_name: c.hub.r.keyword,
     primary_keyword: c.hub.r.keyword,
+    location_code: c.hub.r.location_code,
+    language_code: c.hub.r.language_code,
     total_volume: total,
-    est_value: Math.round(value * 100) / 100,
+    ...values,
     target_url: keeper ? fullUrl(keeper.raw) : "",
     // The rank of the primary keyword when the page ranks for it, else the best rank of a cluster keyword.
     current_rank: keeper ? (keeper.hubRank || (keeper.best < 999 ? keeper.best : "")) : "",
@@ -708,10 +780,7 @@ const mapRows = clusters.map((c) => {
       ? oSet.size === 0
       : !added.length && (!extra.length || (extra.length === 1 && oCompeting.length > 0 && !!oTarget && extra[0] === normUrl(oTarget)));
     // The value of a page that exists (methods.md): recalculate it with the click rate of an own page.
-    const ownValue = () => {
-      const v = [...groups.values()].reduce((s, g) => s + Math.max(...g.map((m) => kwValue(m, true))), 0);
-      row.est_value = Math.round(v * 100) / 100;
-    };
+    const ownValue = () => Object.assign(row, clusterValues(groups, true));
     const restore = (st, act) => {
       row.page_status = st; row.action = act;
       if (oTarget) row.target_url = oTarget;
@@ -755,7 +824,7 @@ const mapRows = clusters.map((c) => {
   }
   if (brandKept) brandKeptIds.push(c.id);
   return row;
-}).sort((a, b) => b.est_value - a.est_value || b.total_volume - a.total_volume);
+}).sort((a, b) => b.added_value - a.added_value || b.est_value - a.est_value || b.total_volume - a.total_volume);
 
 // Clusters without an own page whose keywords have an own current_url in keywords.csv: the page can exist.
 const mayExist = [];
@@ -898,8 +967,8 @@ for (const it of items) {
 const kwHead = kw.head.includes("cluster_id") ? kw.head : [...kw.head, "cluster_id", "cluster_name"];
 if (!kwHead.includes("cluster_name")) kwHead.push("cluster_name");
 writeFileSync(join(dir, "keywords.csv"), toCsv(kwHead, kw.rows));
-const mapHead = ["cluster_id", "cluster_name", "primary_keyword", "total_volume", "est_value", "target_url", "current_rank", "page_status", "competing_urls", "action", "probable_url"];
-writeFileSync(join(dir, "keyword-map.csv"), toCsv(mapHead, mapRows));
+const mapHead = ["cluster_id", "cluster_name", "primary_keyword", "location_code", "language_code", "total_volume", "est_value", "current_value", "added_value", "target_url", "current_rank", "page_status", "competing_urls", "action", "probable_url"];
+writeFileSync(join(dir, "keyword-map.csv"), toCsv(mapHead, [...mapRows, ...otherMarketRows]));
 
 // ---------- Summary and checks ----------
 const count = (s) => mapRows.filter((r) => r.page_status === s).length;
@@ -922,9 +991,10 @@ console.log(JSON.stringify({
   brand_clusters_kept: brandKeptIds,
   rejected_keywords: rejected,
   not_processed_keywords: items.filter((it) => String(it.r.status || "").trim().toLowerCase() === "not_processed").length,
-  threshold, click_rate: ctr === null ? "by position (methods.md)" : ctr,
+  markets, map_rows_of_other_markets: otherMarketRows.length,
+  threshold, click_rate: ctr !== null ? ctr : args["click-rates"] !== undefined ? rates : "by position (methods.md)",
   rpm, affiliate_rpm: affRpm, max_cpc: Number.isFinite(maxCpc) ? maxCpc : null, info_max_cpc: rpm === null ? infoMax : null,
-  head_term_median_volume: medianRankedVol,
+  head_term_median_volume: markets.length > 1 ? Object.fromEntries(medianRankedVol) : (medianRankedVol.get(markets[0]) ?? null),
   new_page_head_terms: uniq.filter((it) => it.headTerm && it.s).length,
   other_type_domains: otherTypes.length,
   other_type_serps: uniq.filter((it) => it.otherType).length,
@@ -933,13 +1003,13 @@ console.log(JSON.stringify({
   local: isLocal,
   ignore_domains: ignoreDomains.size,
   shared_urls_not_counted: ignoredUrlCount,
-  generic_urls: [...genericUrls].sort((a, b) => b[1] - a[1]).map(([url, serps]) => ({ url, serps })),
+  generic_urls: [...genericUrls].sort((a, b) => b[1] - a[1]).map(([k, serps]) => ({ url: k.slice(k.indexOf(" ") + 1), serps, ...(markets.length > 1 ? { market: k.slice(0, k.indexOf(" ")) } : {}) })),
   site_urls_checked: args["site-urls"] ? true : false,
   site_pages: siteSummary,
   probable_pages: probable,
   kept_decisions: keptDecisions,
   decisions_to_check: decisionsToCheck,
-  cap, clusters_above_cap: cap === null ? null : mapRows.filter((r) => r.est_value > cap).length,
+  cap, clusters_above_cap: cap === null ? null : mapRows.filter((r) => r.added_value > cap).length,
   main_host: mainHost,
   lang_prefixes: [...langPrefixes],
 }, null, 2));
