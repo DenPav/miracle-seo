@@ -154,7 +154,7 @@ Many town names exist in more than one region (Hudson, Greenport, Madison, Prosp
 1. Make 2 lists:
    - Local keywords: they contain a town, a county, a postal code or "near me" in the market language. Keywords with `local_pack` in `serp_features` are also local.
    - Generic keywords: all other keywords.
-2. The local keywords with local volume stay first, up to the local quota (see "Limit"). Then fill the list to the limit with the other keywords by `est_value`.
+2. The local keywords with local volume stay first, up to the local quota (see "Limit"). Then fill the list to the limit with the other keywords by `added_value`.
 
 K1 is recipe K1 in `labs.md`. One call is charged one time, for 1 to 1,000 keywords (tested on 2026-12-04). A fallback call for the county is one more call. K1 costs much more for each call than a Labs call.
 
@@ -207,13 +207,13 @@ In a real group, keep one row with the sequence of filter 1 in [keyword methods]
 
 The SERP step takes 150 keywords. Select them in this sequence:
 
-1. **Keywords that always stay.** Use the list "Keywords that always stay" in [keyword methods](_shared/methods.md). It has brand, comparison, integration and platform terms, quick wins (rank 4 to 20), local terms and the terms of `partner_brands`. Keep them also when their value is low. Each group has a maximum share of the limit (a quota). Fill the quotas in the sequence of methods.md: quick wins first. A quota that is not full goes to step 3. Never drop the brand name of the business and its spellings. The brand keyword of the business is necessary for the "Brand result" check of `seo-audit`.
+1. **Keywords that always stay.** Use the list "Keywords that always stay" in [keyword methods](_shared/methods.md). It has brand, comparison, integration and platform terms, quick wins (rank 4 to 20), and local terms. It also has the terms of `partner_brands` and won keywords (rank 1 to 3). Keep them also when their value is low. Each group has a maximum share of the limit (a quota). Fill the quotas in the sequence of methods.md: quick wins first. A quota that is not full goes to step 3. Never drop the brand name of the business and its spellings. The brand keyword of the business is necessary for the "Brand result" check of `seo-audit`.
    - `partner_brands`: take the term with the highest volume of each brand first. Then more brands get a place.
    - A local keyword with an empty local volume does not always stay. It goes to step 3, with a value of 0.
 2. **Publisher.** Fill up to 50 places with keywords from the seed terms (`labs_offers`). One-word place, brand or entity names with very high volume are rarely winnable for a blog (common practice). The search value of the model already makes them smaller, but do not fill the list only with them.
-3. **The rest.** Fill the list to 150 by `est_value`, highest first.
+3. **The rest.** Fill the list to 150 by `added_value`, highest first.
 
-Calculate `est_value` with "Estimated search value" in [keyword methods](_shared/methods.md). Do not use a different formula.
+Calculate the values with "Estimated search value" in [keyword methods](_shared/methods.md). Do not use a different formula.
 
 Use more than 150 only if the user asks. Each keyword costs approximately 6,000 to 16,000 agent tokens in the SERP step (4 tests on 2026-12-05). The S5 step of a local business is at the top of the range. If the user wants to use fewer tokens, use a limit of 100. Then make each quota 2/3 of its size, rounded down.
 

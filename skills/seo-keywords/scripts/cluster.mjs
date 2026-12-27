@@ -376,6 +376,7 @@ function targetRate(m, hasPage) {
 }
 const kwValue = (m, hasPage = false) => m.vol * targetRate(m, hasPage) * visitValue(m);
 const kwCurrent = (m) => m.vol * currentRate(m) * visitValue(m);
+const byValue = (a, b) => ["added_value", "est_value", "total_volume"].reduce((d, c) => d || (Number(b[c]) || 0) - (Number(a[c]) || 0), 0);
 const round2 = (x) => Math.round(x * 100) / 100;
 // The values of a cluster: the sum of its keywords. A Google Ads group counts one time, with its best values.
 function clusterValues(groups, hasPage) {
@@ -500,6 +501,14 @@ const shortRows = urlCounts.filter((c) => c < 8).length;
   }
 }
 
+// The markets of each cluster ID of the earlier run. Read them before the script clears the IDs.
+const idMarkets = new Map();
+for (const r of kw.rows) {
+  const id = String(r.cluster_id ?? "").trim();
+  if (!id || !String(r.keyword || "").trim()) continue;
+  if (!idMarkets.has(id)) idMarkets.set(id, new Set());
+  idMarkets.get(id).add(marketKey(r.location_code, r.language_code));
+}
 // Duplicate keywords stay in keywords.csv, but count only one time.
 const seen = new Set();
 const items = [];
@@ -610,29 +619,39 @@ for (const it of withSerp) {
 const old = read("keyword-map.csv", ["cluster_id", "primary_keyword"], true);
 const oldRows = old ? old.rows : [];
 const kwText = (k) => String(k).trim().normalize("NFC").toLowerCase();
-// The market of an old map row. Maps before contract 1.20.0 have no market columns: use the market of the
-// primary keyword in keywords.csv. If it is in 2 or more markets, the market is not known ("").
+// The market of an old map row. Maps before contract 1.20.0 have no market columns. Then use, in this sequence:
+// the market of the keywords with this cluster ID, the market of the primary keyword, and the first market of the
+// primary keyword in keywords.csv. The result does not depend on --market, so no run takes a row or an ID of another market.
 const kwMarkets = new Map();
 for (const r of kw.rows) {
   const k = kwText(r.keyword);
+  if (!k) continue;
   if (!kwMarkets.has(k)) kwMarkets.set(k, new Set());
   kwMarkets.get(k).add(marketKey(r.location_code, r.language_code));
 }
+const firstMarket = kw.rows.filter((r) => String(r.keyword || "").trim()).map((r) => marketKey(r.location_code, r.language_code))[0];
+const guessedMarket = [];
 function oldMarket(r) {
   if (String(r.location_code ?? "").trim()) return marketKey(r.location_code, r.language_code);
-  const set = kwMarkets.get(kwText(r.primary_keyword));
-  return set && set.size === 1 ? [...set][0] : "";
+  const byId = idMarkets.get(String(r.cluster_id ?? "").trim());
+  if (byId && byId.size === 1) return [...byId][0];
+  const byKw = kwMarkets.get(kwText(r.primary_keyword));
+  if (byKw && byKw.size === 1) return [...byKw][0];
+  if (new Set([...kwMarkets.values()].flatMap((s) => [...s])).size > 1) guessedMarket.push(r.cluster_id);
+  return byKw ? [...byKw][0] : firstMarket;
 }
-const oldByKw = new Map(); // "<market> <keyword>", or " <keyword>" when the market is not known
+const oldByKw = new Map(); // "<market> <keyword>"
 const otherMarketRows = [];
 for (const r of oldRows) {
   const mk = oldMarket(r);
-  if (onlyMarket !== null && mk && mk !== onlyMarket) {
+  if (onlyMarket !== null && mk !== onlyMarket) {
     const [loc, lang] = mk.split(":");
     otherMarketRows.push({ ...r, location_code: r.location_code || loc, language_code: r.language_code || lang });
   } else oldByKw.set(`${mk} ${kwText(r.primary_keyword)}`, r);
 }
-const oldFor = (m) => oldByKw.get(`${m.mk} ${kwText(m.r.keyword)}`) || oldByKw.get(` ${kwText(m.r.keyword)}`);
+if (guessedMarket.length) warn(`${guessedMarket.length} old map row(s) have no market, and their keyword is in 2 or more markets: ${guessedMarket.join(", ")}. ` +
+  "The script gives them to the first market of the keyword in keywords.csv. Check these rows.");
+const oldFor = (m) => oldByKw.get(`${m.mk} ${kwText(m.r.keyword)}`);
 let n = Math.max(0, ...oldRows.map((r) => Number(String(r.cluster_id).replace(/^c/, "")) || 0));
 const used = new Set(otherMarketRows.map((r) => r.cluster_id));
 const clusters = [];
@@ -824,7 +843,7 @@ const mapRows = clusters.map((c) => {
   }
   if (brandKept) brandKeptIds.push(c.id);
   return row;
-}).sort((a, b) => b.added_value - a.added_value || b.est_value - a.est_value || b.total_volume - a.total_volume);
+}).sort(byValue);
 
 // Clusters without an own page whose keywords have an own current_url in keywords.csv: the page can exist.
 const mayExist = [];
@@ -968,7 +987,7 @@ const kwHead = kw.head.includes("cluster_id") ? kw.head : [...kw.head, "cluster_
 if (!kwHead.includes("cluster_name")) kwHead.push("cluster_name");
 writeFileSync(join(dir, "keywords.csv"), toCsv(kwHead, kw.rows));
 const mapHead = ["cluster_id", "cluster_name", "primary_keyword", "location_code", "language_code", "total_volume", "est_value", "current_value", "added_value", "target_url", "current_rank", "page_status", "competing_urls", "action", "probable_url"];
-writeFileSync(join(dir, "keyword-map.csv"), toCsv(mapHead, [...mapRows, ...otherMarketRows]));
+writeFileSync(join(dir, "keyword-map.csv"), toCsv(mapHead, [...mapRows, ...otherMarketRows].sort(byValue)));
 
 // ---------- Summary and checks ----------
 const count = (s) => mapRows.filter((r) => r.page_status === s).length;

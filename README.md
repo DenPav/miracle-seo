@@ -35,7 +35,7 @@ You approve each change, and you can undo the changes in the log. Miracle SEO wo
 | "Where do my competitors beat me?" | `seo-competitors` | The keywords and page types that bring visits to your competitors and not to you. Plus quick wins. |
 | "What content should we write next?" | `seo-content-plan` | A ranked 3-month plan that fits your team. The first items are the ones where the work can add the most value. |
 | "Write the next page from the plan" | `seo-write` | A draft in your brand voice that is ready for your review, with checked facts and internal links. |
-| "Fix the missing meta descriptions" | `seo-fix` | Better titles, descriptions, headings, alt text and links on your live site. You approve each batch and can undo it. |
+| "Fix the missing meta descriptions" | `seo-fix` | Better titles, descriptions, headings, alt text and links on your live site. You approve each batch, and you can undo the logged changes. |
 | "Build the new comparison page" | `seo-pages` | A new page in your CMS, with images, that looks like the rest of your site. |
 | "Make an SEO report for my client" | `seo-report` | A report in your client's colors, ready to send. Plus a weekly check of your rankings and fixes. |
 | "Check my backlinks" | `seo-links` | Up to 50 sites that can link to you, your risky links, and a redirect plan for broken links to your site. |

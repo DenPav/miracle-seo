@@ -42,7 +42,7 @@ Do not recommend `redirect` or `merge` for a page with more than 30% of the clus
 1. In `keyword-map.csv`, keep `page_status: cannibalized`. Write the page to keep in `target_url` and the other pages in `competing_urls`. Write the main action in `action`.
 2. In `issues.csv`, add one row:
    - `issue_id`: `cannibalization-<cluster_id>`
-   - `severity`: `high` if `est_value` of the cluster is in the top 20% of all clusters, else `medium` (Miracle SEO rule)
+   - `severity`: `high` if `current_value` of the cluster is in the top 20% of all clusters of its market, else `medium` (Miracle SEO rule)
    - `category`: `keywords`
    - `check`: `cannibalization`
    - `url`: the page to keep

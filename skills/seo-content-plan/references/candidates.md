@@ -144,9 +144,20 @@ A removed page with no equivalent page returns 404 or 410. Redirect a removed pa
    - Their top 10 results in `serp-queue.csv` share 3 or more URLs.
    - They name the same product or topic with a synonym, a material or a word in another language. Examples: "stainless steel cookware" and "stainless cooking pots"; "non toxic pans" and "non toxic cooking pot"; "ebike" and "rower elektryczny". Use this rule for gap candidates (`keyword` and `serp_feature`) without a row in `serp-queue.csv`.
    - They come from gaps with the same `competitor_url`, or from gaps for one tool ("time card calculator" and "work hours calculator").
-   - A `page_type` gap item and keyword gaps of the same page type. Use the keyword with the highest value as the primary keyword.
-3. If 2 candidates have the same primary keyword, keep one, also when the target URLs differ.
+   - A `page_type` gap item and keyword gaps of the same page type. Use the keyword with the highest `added_value` as the primary keyword.
+3. If 2 candidates have the same primary keyword in the same market, keep one, also when the target URLs differ.
 4. A target URL can be a language version for another market (a folder in `language_paths` of `business.md`) or a feed URL (`/feed/`). Then use the page in the primary language.
 5. Use the primary keyword of the candidate with the highest `added_value` that names an offer (filter 6 in [keyword methods](_shared/methods.md)). Never use an empty primary keyword when a joined candidate has one. For synonyms with the same volume, use the head-term rule of filter 1, not the shortest form.
+
+### Two or more markets
+
+Use these rules when `keyword-map.csv` or `gaps.csv` has more than one market (Miracle SEO rules):
+1. Join candidates with the rules above only inside one market first.
+2. Then look at the pages. One page for 2 markets is one item. Examples: the same `target_url`, or a new page on a site without country folders. Add the values of the markets, because the searches are different. Write all cluster IDs to `source_id`.
+3. Different pages for 2 markets are 2 items. Examples: a page in `/uk/` and a page in `/ie/`, or pages in 2 languages.
+4. The primary keyword, the rank and the chance come from the market with the highest `added_value`.
+5. In the plan and the report, show the value of each market of a joined item.
+
+### Pairs for the user
 
 Two single-keyword candidates can ask the same question in different words. If the rules above do not join them, show them to the user as a pair. The user decides.

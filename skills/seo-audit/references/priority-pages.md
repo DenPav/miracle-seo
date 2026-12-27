@@ -12,7 +12,7 @@ Take the pages that make money first. Then fill the list to 20 pages with the pa
    - If the conversion page is on another host (for example `app.example.com`), `priority_urls` cannot take it. Skip it and say so in the report.
    - A `publisher` has no conversion page. Skip item 2.
 3. The pages in `offers` in `business.md`. For a shop, these are the main category or collection pages. For a `publisher`, take at most 5 topic hubs: its pages that make money are the top articles of item 5.
-4. The target pages of the 10 clusters with the highest `est_value` in `seo/keyword-map.csv`, if the file exists.
+4. The target pages of the 10 clusters with the highest `current_value` (the pages with the most to lose) in `seo/keyword-map.csv`, if the file exists.
 5. The pages with the highest `metrics.organic.etv` from recipe L8 in `labs.md`. Use the cached result of `seo-setup` if it is less than 30 days old. Else send L8 with `limit: 20`. For an `ecommerce` site, take the product and category pages of L8 before its blog pages.
 
 Stop at 20 pages. Items 1 to 3 always get a place.

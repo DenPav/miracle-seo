@@ -2,7 +2,7 @@
 name: seo-local
 description: Use for local SEO of a business with physical locations or a service area - Google Business Profile check, name-address-phone consistency, a 5 x 5 Google Maps rank grid around each location, comparison with local competitors, review analysis, and location page checks. Run seo-setup first. For the site's own keywords, see seo-keywords. To fix pages, see seo-fix.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 

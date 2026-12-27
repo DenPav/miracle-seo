@@ -2,7 +2,7 @@
 name: seo-setup
 description: Use first for a new site, or when the user wants to start SEO, connect DataForSEO, connect a CMS (WordPress, Shopify, Webflow, Wix, Framer, Squarespace), or update the business profile, markets, competitors or brand voice. Writes the shared .marketing/context files that all other skills of the Miracle suite read. For keyword work, see seo-keywords. For a site check, see seo-audit.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 

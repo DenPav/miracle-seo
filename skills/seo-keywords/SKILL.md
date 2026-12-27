@@ -2,7 +2,7 @@
 name: seo-keywords
 description: Use for keyword research, keyword clusters, the keyword-to-page map, or pages that compete for the same keyword (cannibalization). Collects the site's own keywords, with competitor keywords and seed terms as extra sources, adds volume, difficulty and intent, groups them by Google top-10 overlap and maps each group to a page. Run seo-setup first. For competitor gaps, see seo-competitors. For the page plan, see seo-content-plan.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 
@@ -16,7 +16,7 @@ This skill makes the keyword list of the site, groups the keywords into clusters
 
 1. Read `.marketing/context/business.md` and `.marketing/preferences.md`.
 2. If `business.md` does not exist, stop. Tell the user to run `seo-setup` first.
-3. Use the primary market from `markets`. Ask the user only if they name a different market. If `markets` has a second language for the same country, see "Language" in [keyword methods](references/_shared/methods.md).
+3. Use the primary market from `markets`. Ask the user only if they name a different market. For 2 or more markets, do Steps 1 to 8 for one market, then for the next market. Keep all rows in the same files. If `markets` has a second language for the same country, see "Language" in [keyword methods](references/_shared/methods.md).
 4. If `seo/serp-queue.csv` has rows with `status: queued` or `posted`, a run did not finish. Ask the user to continue it or start a new run.
 5. Read [DataForSEO basics](references/_shared/dataforseo/basics.md) and [keyword methods](references/_shared/methods.md).
 6. Read the profile of each type in `business_types` (`references/_shared/profiles/<type>.md`). It says which keywords and pages matter most for this type of business.
@@ -61,10 +61,10 @@ Follow [keyword methods](references/_shared/methods.md) and [seeds and filters](
 3. Add missing difficulty with recipe L7 and missing intent with recipe L6. Follow "Fill the gaps": most L4 and L5 rows without difficulty also get no value from L7.
    - Local business: check the town names first (see "Town names that other places share"). Then get the local volume of all kept keywords, also of the keywords with a town name. Do the duplicate filter again with the local values. See "Local businesses" in [seeds and filters](references/seeds-and-filters.md).
 4. Calculate `est_value` with "Estimated search value" in [keyword methods](references/_shared/methods.md). Show the 30 keywords with the highest value to the user. Tell the user that the volume of a keyword with a town name is the local volume. Ask which keywords are not about the business. Write them to `keywords.csv` with `status: rejected`. They do not go to the SERP batches, and the other skills skip them.
-5. Select 150 keywords with "Limit" in [seeds and filters](references/seeds-and-filters.md). First take the keywords of "Keywords that always stay" in [keyword methods](references/_shared/methods.md), up to the quota of each group. Then take the rest by estimated search value. Write `status: not_processed` for the keywords that did not get a place. Use more only if the user asks. Tell the user the agent work of the SERP step in plain words. The AI model reads the Google results of each keyword. This is approximately 6,000 to 16,000 tokens for each keyword, and 35 to 45 minutes for 100 keywords (tests on 2026-12-07). Offer a limit of 100 keywords only if the user wants to use fewer tokens.
+5. Select 150 keywords with "Limit" in [seeds and filters](references/seeds-and-filters.md). First take the keywords of "Keywords that always stay" in [keyword methods](references/_shared/methods.md), up to the quota of each group. Then take the rest by `added_value`. Write `status: not_processed` for the keywords that did not get a place. Use more only if the user asks. Tell the user the agent work of the SERP step in plain words. The AI model reads the Google results of each keyword. This is approximately 6,000 to 16,000 tokens for each keyword, and 35 to 45 minutes for 100 keywords (tests on 2026-12-07). Offer a limit of 100 keywords only if the user wants to use fewer tokens.
 6. If fewer than 150 keywords are left, get more rows one time:
    - 2 more L4 pages for the site (`offset` 300 and 400), only if `total_count` is more than 300.
-   - `keyword_suggestions` for the 5 kept keywords with the highest value that are not brand terms and were not seed terms in Step 2.
+   - `keyword_suggestions` for the 5 kept keywords with the highest `added_value` that are not brand terms and were not seed terms in Step 2.
 
    Clean the new rows in the same way. Tell the user the final count. A small site can have fewer than 150 good keywords. That is correct.
 

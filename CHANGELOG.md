@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1 (2026-12-27)
+
+Fixes from a retest of 0.3.0 on a shop with 2 markets:
+
+- `cluster.mjs --market` keeps all map rows and IDs of the other markets. This is also true for a map from an older version. Before, it could delete rows. The sequence of the markets does not matter now.
+- The map stays sorted by `added_value` when it has 2 or more markets.
+- `gaps.csv` and `content-plan.csv` have the market of each row. The plan makes one item for one page and adds the values of its markets. The report shows each market.
+- The main problem uses new limits that fit the new click rates. Sign 7 uses `current_value`. Both limits were checked with saved data of 15 test sites.
+- The plan gives a higher chance to a page near its target position, for example rank 4 against rank 10.
+- A won cluster comes into the plan when another of its keywords can still gain.
+- `seo-fix` says what happens after a field changed: it makes the new text again from the current value. It continues with the other changes and asks one time. Preview mode has the same check.
+- The keyword limit fills free places with the keywords that can add the most, and keeps 15 places for keywords at rank 1 to 3.
+- Clear rules for files from older versions.
+- Workspace contract 1.21.0. New columns: market and `cpc` in `gaps.csv`, market in `content-plan.csv`.
+
 ## 0.3.0 (2026-12-27)
 
 - New value model. The skills now sort work by `added_value`: what the work can add. Before, a keyword at rank 1 could be first in the list, although nothing could be won.

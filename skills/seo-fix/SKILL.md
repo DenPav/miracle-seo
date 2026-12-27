@@ -2,7 +2,7 @@
 name: seo-fix
 description: Use to fix SEO issues on the live site through the connected CMS - SEO titles, meta descriptions, H1 headings, image alt text, internal links and canonical links - in batches that the user approves, with a log and undo. Also applies approved page updates from seo-write. Recommends 301 redirects but does not make them. Run seo-audit or seo-keywords first. To build new pages, see seo-pages.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 
@@ -73,14 +73,17 @@ Do not continue without a clear approval of the batch.
 ### Step 5. Publish the approved changes
 
 1. Set `status: approved` for each approved change in the log, and `approved` for its issue. Set `status: rejected` for the other changes, and set their issues back to `open`.
-2. Before each change, read the current value of the field again. If it is not the `before` value of the log, someone changed it after the approval. Do not write. Set the change back to `drafted` with the new `before` value. Show it to the user and ask again.
+2. Before each change, read the current value of the field again. Compare it with the `before` value of the log. If they are different, someone changed the field after the approval. Do not write. Then:
+   - If the new value already solves the issue, set the change to `rejected` with a note, and the issue to `live`.
+   - Else set the change back to `drafted` and its issue to `drafted`. Write the new `before` value. Make the `after` value again from the current value. An old `after` text can delete the work of the other person.
+   - Continue with the other changes of the batch. Show all stopped changes one time, at the end, and ask for a new approval.
 3. Make or publish the approved change in the CMS. Follow the CMS guide.
 4. After each change, read the field again. If it has the new value, set `status: published`. Else set `status: failed` and keep the error message.
-5. Set the linked issue to `status: live`. For a page text change from `seo-write`, set the item in `content-plan.csv` to `status: published`.
+5. For each change with `status: published`, set the linked issue to `status: live`. A failed change keeps its issue at `approved`. For a page text change from `seo-write`, set the item in `content-plan.csv` to `status: published`.
 6. Tell the user the result: published, failed, stopped because the value changed, and the next batch.
 
 In preview mode, the user makes the changes. After approval:
-1. Set the changes to `status: approved` and the linked issues to `status: planned`. Give the user the manual changes list, with the steps in the CMS guide.
+1. Read each live value again, and use the rules of item 2 above for a value that changed. Then set the other changes to `status: approved` and the linked issues to `status: planned`. Give the user the manual changes list, with the old value, the new value and the steps in the CMS guide. Tell the user not to overwrite a field that no longer has the old value.
 2. When the user says that a change is done, read the live page. If it has the new value, set the change to `published`, the issue to `live` and the plan item to `published`.
 3. If the live page does not have the new value yet, keep `approved`. A cache can show the old value for some time.
 

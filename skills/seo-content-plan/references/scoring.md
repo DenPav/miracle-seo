@@ -13,7 +13,7 @@ For a `publisher`, a page value from L8 uses page views, not ad cost. In the tab
 | Item source | `added_value` |
 |---|---|
 | Cluster, `keyword` gap, `quick_win`, `serp_feature` | `added_value` of the source row. If the row has none, calculate it from the rank |
-| Update of a page at rank 1 to 3 with an open issue, a merge, a SERP feature or a near season | 0.1 × `current_value` of the cluster: the work protects the visits. Without such a reason, do not plan the update |
+| Update of a page at rank 1 to 3 with an open issue, a merge, a SERP feature or a near season, when the `added_value` of the cluster is 0 | 0.1 × `current_value` of the cluster: the work protects the visits. Without such a reason, do not plan the update |
 | Decay, with Search Console | clicks lost in 3 months ÷ 3 × the value of one visit of the page (`estimated_paid_traffic_cost ÷ etv` of the page from L8, as in "Cluster and item values" of methods.md; publisher: the publisher rule) |
 | Decay, without Search Console | the decay value in [decay](decay.md) |
 | Local issue (location page, profile, reviews) | 0.1 × the value of the location's clusters in `keyword-map.csv` |
@@ -25,7 +25,7 @@ A `page_type` gap has the competitor's traffic value. It can be 1,000 times more
 
 `est_value` of an item is the `est_value` of its source row. If the source has no `est_value` (decay, issue, local issue), write the `added_value` in both columns.
 
-For a joined item, use the source with the highest `added_value`. Do not add the values.
+For a joined item, use the source with the highest `added_value`. Do not add the values, except for sources of different markets ("Two or more markets" in [candidates](candidates.md)).
 
 If a value is empty, use the lowest value of the other items in the plan. Say this in the report.
 
@@ -74,8 +74,10 @@ The target position gives the click rate of `est_value` (see [keyword methods](_
 | Situation | Target position | Chance |
 |---|---|---|
 | Update, the page ranks 1 to 3 | the rank now | 0.6 (the update protects the visits; the value is 0.1 × `current_value`) |
-| Update, the page ranks 4 to 10 | 3 | 0.4 |
-| Update, the page ranks 11 to 20 | 4 to 10 | 0.6 |
+| Update, the page ranks 4 to 6 | 3 | 0.5 |
+| Update, the page ranks 7 to 10 | 3 | 0.3 |
+| Update, the page ranks 11 to 15 | 4 to 10 | 0.5 |
+| Update, the page ranks 16 to 20 | 4 to 10 | 0.3 |
 | Update, the page ranks 4 to 20, and a page-type sign (methods, "Click rate") | the group of the rank now | 0.1 |
 | Update, the page ranks 21 or lower, or does not rank | 11 to 20 | 0.3 |
 | Update, the page ranks 21 or lower, or does not rank, and a sign of a hard keyword (methods, "Click rate") | 11 to 20 | 0.1 |
@@ -90,7 +92,7 @@ The target position gives the click rate of `est_value` (see [keyword methods](_
 | New page type from a `page_type` gap | — | 0.3 |
 | Merge or redirect | the best rank of the pages | 0.7 |
 
-A move from rank 4 to 10 into the top 3 is harder than a move from page 2 to page 1. So its chance is lower.
+A page near its target position has a higher chance than a page far from it.
 
 Use the rank of the primary keyword. If an item matches 2 rows, use the lower chance when one row has a sign of a hard keyword. Else use the higher chance.
 

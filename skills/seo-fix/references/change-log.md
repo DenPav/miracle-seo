@@ -18,6 +18,8 @@ Write the line with `status: drafted` before you change anything in the CMS. Inc
 
 In preview mode (`source: live_html`), a change stays `approved` until the user makes it and the live page shows the new value. Then set `published`.
 
+A change goes back from `approved` to `drafted` when the field changed after the approval (Step 5 of the skill).
+
 Update the status on the same line. Do not add a second line for the same change.
 
 ## Undo

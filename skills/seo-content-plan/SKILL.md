@@ -2,7 +2,7 @@
 name: seo-content-plan
 description: Use to decide which pages to create, update, merge or remove in the next 3 months. Combines the keyword map, competitor gaps, audit issues and pages that lose traffic over months into one ranked plan for the team's capacity. Run seo-keywords first; seo-competitors and seo-audit make the plan better. To write a page from the plan, see seo-write. To build new page layouts, see seo-pages.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 
@@ -23,7 +23,7 @@ This skill makes one ranked list of content work for the next 3 months. Each ite
    - `seo/issues.csv` (from `seo-audit` and `seo-keywords`). Optional.
    - `seo/serp-queue.csv`, for the top 10 of each keyword. Optional.
    - The crawl results of `seo-audit` and the XML sitemap, for the page check. Optional.
-   - `seo/content-plan.csv` from an earlier run. Keep its items and their status.
+   - `seo/content-plan.csv` from an earlier run. Keep the items with a status after `planned`, and the IDs of all items.
 4. If `content.items_per_month` in `preferences.md` is `ask`, ask the user: "How many pages can your team write or update in one month?" Save the answer.
 
 ## Procedure
@@ -32,13 +32,13 @@ This skill makes one ranked list of content work for the next 3 months. Each ite
 
 Follow [candidates](references/candidates.md). Make one candidate for each:
 
-1. Cluster with `action: create`, `optimize`, `merge` or `redirect`, or with `page_status: wrong_intent`.
+1. Cluster with `action: create`, `optimize`, `merge` or `redirect`, or with `page_status: wrong_intent`. Also a cluster with `action: keep` and an `added_value` above 0: another keyword of the cluster ranks 4 to 20. Use that keyword as the primary keyword of the update.
 2. Open gap with `gap_type: keyword`, `page_type` or `quick_win`. Also a `serp_feature` gap: an update when the site ranks for the keyword (`own_url` not empty), else the same as a `keyword` gap.
 3. Open issue with `category: content` or `keywords` on a page that brings traffic, and open `local` issues of location pages.
 4. Group of pages about the same topic (merge), or old page without traffic (prune).
 5. Page that loses traffic. See step 2.
 
-Skip keywords with `status: rejected` in `keywords.csv`. Keywords with `status: not_processed` are real keywords: you can use them (see [candidates](references/candidates.md)). Before each `new` item, do the page check in [candidates](references/candidates.md). Check that each target URL is live. If the page check changes an item, calculate its value again ("Recalculate after the page check" in [scoring](references/scoring.md)). Then select the primary keyword of each item ("Primary keyword of the item" in [candidates](references/candidates.md)). It matches the page type of the item. It is not always the keyword with the most volume. Then join near-duplicate candidates with the join rules.
+Skip keywords with `status: rejected` in `keywords.csv`. Keywords with `status: not_processed` are real keywords: you can use them (see [candidates](references/candidates.md)). Before each `new` item, do the page check in [candidates](references/candidates.md). Check that each target URL is live. If the page check changes an item, calculate its value again ("Recalculate after the page check" in [scoring](references/scoring.md)). Then select the primary keyword of each item ("Primary keyword of the item" in [candidates](references/candidates.md)). It matches the page type of the item. It is not always the keyword with the most volume. Then join near-duplicate candidates with the join rules. With 2 or more markets, use "Two or more markets" in [candidates](references/candidates.md).
 
 After the first sort (Step 3), check each item of the 3-month plan and each reserved candidate by hand. Read the domains and titles of the top 10 of its primary keyword ("Page type of the top 10" and "Category target" in [candidates](references/candidates.md)). Then calculate the value and the score again.
 
@@ -68,7 +68,8 @@ Write `seo/content-plan.csv`. Write `est_value` and `added_value` in USD.
 
 ### Step 5. Show the plan and ask for approval
 
-1. Show the plan for the current month as a table: action, page or topic, primary keyword, monthly searches, rank now, estimated added search value, effort. Effort comes from the action: `update` and `redirect` are low, `merge` is medium, `new` is high.
+1. Look for clusters with `action: review` in the first 10 rows of the map. Name them first. They are not in the plan, because the user must first decide which page to keep.
+   Then show the plan for the current month as a table. The columns are: action, page or topic, primary keyword, monthly searches, rank now, estimated added search value, effort. Effort comes from the action: `update` and `redirect` are low, `merge` is medium, `new` is high.
 2. Show values in the user's `currency` with "approximately" and the USD value. Use the rules in the [workspace contract](references/_shared/workspace-contract.md), rule 5. Show a value above the value cap as "more than <cap>". Show a value below 1 unit of the currency as "less than 1", for example "less than £1". For a comparison item, add "near the decision; low search volume". Add the sentence about the value from "Estimated search value" in [keyword methods](references/_shared/methods.md). Under the table, say that the item values do not add up to an income. The site will not get all these positions at the same time. Never call the value income.
 3. Show prune items as a separate list. For each item, show the first action that fits: improve, merge or remove.
 4. Ask the user to approve, remove or move items.

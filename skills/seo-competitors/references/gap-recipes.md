@@ -1,6 +1,6 @@
 # Gap recipes
 
-Use the market from `business.md`. Do each recipe for each of the 3 competitors. A small local business uses fewer recipes: see Step 2 of the skill.
+Use the primary market from `business.md`. If the user wants gaps for another market too, do the recipes again for that market. Write `location_code` and `language_code` in each row. Do each recipe for each of the 3 competitors. A small local business uses fewer recipes: see Step 2 of the skill.
 
 ## Not competitors
 

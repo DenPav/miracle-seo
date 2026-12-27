@@ -71,13 +71,17 @@ Each value is `volume × click rate × value of one visit`, in USD for each mont
 
 | Value | Click rate | Use it for |
 |---|---|---|
-| `current_value` | the rank now; 0 when the site does not rank in the top 20 | what the page brings now: protection, decay, the severity of an issue |
-| `est_value` | the target position | what the page can bring after the work: the size of a topic, the main problem, the keyword limit, the primary keyword |
-| `added_value` | `est_value − current_value`, never below 0 | what the work can add: the sequence of clusters, gaps and plan items |
+| `current_value` | the rank now; 0 when the site does not rank in the top 20 | what the page brings now: protection, decay, the severity of an issue, main-problem sign 7 |
+| `est_value` | the target position | what the page can bring after the work: the size of a topic, main-problem sign 6, the primary keyword |
+| `added_value` | `est_value − current_value`, never below 0 | what the work can add: the sequence of clusters, gaps and plan items, the keyword limit |
 
-Sort work by `added_value`. A keyword at rank 1 can have a high `est_value`, but its `added_value` is 0: the site already has these visits.
+Sort work by `added_value`. A keyword at rank 1 can have a high `est_value`, but its `added_value` is 0: the site already has these visits. Ranks 2 and 3 also have the `added_value` 0. A move to rank 1 can add many visits, but it is not likely, and nobody can plan it. So the model does not count it. A report can name 3 or fewer such clusters: "Rank 1 is possible, but not likely."
 
-A file from before contract 1.20.0 has no `added_value` column. Then calculate it from the rank. Do not read a missing column as 0.
+A file from before contract 1.20.0 has no `added_value` column, and its `est_value` has older click rates. Then calculate all 3 values again. Never subtract a new value from an old value. Never read a missing column as 0, and never show the old `est_value` in its place.
+- `keyword-map.csv`: run `cluster.mjs` again. It writes the columns and keeps the cluster IDs and the decisions.
+- `gaps.csv` without `cpc`: get the `cpc` with recipe L10, or run `seo-competitors` again.
+
+**Two or more markets.** Each market has its own volumes, ranks, results and values. Compare and count keywords only in one market. This includes duplicates, medians, gaps against the map, and the main problem. The main problem of the report is the main problem of the primary market. If another market has a different main problem, say it in one sentence.
 
 The value model is a Miracle SEO rule. The value is an estimate for sorting. It is not income and not a forecast. In each report, call it "estimated search value" in the user's language. Never call it income, revenue or profit. Add this sentence in the user's language:
 
@@ -111,14 +115,16 @@ The click rate is the share of searches that click the result at a position. The
 
 Source for positions 1 to 3: a study of SE Ranking with Search Console data (`https://seranking.com/blog/google-organic-ctr-benchmarks/`). It is from 2026-11-30, and we read it on 2026-12-27. It used 33,553 sites in 5 countries and searches without a brand name.
 - The median click rates from May to August 2026 were 9.0%, 4.0% and 3.0%. From January to April 2025, they were 15.9%, 5.6% and 4.6%.
-- Search Console counts each link in an AI Overview as position 1. This makes the median of position 1 lower. So our rate for position 1 is between the 2 periods.
+- Search Console counts each link in an AI Overview as position 1. This makes the median of position 1 lower. So our rate for position 1 is between the 2 periods. The rates for positions 2 and 3 are also between the 2 periods, near the newer one.
+- Phones and desktops are very different. For position 1, the median was 2.1% on desktops and 15.2% on phones. Our table is for all devices together.
+- The 5 countries were the United States, France, Germany, Spain and the Netherlands. In other countries, the rates can be different.
 - The study gives no rates for positions 4 to 20. These 2 rates are our own estimates.
 - Click rates change. Check this table one time each year.
 
 The real click rate is different for each keyword. An AI Overview, ads and a local pack take clicks. A brand search of the user gets a much higher rate. Do not correct the rate for one keyword. Tell the user about the AI Overview in the report.
 
 **The site's own click rates.** Use them in place of the table when Search Console is connected. All these conditions must be true (Miracle SEO rule):
-1. The data has the last 3 months, the primary market and no brand queries.
+1. The data has the last 3 months, the country of the market and no brand queries.
 2. Each of the 5 position groups has 1,000 impressions or more. Put each query in the group of its rounded average position.
 3. The rate of each group is the sum of the clicks ÷ the sum of the impressions. A lower position never has a higher rate than a better position.
 
@@ -193,7 +199,7 @@ Use the newest rank: `site_rank` in `serp-queue.csv`, else `current_rank` in `ke
 ### Cluster and item values
 
 - A cluster: the sum of the values of its keywords, for each of the 3 values.
-- A joined plan item: the source with the highest `added_value`. Do not add the values.
+- A joined plan item: the source with the highest `added_value`. Do not add the values. Exception: sources of different markets for the same page. Their searches are different, so add the values of the markets.
 - A page that loses traffic (decay): the lost visits × the value of one visit of the page. This is the `added_value` of the update, because the work can bring these visits back. Without Search Console, the lost visits are `metrics.organic.etv × loss` of L8. The value of one visit is the same as for keywords: `estimated_paid_traffic_cost ÷ etv` of the page for most businesses; for a `publisher`, the rule above. A review, comparison, "best" list or deals page counts as commercial. Other pages count as informational. So decay items and keyword items use one scale.
 
 ### Value cap
@@ -202,6 +208,8 @@ No cluster, gap or plan item can show more than the current search value of the 
 1. Use `metrics.organic.estimated_paid_traffic_cost` of the site in the primary market (recipe L2, or the primary row of L1).
 2. For a `publisher`, use the scale of its keyword values: `metrics.organic.etv × (rpm + affiliate_rpm × share) ÷ 1,000`. `share` is the commercial share of the site's search visits. Use the ranking keywords (`current_rank` 1 to 20 in `keywords.csv`). Divide the sum of `search_volume × click rate` (the rate of the rank now) of the commercial and transactional keywords by the same sum of all these keywords. Without `affiliate_click`, `share` is 0. If `keywords.csv` does not exist yet, use `share` 1 and say so. Example: etv 13,192, `rpm` 30, `affiliate_rpm` 30, `share` 0.6 give USD 633.
 3. If the value is 0 or missing, use 10 × the sum of `current_value` of the site's ranking keywords (`current_rank` not empty).
+
+Each market has its own cap. For an item of 2 markets, add the caps.
 
 Keep the calculated value in the CSV files. Use the lower of `added_value` and the cap in the score. Reports show only this value, or "more than <cap>" for a higher value. Do not show the value multiplied by the chance or by other parts of the score. Add one note: "This value is more than the estimated value of all search visits of the site now. It is a large but uncertain opportunity."
 
@@ -228,8 +236,8 @@ Check the signs in this sequence. The first sign that is true is the main proble
 | 3 | Speed: the field LCP on phones is more than 4.0 s (poor) for the home page or a main template, or a lab LCP is more than 10 s on the home page or a template of product, category or service pages. And the slow pages are important for search (see "Share of the slow pages" below) | Pages load too slowly, mostly on phones | the `performance` issues | google + miracle |
 | 4 | Traffic loss: `etv` of L2 is 30% or more below the newest earlier report, or the plan has 3 or more decay items | The site loses search visits | the decay items, and the cause if an issue shows it | miracle |
 | 5 | Wrong visitors: of the estimated visits of the site's ranking keywords, less than 1 in 3 come from keywords about the offers (relevance 1). Count the visits as in "Wrong visitors" below | The site gets visits that do not become customers (for example students, readers in other countries, other meanings, searches for other companies) | the plan items for offer keywords. If half or more of the wrong visits land in one folder (for example user pages), first the issue of that folder (`page_group_quality-<folder-slug>` of `seo-audit`) | miracle |
-| 6 | Offers without a page: clusters that name an offer have `page_status: missing`, and they have 20% or more of the `est_value` in `keyword-map.csv` | The site has no page for searches that lead to a sale | the `new` items of the plan | miracle |
-| 7 | Page 2: keywords with `current_rank` 4 to 20 have 50% or more of the `est_value` of the site's ranking keywords | Pages rank, but just below the positions that get most clicks | the quick-win updates of the plan | miracle |
+| 6 | Offers without a page: clusters that name an offer have `page_status: missing`, and they have 15% or more of the `est_value` in `keyword-map.csv` | The site has no page for searches that lead to a sale | the `new` items of the plan | miracle |
+| 7 | Page 2: keywords with the newest rank 4 to 20 ("Primary keyword" below) have 50% or more of the `current_value` of the site's ranking keywords | Pages rank, but just below the positions that get most clicks | the quick-win updates of the plan | miracle |
 | 8 | Links: the `seo-links` result (less than 30 days old) gives the site a `rank` less than half of the competitor average, and the plan has updates of pages that rank 11 to 30 | Other sites link much more to the competitors | the link prospects of `seo-links` | practice + miracle |
 
 Rules:
@@ -335,7 +343,7 @@ Keep brand terms of the user's own business. Mark them with `intent: navigationa
 
 ### Keywords that always stay
 
-The keyword limit of `seo-keywords` (150 by default) sorts by `est_value`. So the keywords that the site already wins stay in the map. Some keywords stay first, also below the value cut, because the value does not show their importance. Each group has a quota, a maximum share of the limit. The groups and the quotas are Miracle SEO rules.
+The keyword limit of `seo-keywords` (150 by default) sorts by `added_value`. Some keywords stay first, also below the value cut, because the value does not show their importance. Each group has a quota, a maximum share of the limit. The groups and the quotas are Miracle SEO rules.
 
 | Sequence | Group | Quota for a limit of 150 | Share of the limit |
 |---|---|---|---|
@@ -346,16 +354,17 @@ The keyword limit of `seo-keywords` (150 by default) sorts by `est_value`. So th
 | 5 | A `local` business: local keywords (a town, a region, a postal code or "near me") with a local volume | 60 | 2/5 |
 | 6 | Brand and product terms of `partner_brands`, and of brands that a publisher writes about | 30 | 1/5 |
 | 7 | Core terms: rows with `source: labs_core` that are not brand terms (from the customer words of the Miracle Core files) | 10 | 1/15 |
+| 8 | Won keywords: the site ranks 1 to 3. They show the pages to protect, and the live check can find a lower rank | 15 | 1/10 |
 
-1. Fill the groups in the sequence of the table. Inside a group, sort by `est_value`. In group 6, take the term with the highest volume of each brand first. In group 7, take the best row of each Core seed term first. Then take the second best of each term, up to 3 rows of each term. Then take the other Core rows by value.
+1. Fill the groups in the sequence of the table. Inside a group, sort by `est_value`, and in group 8 by `current_value`. In group 6, take the term with the highest volume of each brand first. In group 7, take the best row of each Core seed term first. Then take the second best of each term, up to 3 rows of each term. Then take the other Core rows by value.
 2. A keyword in 2 groups counts once, in the first group.
 3. Stop a group at its quota. The keywords above the quota join the value sort of step 4.
-4. Fill the rest of the limit with all other keywords, by `est_value`. Unused quota goes to this step.
+4. Fill the rest of the limit with all other keywords, by `added_value`. Unused quota goes to this step.
 5. The brand name of the user and its spellings always stay. They do not count toward a quota.
 6. A local keyword with an empty local volume is not in group 5. It joins the value sort with value 0.
 7. Tell the user how many keywords of each group did not get a place.
 
-For another limit, multiply the share by the limit and round down. Example: for 100, the quotas are 33, 6, 13, 10, 40, 20 and 6.
+For another limit, multiply the share by the limit and round down. Example: for 100, the quotas are 33, 6, 13, 10, 40, 20, 6 and 10.
 
 ### Rejected keywords
 

@@ -2,7 +2,7 @@
 
 # Workspace contract
 
-Version: 1.20.0
+Version: 1.21.0
 
 This document sets the structure of the `.marketing/` folder. All repositories of the Miracle suite use this structure. A skill from one repository reads the files that a skill from a different repository wrote. This is how the skills give value to each other.
 
@@ -456,10 +456,12 @@ Opportunities from competitors. `seo-content-plan` reads this file.
 
 | Column | Type | Note |
 |---|---|---|
-| gap_id | text | stable ID: `<gap_type>-<competitor-slug>-<keyword-slug>`. For `page_type`: `page_type-<competitor-slug>-<page_type>`. For `serp_feature`: `serp_feature-<feature>-<competitor-slug>-<keyword-slug>`, where `<feature>` is `ai_overview` or `featured_snippet`. Slugs follow rule 10. |
+| gap_id | text | stable ID: `<gap_type>-<competitor-slug>-<keyword-slug>`. For `page_type`: `page_type-<competitor-slug>-<page_type>`. For `serp_feature`: `serp_feature-<feature>-<competitor-slug>-<keyword-slug>`, where `<feature>` is `ai_overview` or `featured_snippet`. For a market that is not the primary market, add `-<location_code>-<language_code>` at the end. Slugs follow rule 10. |
 | gap_type | text | keyword, page_type, serp_feature, quick_win |
 | competitor | text | domain |
 | keyword | text | empty for `page_type` |
+| location_code | integer | the market of the gap. Files before contract 1.21.0 do not have it: use the primary market |
+| language_code | text | the language of the market |
 | search_volume | integer | |
 | keyword_difficulty | integer | |
 | intent | text | |
@@ -467,9 +469,10 @@ Opportunities from competitors. `seo-content-plan` reads this file.
 | competitor_rank | integer | |
 | own_url | text | empty if the site does not rank |
 | own_rank | integer | empty if the site does not rank |
+| cpc | number | the `cpc` of the keyword, to calculate the values again. Files before contract 1.21.0 do not have it |
 | page_type | text | product, category, landing, comparison, guide, location, tool, profile, post, review, deals, news, other; empty if unknown |
 | est_value | number | the value at the target position; for `page_type`, the competitor's traffic value (`estimated_paid_traffic_cost`) |
-| added_value | number | what the work can add: `est_value` minus the value at `own_rank`; without `own_rank`, the same as `est_value`; empty for `page_type` |
+| added_value | number | what the work can add: `est_value` minus the value at `own_rank`; without `own_rank`, the same as `est_value`; empty for `page_type`. Files before contract 1.20.0 do not have it: calculate it ("Estimated search value" in `methods.md`) |
 | status | text | open, planned, done, rejected |
 | found_at | date | |
 
@@ -576,9 +579,11 @@ Never write reviews, ratings, test claims ("we tested"), prices or addresses tha
 | target_url | text | |
 | cluster_id | text | |
 | primary_keyword | text | |
+| location_code | integer | the market of the primary keyword. An item for 2 or more markets has the market with the highest `added_value` here. `source_id` has the clusters of all its markets, and the values are the sums of the markets. Files before contract 1.21.0 do not have it: use the primary market |
+| language_code | text | the language of the market |
 | page_type | text | product, category, landing, comparison, guide, location, tool, profile, post, review, deals, news, other |
 | est_value | number | the value at the target position |
-| added_value | number | what the work can add. The score uses it |
+| added_value | number | what the work can add. The score uses it. Files before contract 1.20.0 do not have it: calculate it, do not show `est_value` in its place |
 | priority | integer | 1 is the highest |
 | due_month | text | `YYYY-MM`; empty for `backlog` |
 | peak_month | integer | optional; the next peak month (1 to 12) of the primary keyword ("Season" in `methods.md`); empty if no peak or no data |

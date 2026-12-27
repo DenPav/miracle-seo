@@ -2,7 +2,7 @@
 name: seo-pages
 description: Use to build a new page in the CMS from an approved draft, or a page type the site does not have yet - for example comparison, location or calculator pages. Asks once how to build (reuse the site's blocks, make new blocks, or make a reusable page template) and how to make images (AI images in the site style, a designer brief, or a motion graphic from your image), then remembers the choices. Saves as a draft for approval. Run seo-write first for the text.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 

@@ -2,7 +2,7 @@
 name: seo-report
 description: Use to make the unified SEO report (one-file HTML in the client's site style, Markdown and CSV) from the audit, keywords, competitor gaps and content plan. The main problem of the business comes first, then severity. Also use for scheduled monitoring - weekly rank checks of the top keywords and a check that approved fixes are live. Run seo-setup first, then any of seo-audit, seo-keywords, seo-competitors, seo-content-plan.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 
@@ -23,7 +23,7 @@ This skill joins the results of all SEO skills into one report for a client or a
 
 ## Report mode
 
-1. Get the visibility numbers with recipe L2 for the primary market. Use a cached L2 result if it is less than 7 days old. This is shorter than the 30 days of the workspace contract, because the report shows the current visibility. The L1 cache of `seo-setup` does not replace L2: it keeps only 5 fields and no `pos_*` fields.
+1. Get the visibility numbers with recipe L2 for the primary market, and for each other market in `keyword-map.csv`. Show each market in its own row. Do not add the numbers of the markets. Use a cached L2 result if it is less than 7 days old. This is shorter than the 30 days of the workspace contract, because the report shows the current visibility. The L1 cache of `seo-setup` does not replace L2: it keeps only 5 fields and no `pos_*` fields.
 2. Find the site style with [site style](references/site-style.md).
 3. Select the content with [report content](references/report-content.md):
    - The main problem of the site and, when it is near, the season. Both come first in the summary.

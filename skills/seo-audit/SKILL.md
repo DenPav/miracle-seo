@@ -2,7 +2,7 @@
 name: seo-audit
 description: Use for a technical and on-page SEO check of a site - crawl errors, indexation, redirects, canonicals, titles, descriptions, headings, thin pages, broken links and page speed. Crawls up to 1,000 pages, checks the most valuable pages in detail and writes each problem with a severity. Run seo-setup first. For keyword problems, see seo-keywords. To fix the problems, see seo-fix.
 metadata:
-  version: 0.3.0
+  version: 0.3.1
   suite: miracle
 ---
 
