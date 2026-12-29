@@ -94,7 +94,7 @@ Miracle SEO is the first part of the Miracle suite. Each part covers one directi
 |---|---|---|
 | **Miracle SEO** | Research, audit, content and fixes for organic search | Available |
 | [Miracle Core](https://github.com/DenPav/miracle-core) | Competitor profiles, ideal customer profile, jobs, positioning and market data | Available |
-| Miracle GEO | Visibility in AI answers: ChatGPT, Gemini, Perplexity, AI Overviews | In development |
+| [Miracle GEO](https://github.com/DenPav/miracle-geo) | Visibility in AI answers: ChatGPT, Gemini, Perplexity, AI Overviews | Available |
 | Miracle Paid Search | Google Ads and Microsoft Ads: keywords, campaign structure, bids, landing pages | Planned |
 | Miracle Paid Social | Meta and LinkedIn ads, video ad creation | Planned |
 | Miracle Social | Social media, LinkedIn posts, creator and influencer work | Planned |
