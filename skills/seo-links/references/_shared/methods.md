@@ -154,12 +154,12 @@ A second study agrees with the table: the DataForSEO study of 2026 (more than 2,
 | `serp_features` of the keyword | Factor |
 |---|---|
 | has `ai_overview` | 0.8 |
-| has data, but no `ai_overview` | 1.3 |
-| is empty, or has `ai_overview_unknown` | 1 |
+| has `ai_overview_none`: a SERP task with `load_async_ai_overview` showed none | 1.3 |
+| all other cases, also a list without `ai_overview` | 1 |
 
 - Use the same factor for the rank now and for the target position. `cluster.mjs` does this.
-- 0.8 ÷ 1.3 is approximately 0.6. With an AI Overview on 57% of the searches, the average stays the same as the table.
-- The normal SERP recipe (S3) does not wait for an AI Overview that loads late. So a result without one is not a proof. `seo-keywords` then writes `ai_overview_unknown`. The Labs list of features counts as data.
+- 0.8 ÷ 1.3 is approximately 0.6, the number of the study.
+- A list without `ai_overview` is not a proof. We tested keywords whose Labs list had none on 2026-12-31, with `load_async_ai_overview`. Google showed one for 10 of 12 US keywords and 4 of 12 Polish keywords. The normal SERP task (S3) is better: it showed 26 of the 29 AI Overviews of a test. It does not wait for an AI Overview that loads late.
 - Do not use the factor to forecast visits. It only sorts the work. Studies do not agree about the size of the effect.
 - A keyword with an AI Overview can still be a good target. The page can also become a source in the AI Overview, but nobody can plan this. Do not add a value for it.
 
@@ -277,7 +277,7 @@ Check the signs in this sequence. The first sign that is true is the main proble
 |---|---|---|---|---|
 | 1 | A `blocker` issue with `category: indexation` or `crawl`, or `brand_serp_missing-site` | Google cannot crawl, index or show the site | these issues | google + miracle |
 | 2 | Local business: of the keywords with `local_pack` in `serp_features` for which the site ranks 1 to 10 in the organic results, the site is in the local pack (`pack_rank` not empty) for fewer than 1 in 4. Or the site is in the top 3 at fewer than 1 in 4 grid points for the main keyword (`local-grid.csv`). | The business is visible in the organic results but not in the map results | the review and profile issues of `seo-local` (review count and speed, categories, address, NAP) | practice + miracle |
-| 3 | Speed: the field LCP on phones is more than 4.0 s (poor) for the home page or a main template, or a lab LCP is more than 10 s on the home page or a template of product, category or service pages. And the slow pages are important for search (see "Share of the slow pages" below) | Pages load too slowly, mostly on phones | the `performance` issues | google + miracle |
+| 3 | Speed: the field LCP on phones is more than 4.0 s (poor) for the home page or a main template, or a lab LCP is more than 10 s on the home page or a template of product, category, service or (publisher) article pages. And the slow pages are important for search (see "Share of the slow pages" below) | Pages load too slowly, mostly on phones | the `performance` issues | google + miracle |
 | 4 | Traffic loss: `etv` of L2 is 30% or more below the newest earlier report, or the plan has 3 or more decay items | The site loses search visits | the decay items, and the cause if an issue shows it | miracle |
 | 5 | Wrong visitors: of the estimated visits of the site's ranking keywords, less than 1 in 3 come from keywords about the offers (relevance 1). Count the visits as in "Wrong visitors" below | The site gets visits that do not become customers (for example students, readers in other countries, other meanings, searches for other companies) | the plan items for offer keywords. If half or more of the wrong visits land in one folder (for example user pages), first the issue of that folder (`page_group_quality-<folder-slug>` of `seo-audit`) | miracle |
 | 6 | Offers without a page: clusters that name an offer have `page_status: missing`, and they have 15% or more of the `est_value` in `keyword-map.csv` | The site has no page for searches that lead to a sale | the `new` items of the plan | miracle |

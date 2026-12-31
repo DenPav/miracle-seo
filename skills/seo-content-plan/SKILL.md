@@ -2,7 +2,7 @@
 name: seo-content-plan
 description: Use to decide which pages to create, update, merge or remove in the next 3 months. Combines the keyword map, competitor gaps, audit issues and pages that lose traffic over months into one ranked plan for the team's capacity. Run seo-keywords first; seo-competitors and seo-audit make the plan better. To write a page from the plan, see seo-write. To build new page layouts, see seo-pages.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   suite: miracle
 ---
 
@@ -58,10 +58,10 @@ Follow [scoring](references/scoring.md). The score uses the added search value (
 
 1. Sort the items by score.
 2. Put the reserved items in each month first ("Reserved monthly slots" in [scoring](references/scoring.md)).
-3. Fill the other `items_per_month` slots of the current month by score, then the next month, then the month after. Set `due_month` and `status: planned`.
+3. Fill the other `items_per_month` slots of the current month by score, then the next month, then the month after. Set `due_month` and `status: planned`. If fewer than 7 days of the current month are left, start with the next month (Miracle SEO rule).
 4. Move seasonal items to the month before their peak ("Season" in [scoring](references/scoring.md)). When the season of the site is near, the season item is the first item of the current month. First check that the business offers it. When the peak is the current month, page work is late: write the quick changes and plan the item for the next peak.
 5. Put all other items in `status: backlog` with an empty `due_month`.
-6. Keep the items of an earlier plan that have a status after `planned`. Do not move them.
+6. Keep the items of an earlier plan that have a status after `planned` (`briefed`, `drafted`, `approved`, `published`), with their status and month. If such an item has no month, use the current month. If a new check speaks against the item, keep it and tell the user.
 7. Set the linked gaps and issues to `status: planned`.
 
 Write `seo/content-plan.csv`. Write `est_value` and `added_value` in USD.

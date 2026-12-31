@@ -28,7 +28,7 @@ The publisher page types `review`, `deals` and `news` use the layout of a `guide
 | Image with text | media-and-text block |
 | Next step for the reader | call-to-action or button block |
 
-Use the block that the model page uses for the same section. If no block exists and the method is "reuse blocks", use a text block and tell the user.
+Use the block that the model page uses for the same section. If no block exists and `core/style/blocks/` exists, follow "Use it" in [brand style](_shared/core/style-use.md) first. If the method is "reuse blocks" and there is no brand style, use a text block and tell the user.
 
 ## Words of each CMS
 

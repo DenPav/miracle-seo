@@ -42,6 +42,7 @@ Severity weight: blocker 1.0, high 0.3, medium 0.1, low 0.03 (Miracle SEO rule).
 - `source`: `seo-audit`.
 - `found_at`: the date of the crawl.
 - If a row with the same `issue_id` exists, update `evidence` and `found_at`. Do not add a second row.
+- If the value model is newer than the row (see the changelog), calculate `est_value` of all open rows again. Else old and new values stand next to each other.
 - If a row from an earlier audit does not appear in the new crawl, set its `status` to `verified`.
 
 ## Owner of an issue

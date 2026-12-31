@@ -3,7 +3,7 @@
 ## AI images
 
 1. Ask the user which image tool is connected to the agent tool, if `images.tool` is empty. Save it.
-2. Write a prompt for each image. Include the subject from the draft and the site colors. Include the style of the site's existing images and the size of the block (common practice).
+2. Write a prompt for each image. Include the subject from the draft and the site colors. If `core/style.md` exists, follow its section about images. Include the style of the site's existing images and the size of the block (common practice).
 3. Do not show real people, real brands or real places as if they are real photos.
 4. Give the file a short, descriptive name with hyphens, in the language of the page, for example `black-leather-office-chair.webp`. Google recommends descriptive file names.
 5. Keep the AI marker of the image tool in the file metadata: the IPTC field Digital Source Type `trainedAlgorithmicMedia`. Add it if the tool does not add it. Google Merchant Center requires it for AI product images.
@@ -18,7 +18,7 @@ Write `seo/image-briefs/<item_id>.md` with one section for each image:
 - Place on the page and size
 - Subject and message
 - Style reference: 2 or 3 images from the site
-- Colors and fonts from `reports.style`
+- Colors and fonts from `core/style.md` if it exists, else from `reports.style`
 - Alt text
 
 Put a placeholder in the CMS draft until the designer delivers.

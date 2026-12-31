@@ -97,7 +97,9 @@ Core Web Vitals are field data: LCP, INP and CLS of real Chrome users, at the 75
 
 Add this section when `serp_features` has data for 30 or more active keywords (Miracle SEO rule).
 
-1. Give the share of keywords with `ai_overview`, and the share for each intent. Count only keywords with data. Leave out keywords with `ai_overview_unknown`.
+Template fields: `{{ai_head}}` and `{{ai_rows}}` (intent, keywords, share with an AI Overview, share in the study), `{{ai_text}}`, and `{{other_sites}}` (one `<li>` for each page). Remove the `<ul>` when no page is named.
+
+1. Give the share of keywords with `ai_overview`, and the share for each intent. Divide by the active keywords with data in `serp_features`. Say "at least", because some AI Overviews load late.
 2. Compare it with the row of the intent in [search benchmarks](_shared/search-benchmarks.md). Name the source and say that it is for the United States.
 3. Say in one sentence what it means: an AI Overview takes clicks from all normal results, so the same position brings fewer visits. The estimated values include this effect.
 4. With Search Console, use the Generative AI performance report: clicks, impressions and CTR of the pages in AI Overviews and AI Mode. Also use the impression share of the query groups in the Insights report, if it shows them. The report can be missing when the site has few impressions or is not included in the AI features.

@@ -96,10 +96,12 @@ Community, video and reference sites often rank for the keywords of a business. 
    ```
    Without Node.js, count the domains in `top_urls` by hand.
 2. Add with `--domains` the forums and communities that you see in the results, also in the language of the market.
-3. Select up to 10 pages (Miracle SEO rule). First take the keywords about an offer with the highest search volume. Then take pages above the user's own page.
-4. Read each page with your web fetch tool. Some sites block it. Then use the title and the description of the cached SERP response, and write "not read". Do not try to go around a block.
-5. For each page, write the keyword, its monthly searches, the position and what people ask. Also write which competitors the page names, and if it names the user's brand.
-6. Give one action for each page:
+3. Find the pages of the owner. The site links to its own channels in the header or the footer. Compare the video results with the video list of that channel. Run the script again with `--own "<names and video IDs, comma-separated>"`. Give the names of all channels: YouTube, Facebook, Instagram, TikTok, X. It lists these pages apart.
+   An own video that ranks is a success, not a competitor. The action is: show the video on the page of this keyword, and link from the video description to the page.
+4. Select up to 10 pages of other people (Miracle SEO rule). First take the keywords about an offer with the highest search volume. Then take the pages in `above` of the script: they are above the user's own page.
+5. Read each page with your web fetch tool. Some sites block it. Then use the title and the description of the cached SERP response, and write "not read". Do not try to go around a block.
+6. For each page, write the keyword, its monthly searches, the position and what people ask. Also write which competitors the page names, and if it names the user's brand.
+7. Give one action for each page:
 
 | What you find | Action |
 |---|---|

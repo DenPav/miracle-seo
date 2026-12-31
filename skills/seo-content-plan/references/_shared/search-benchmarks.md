@@ -29,7 +29,7 @@ The rules in this file are Miracle SEO rules. The study shows relations, not cau
 
 How to use these numbers:
 - A low difficulty, a low volume or a high CPC is not a sign that a keyword has no AI Overview. Look at `serp_features` of the keyword.
-- Compare the share of the site's own keywords with the row of its intent. Say that the study is for the United States. Other markets can be very different: a Polish shop had 14% (tested on 2026-12-31 with saved data).
+- Compare the share of the site's own keywords with the row of its intent. Say that the study is for the United States. Other markets can be different. In a test on 2026-12-31, 4 of 12 Polish and 10 of 12 US keywords had one, although their Labs list showed none.
 
 ## Clicks with and without an AI Overview
 

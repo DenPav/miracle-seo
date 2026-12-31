@@ -57,13 +57,14 @@ Round 8 evidence (2026-12-07): the plan used "free forms" (40,500 searches) for 
 ### Page type of the top 10
 
 `cluster.mjs` finds another page type only from a list of domains. Do this check by hand for each item of the 3-month plan and for each reserved candidate (Miracle SEO rule):
-1. Read the 10 top URLs of the primary keyword in `serp-queue.csv`. Get their titles from the cached SERP response, or with recipe S3 for the `task_id` (no cost).
+1. Read the 10 top URLs of the primary keyword in `serp-queue.csv`. Get their titles from the cached SERP response, or with recipe S3 for the `task_id` (no cost). If the keyword has no row, or you need a new SERP, send recipe S1 and S3 in full mode (`noAiMode: true`). AI mode has no `item_types`. Write the result to `serp-queue.csv` and the features to `keywords.csv`, as "Get the results" in the SERP batches file of `seo-keywords` says. Then calculate `added_value` again and sort again.
 2. Give each result a page type from its domain, its path and its title. Use the types of "Click rate" in [keyword methods](_shared/methods.md). Examples:
    - Specialist sellers: shops or brands that sell only the topic of the item (cheese makers for a cheese hamper page of a general hamper shop).
    - Directories, marketplaces and review platforms.
    - Software lists: "best ... software" posts, also on the blogs of other vendors.
    - Dictionaries, encyclopedias and definition pages.
    - Informational pages (guides, samples, school tasks) for a product, tool or service page, and product pages for a guide.
+   Look at the page, not at the owner of the site. A guide or a test on the blog of a brand is a guide. A shop category with a short text is a category. A page that is really both counts as the type of the target page.
 3. If 6 or more of the 10 are another page type than the target page, the keyword has the page-type sign. Use positions 11 to 20 and the lower chance in [scoring](scoring.md). Then select the primary keyword again (step 1 of "Primary keyword" in methods): a cluster keyword without the sign comes first.
 4. Write the result in the report next to the item, for example "top 10: 7 specialist cheese sellers".
 

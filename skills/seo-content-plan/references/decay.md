@@ -23,6 +23,8 @@ Do not mark these pages, with or without Search Console:
 
 ## Without Search Console
 
+First read "Google updates" in [keyword methods](_shared/methods.md). If an update runs now, or ended less than 1 full week ago, make no decay items. Write the pages in the report as "check again after the update". If an update ended in the last 8 weeks, make the items, but say that the update can be the reason (Miracle SEO rule).
+
 1. Send recipe L8 for the site with the main-host filter, `"order_by": ["metrics.organic.etv,desc"]`, `"historical_serp_mode": "all"` and `limit: 30` (approximately 27 KB). The decay rule needs only the pages with the most traffic. Or use a cached result of L8 with the same filter and order that is less than 30 days old. 100 rows are approximately 90 KB and came inline in Claude Code (tested on 2026-12-05), so do not send `limit: 100`.
 2. For each page, calculate from `metrics.organic`:
    - `loss = (is_down + is_lost) / (count + is_lost)`

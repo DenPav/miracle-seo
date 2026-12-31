@@ -4,6 +4,13 @@ The HTML report uses the look of the user's site, so an agency can send it to th
 
 ## Find the values
 
+If `reports.style` in `preferences.md` has values, use them. If it is empty and `core/style.md` exists (Miracle Core brand style), fill it from the brand style. Do not read the site again:
+- `brand_color`: the `brand` color. `font_stack`: the `body` font. `logo_url`: the logo address.
+- Do not use a color, font or logo whose status is `outdated`. Use a `draft` value, and tell the user in one line.
+- Do the "Contrast check" below for `brand_ink`. For a missing value, use the table below.
+
+Else read the site:
+
 Get the HTML of the home page with your web fetch tool. Find these values:
 
 | Template field | Where to find it | Fallback |

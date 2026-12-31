@@ -30,7 +30,7 @@ The documentation says that `user_data` gives the basic cost of a call, without 
 
 - On-Page: JavaScript, browser rendering and resource loading.
 - SERP: the spam check (`resolve_poisoned_results`). It is on by default, and it makes each Google organic task cost 2 times the base price of `serp.task_post` (tested on 2026-12-04 and 2026-12-07). Count it in each SERP estimate. See `serp.md`.
-- SERP: an AI Mode task costs 2 times the base price of `serp.task_post`. `load_async_ai_overview` in a Google organic task adds 1 more time (tested on 2026-12-18). `user_data` has no path for them. See "Common rules" in `ai.md`.
+- SERP: an AI Mode task costs 2 times the base price of `serp.task_post`. `load_async_ai_overview` in a Google organic task adds 1 more time (tested on 2026-12-18). DataForSEO returns this part when the result has no AI Overview. Tested on 2026-12-31: 14 tasks with one cost 3 times the base price, and 10 without cost 2 times. `user_data` has no path for them. See "Common rules" in `ai.md`.
 - SERP: search operators such as `site:` in the keyword.
 - High priority (`priority: 2`). The recipes use normal priority.
 

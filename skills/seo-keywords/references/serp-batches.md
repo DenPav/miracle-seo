@@ -54,7 +54,12 @@ For each batch of 25 rows with a `task_id` and `status: posted`, work in groups 
 1. Send recipe S3 for each row in full mode (`noAiMode: true`). One response is approximately 4 to 35 KB. It has `data.tag` and `result[0].item_types`. Check that `data.tag` is `<run_id>|<keyword_id>` of the row. The AI-mode response has no `tag`, no `keyword` and no `item_types` (tested on 2026-12-06). Do not use it for S3.
 2. Keep only organic items. Normalize each URL. See "Normalize a URL" in `serp.md`.
 3. Write the top 10 URLs to `top_urls`, separated by `|`.
-4. `serp_features`: write `item_types` of the result when the cell is empty. If this list has no `ai_overview`, add `ai_overview_unknown`: the task does not wait for an AI Overview that loads late. If the cell has data and `item_types` has `ai_overview`, add `ai_overview` to the cell. For a local business, write `local_pack` when S5 has a `local_pack` item.
+4. `serp_features`: the SERP task is newer than the Labs list. Write it in this way:
+   - The cell is empty: write `item_types` of the result.
+   - `item_types` has `ai_overview`: the cell must have `ai_overview`. Remove `ai_overview_unknown` and `ai_overview_none`.
+   - `item_types` has no `ai_overview`: remove `ai_overview` from the cell, and add `ai_overview_unknown`. With `load_async_ai_overview: true` in the task, add `ai_overview_none` instead.
+   
+   `load_async_ai_overview` is optional. It costs one more base price for each keyword with an AI Overview. DataForSEO returns the charge when there is none (24 tasks on 2026-12-31). Use it only when the user wants exact AI Overview data. Then use it for all keywords of the run. If only some keywords have it, they get a higher value than the others without a real reason. For a local business, write `local_pack` when S5 has a `local_pack` item.
 5. Write the first URL on the user's site to `site_url`, as the SERP gives it: with `https://` and `www.`, without the query string. Write its `rank_group` to `site_rank`. A URL on a subdomain that is not in `subdomains` of `business.md` is not on the user's site.
 6. Set `status: done` and `fetched_at`.
 7. Save the file after each row.

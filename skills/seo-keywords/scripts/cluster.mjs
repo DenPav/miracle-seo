@@ -53,8 +53,8 @@
 //   - head term: the volume is more than 10 times the median volume of the keywords that the site ranks for
 //     (SERP rank or Labs rank). The rule needs 5 or more such keywords.
 //   - other page type: more than half of the top URLs are on --other-type-domains.
-//   AI Overview (serp_features): with `ai_overview` the click rates x 0.8. With data but no `ai_overview` x 1.3.
-//   Without data, or with `ai_overview_unknown`, x 1. The factor is the same for the rank now and the target.
+//   AI Overview (serp_features): with `ai_overview` the click rates x 0.8. With `ai_overview_none` x 1.3.
+//   All other cases x 1: a list without `ai_overview` is not a proof (methods.md). The factor is the same for the rank now and the target.
 //   Value of one visit: cpc; without cpc 0.05 (informational) or 0.5 (other intents).
 //   Google Ads group: rows of one cluster with the same search_volume, the same cpc (more than 0) and the same
 //   words, when you ignore word order, plural forms, stop words, "near me" and the --towns words. The cluster
@@ -376,12 +376,12 @@ function targetRate(m, hasPage) {
   const kd = num(m.r.keyword_difficulty);
   return Number.isFinite(kd) && kd <= 30 ? rates[3] : rates[4];
 }
-// AI Overview factor (methods.md, "Click rate"): "with", "without" or "unknown". Miracle SEO rule.
-const AIO_FACTOR = { with: 0.8, without: 1.3, unknown: 1 };
+// AI Overview factor (methods.md, "Click rate"). Miracle SEO rule. "unknown": a list of features, but no proof.
+const AIO_FACTOR = { with: 0.8, none: 1.3, unknown: 1, no_data: 1 };
 function aioState(m) {
   const f = String(m.r.serp_features || "").toLowerCase().split("|").map((x) => x.trim()).filter(Boolean);
   if (f.includes("ai_overview")) return "with";
-  return !f.length || f.includes("ai_overview_unknown") ? "unknown" : "without";
+  return f.includes("ai_overview_none") ? "none" : f.length ? "unknown" : "no_data";
 }
 const aioFactor = (m) => (ctr !== null ? 1 : AIO_FACTOR[aioState(m)]);
 const kwValue = (m, hasPage = false) => m.vol * targetRate(m, hasPage) * aioFactor(m) * visitValue(m);
@@ -1001,16 +1001,17 @@ writeFileSync(join(dir, "keyword-map.csv"), toCsv(mapHead, [...mapRows, ...other
 
 // ---------- Summary and checks ----------
 const count = (s) => mapRows.filter((r) => r.page_status === s).length;
-// Keywords with an AI Overview, for the report: in all, and for each intent (only keywords with data).
-const aio = { with: 0, without: 0, unknown: 0, by_intent: {} };
+// Keywords with an AI Overview, for the report: in all, and for each intent (`with` of `checked`).
+// The share is a minimum: an "unknown" keyword can have one.
+const aio = { with: 0, none: 0, unknown: 0, no_data: 0, by_intent: {} };
 for (const it of uniq) {
   if (String(it.r.status || "").trim().toLowerCase() === "not_processed") continue;
   const s = aioState(it);
   aio[s]++;
-  if (s === "unknown") continue;
+  if (s === "no_data") continue;
   const i = String(it.r.intent || "").trim().toLowerCase() || "empty";
-  aio.by_intent[i] ??= { with: 0, known: 0 };
-  aio.by_intent[i].known++;
+  aio.by_intent[i] ??= { with: 0, checked: 0 };
+  aio.by_intent[i].checked++;
   if (s === "with") aio.by_intent[i].with++;
 }
 const sorted = [...urlCounts].sort((a, b) => a - b);

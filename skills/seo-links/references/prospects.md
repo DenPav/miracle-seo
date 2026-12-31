@@ -67,7 +67,7 @@ The score and the topic factor are Miracle SEO rules for sorting.
 
 - `rank`: from recipe B4 (0 to 100). If `rank` is empty, use 0 for the score, write an empty `domain_rank` and add a note.
 - `topic`: 2 when the domain name or the site type is about the topic of the business. Example: a cycling portal for a bike shop. Else 1. General news portals and media get 1.
-- For a `publisher`, `topic` is 2 only for a domain about reviews, tests, buying guides or deals. A recipe site, a content farm or a site with many generated posts gets 1. This is also true with a topic word in its name. Tested in round 6 (2026-12-05): the first 5 prospects of a kitchen review site were generated recipe blogs. They linked only to recipes of the competitors.
+- For a `publisher`, `topic` is 2 only for a domain about reviews, tests, buying guides or deals. A recipe site, a content farm or a site with many generated posts gets 1. This is also true with a topic word in its name. Remove sites with many generated posts: a high count of linked competitors can put them before real media. Tested in round 6 (2026-12-05): the first 5 prospects of a kitchen review site were generated recipe blogs. They linked only to recipes of the competitors.
 
 Keep the 50 domains with the highest score. If 2 domains have the same score, put the one that links to more competitors first. Then the one with the higher `rank`.
 

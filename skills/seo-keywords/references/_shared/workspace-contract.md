@@ -2,7 +2,7 @@
 
 # Workspace contract
 
-Version: 1.22.0
+Version: 1.24.0
 
 This document sets the structure of the `.marketing/` folder. All repositories of the Miracle suite use this structure. A skill from one repository reads the files that a skill from a different repository wrote. This is how the skills give value to each other.
 
@@ -39,6 +39,8 @@ This document sets the structure of the `.marketing/` folder. All repositories o
     market.md
     market.csv
     sources.csv
+    style.md                        # optional brand style guide (miracle-core-style)
+    style/                          # tokens.json, tokens.css, preview.html, start-page.html, blocks/, blocks.csv, assets/, assets.csv
     updates/<YYYY-MM-DD>.md         # change report of a monthly Miracle Core run
   seo/
     keywords.csv
@@ -179,6 +181,7 @@ value_model:
   click_rates: []                  # optional; the site's own click rates for rank 1, 2, 3, 4 to 10 and 11 to 20 ("Click rate" in methods.md); empty: the table
   click_rates_date: ""             # ISO date of the Search Console data
 core:
+  style_guide: ask                 # ask (offer the brand style guide one time before the first new page) or no (do not offer it)
   schedule:
     enabled: false                 # monthly Miracle Core run (competitor offers, claims and new reviews)
     day: 1                         # day of the month
@@ -218,6 +221,7 @@ The main items change the results of many skills. The user must confirm them.
 | `jtbd.md` | the main job of each priority segment, with its forces |
 | `positioning.md` | `main_message` (with `main_message_status`), each pillar, the value proposition of each priority segment |
 | `competitors.csv` | each row |
+| `style.md` | the colors, the fonts and the logo (`colors_status`, `fonts_status`, `logo_status`). Only skills that build pages or images use them |
 
 Rules for all skills that read these files:
 1. Use `confirmed` items. Use a `draft` item only with a warning to the user. Put the same warning in the report.
@@ -366,6 +370,37 @@ The body has the difference table and the options that the user did not select.
 
 `trend_index` and `demography_index` are relative values (0 to 100), not counts. `audience_reach` is the reachable audience on Microsoft Advertising (`est_reach_audience_size` of A1), not the size of the market. `search_share` and `country_share` are percentages. Reports say so. `core/market.md` has the summary: trend, seasons, regions, audience ranges, local density and the limits of the data.
 
+### core/style.md and core/style/
+
+The optional brand style. `miracle-core-style` writes it. Skills that build pages read it with `core/style-use.md` of the shared files.
+
+One source for each use:
+- Pages and images: `core/style.md` wins. Without it, use `reports.style` in `preferences.md`, then the live site.
+- Reports: `reports.style` wins, because an agency can want a different look for its reports. If it is empty and `core/style.md` exists, fill it from the `brand` color, the `body` font and the logo address of the brand style. Do not read the site again.
+
+`style.md` has YAML front matter: `updated`, `written_by`, `confirmed_at`, `origin` (`site`, `brand_files`, `direction` or `mixed`), `sources`, `colors_status`, `fonts_status` and `logo_status`. The body has the rules for colors, fonts, logo, shape and images.
+
+`style/tokens.json` has the values. The script of the skill makes `tokens.css`, `blocks/<name>.html`, `start-page.html` and `preview.html` from it. Do not change these files by hand.
+
+| Field | Note |
+|---|---|
+| `brand`, `lang`, `dir` | Name of the business, language code, `ltr` or `rtl` |
+| `color` | Hex values: `brand` (needed), `on_brand`, `accent`, `link`, `text`, `soft`, `line`, `back`, `panel`, `error`, `heading` (headlines, when it is not the text color), `band` (area of the last call). The script calculates a missing value |
+| `font.heading`, `font.body` | `family`, `fallback`, `kind` (`sans-serif`, `serif`, `monospace`), `weight`, `source`, `license`, `fallback_source`, `fallback_weight`. `font.heading` also has `uppercase` (`true` or `false`) |
+| `size` | `base`, `h1`, `h2`, `h3` in pixels; `line`, `heading_line`; `heading_spacing` in em |
+| `shape` | `radius`, `button_radius` (pixels or `pill`), `shadow` (`none`, `soft`, `hard`), `width` in pixels (content width plus 40) |
+| `button` | `weight`, `uppercase` (`true` or `false`) |
+| `logo` | `file`, `file_on_dark` (paths inside `core/style/`), `height` in pixels |
+| `rules` | Short rules in the user's language |
+| `labels` | Translated texts of the preview. Keys: `title`, `colors`, `type`, `logo`, `buttons`, `contrast`, `blocks`, `derived`, `yes`, `no`, `sample`, `button`, `heading`, `body`, `system_font`, `font_missing`, `rules`. Also `color_names` (key: the color) and `pairs` (key: the `name` in `contrast` of the script result) |
+| `samples` | Example texts, only for the preview. Key: the text after `NEEDED:`. Value: an example in the user's language |
+
+`style/blocks.csv`: `block` (name of the HTML block), `cms_block` (name in the user's CMS), `example_url`, `fit` (`yes`, `partly`, `none`), `note`.
+
+`style/assets.csv`: `file`, `kind` (`logo`, `logo_dark`, `icon`, `image`), `source` (URL or "from the user"), `approved` (`yes` or `no`), `note`, `date`. Use only files with `approved: yes` on a page.
+
+`style/options/<letter>/` has style directions that the user did not select.
+
 ### core/sources.csv
 
 | Column | Type | Note |
@@ -391,7 +426,7 @@ The body has the difference table and the options that the user did not select.
 | intent | text | informational, navigational, commercial, transactional |
 | cluster_id | text | |
 | cluster_name | text | |
-| serp_features | text | separated by `|`. The value `ai_overview` changes the click rate ("Click rate" in `methods.md`). `ai_overview_unknown`: the list comes from a SERP task that does not wait for late AI Overviews, and it showed none |
+| serp_features | text | separated by `|`. The value `ai_overview` changes the click rate ("Click rate" in `methods.md`). `ai_overview_none`: a SERP task with `load_async_ai_overview` showed no AI Overview. `ai_overview_unknown`: the newest SERP task showed none, but it did not wait for a late one. A list without these 3 values also means "not known" |
 | current_rank | integer | empty if the site does not rank |
 | current_url | text | |
 | source | text | labs_site, labs_competitor, labs_offers, labs_ideas, labs_core, gsc (`labs_core`: ideas from seed terms of the Miracle Core files) |

@@ -2,7 +2,7 @@
 name: seo-pages
 description: Use to build a new page in the CMS from an approved draft, or a page type the site does not have yet - for example comparison, location or calculator pages. Asks once how to build (reuse the site's blocks, make new blocks, or make a reusable page template) and how to make images (AI images in the site style, a designer brief, or a motion graphic from your image), then remembers the choices. Saves as a draft for approval. Run seo-write first for the text.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   suite: miracle
 ---
 
@@ -26,7 +26,7 @@ This skill creates new pages in the CMS. It uses the site's own design, so the n
 
 1. List the page templates, layouts, blocks, patterns or sections that the CMS has. See the CMS guide. Use the words of the CMS and of the page builder. See "Words of each CMS" in [build methods](references/build-methods.md).
 2. Find an existing page of the same page type. If one exists, it is the model for the new page.
-3. Read the site style: colors, fonts, spacing and buttons. Use `reports.style` in `preferences.md` if it exists.
+3. Read the site style: colors, fonts, spacing and buttons. If `core/style.md` exists, use it as [brand style](references/_shared/core/style-use.md) tells you. If it does not exist, offer it one time with the rules there. Without it, use `reports.style` in `preferences.md`, then the live site.
 
 ### Step 2. Select the build method
 

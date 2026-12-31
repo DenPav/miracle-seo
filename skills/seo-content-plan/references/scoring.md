@@ -94,6 +94,12 @@ The target position gives the click rate of `est_value` (see [keyword methods](_
 
 A page near its target position has a higher chance than a page far from it.
 
+**New pages against another page type.** Count the page types in the top 10 of each `new` item. If 6 or more are another page type, do not put the item in the 3-month plan (Miracle SEO rule). A very high volume can hide the low chance in the score. Look for a longer keyword of the cluster without this sign, and use it as the primary keyword. If there is none, put the item in the backlog and write the reason. Then take the next candidate and do the same check, until the slots are full.
+
+The same rule applies to an `update` when the page ranks 21 or lower, or does not rank. Better text alone does not bring such a page into these results. A page that ranks 4 to 20 stays: Google already shows this page type.
+
+Evidence of the live test on 2026-12-31: a small review site got new pages for "microwave" and "refrigerator". Shops had 9 and 8 of the top 10 results.
+
 Use the rank of the primary keyword. If an item matches 2 rows, use the lower chance when one row has a sign of a hard keyword. Else use the higher chance.
 
 Tested in round 8 (2026-12-07): the first item of a soap shop plan was "culotte menstruelle" (49,500 searches). Its top 10 were 10 specialist brands, and the shop had 3 products in the category. With chance 0.3, it came before updates of pages that ranked 5 and 6 for the core products.
@@ -145,7 +151,10 @@ Find the peak months with "Season" in [keyword methods](_shared/methods.md). Use
 1. Put a seasonal item in the month 1 to 2 months before its peak, also when its score is lower. It takes the slot of the last item of that month that no reserved rule needs.
 2. If the peak is in the next month, put the item in the current month.
 3. If the peak is in the current month, the page work is late for this peak. Do not put the item first. Write the quick changes of "Season" in methods in the report. Plan the item 1 to 2 months before the next peak of the keyword, normally in the backlog with `peak_month`.
-4. If the peak is more than 3 months away, put the item in the backlog. Write the peak month in the report.
+4. If the peak is more than 3 months away, look at the searches in the rest of the year:
+   - The median month has 30% or more of the searches of the peak month: people search all year. The item keeps its place by score. Write the peak month in the report.
+   - The median month has less than 30%: the keyword needs its season. Put the item in the backlog with `peak_month`.
+   Evidence of the live test on 2026-12-31: a kitchen review site had a November peak for most product keywords. The old rule moved 18 of the 40 best items to the backlog, also an update of a page at rank 10.
 
 When the season of the site is near (methods, "Season"), the season item is the first item of the current month. Select the item with the highest score of the season keywords. Use an update of the page for the season (for example a gift category), else a `new` item after the page check. Add it also when the value cut or the plan size limits would drop it. Its `est_value` must be above 0, and its relevance must be 1. Before it becomes first, check on the site that the business offers it. Look for a page, a product, a service or a feature (for example in the import list of a software tool). If you do not find it, ask the user in the plan question. Write the season in the first lines of the plan report: the month, the number of keywords and their searches in that month.
 

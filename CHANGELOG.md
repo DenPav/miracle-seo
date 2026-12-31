@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0 (2026-12-31)
+
+Fixes from a live test of 0.4.0 on a review site, and the brand style of Miracle Core.
+
+- Correction of a wrong rule in 0.4.0: a feature list without an AI Overview is not a proof that Google shows none. Only a SERP task that waits for it gives the higher click rate now. The new value is `ai_overview_none`.
+- `seo-content-plan`:
+  - A keyword with a peak month but searches all year keeps its place. Before, good updates waited for the season.
+  - A page does not come into the plan when 6 or more of the top 10 are another page type. This is for new pages, and for pages that rank below 20 or not at all.
+  - Items that are drafted or approved keep their place in a new plan.
+  - Without Search Console, a Google update no longer makes decay items.
+- `seo-competitors`: your own videos are listed apart. The script has the new option `--own`, and it lists the pages above your page.
+- `seo-audit`: finds a main image that JavaScript loads late, small preview images on all pages, and one date on many pages. An empty link next to a good link is no longer a problem.
+- `seo-report`: the HTML template has the section for AI Overviews and other sites.
+- `seo-keywords`: checks the first 20 topics for words with 2 meanings.
+- `seo-pages` uses the optional brand style of Miracle Core (`core/style.md`): colors, fonts, logo and page blocks. It offers the style guide one time before the first new page. `seo-report` can use it too.
+- Workspace contract 1.24.0.
+
 ## 0.4.0 (2026-12-31)
 
 Checked against the changes of Google's documentation in 2026 and the DataForSEO study "Search Insider: 2026 Edition".

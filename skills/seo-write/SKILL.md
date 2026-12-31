@@ -2,7 +2,7 @@
 name: seo-write
 description: Use to write a page from the content plan - the SERP brief, a full draft in the site's brand voice, an update of an existing page, a fact check with sources, and a check for typical AI writing patterns. Writes Markdown drafts for approval; it does not publish. Run seo-content-plan first, or give a keyword. To publish an approved draft, see seo-fix or seo-pages.
 metadata:
-  version: 0.4.0
+  version: 0.5.0
   suite: miracle
 ---
 

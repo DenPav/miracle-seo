@@ -24,7 +24,7 @@ Use this profile when `business_types` has `publisher`.
 - Internal links from hub pages to articles, and between related articles, are important (Google: links help Google find pages and understand them).
 
 - Google Discover: use one large image for each article (1,200 pixels wide or more, 16:9, not the logo) and `max-image-preview:large`. Do not use titles that hide or exaggerate the content (Google).
-- Many informational results have an AI Overview. Prefer topics where the site has own tests, data or photos. Commercial topics have fewer AI Overviews and bring affiliate income (Miracle SEO rule).
+- Many informational results have an AI Overview. Prefer topics where the site has own tests, data or photos. Do not expect fewer AI Overviews for commercial topics: look at `serp_features`. In a test on 2026-12-31, a kitchen review site had them on 9 of 10 commercial keywords.
 
 ## Typical risks
 

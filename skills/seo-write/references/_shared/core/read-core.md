@@ -4,6 +4,8 @@
 
 The Miracle Core skills write facts about the customers, their jobs, the positioning, the competitors and the market to `.marketing/core/`. These files are optional. This file tells a skill of a different plugin how to read them. The full rules are in "core/ files" of the [workspace contract](../workspace-contract.md).
 
+The brand style (`core/style.md`) has its own rules in `core/style-use.md`. Only skills that build pages have that file.
+
 ## When a file does not exist
 
 - Work without it. Do not stop.
