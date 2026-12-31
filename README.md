@@ -78,13 +78,13 @@ A full cycle is a large task. It can use more than 1 million tokens of your AI m
 
 ## ✅ How Miracle SEO follows Google's guidance
 
-The skills follow Google Search Central and the Google Business Profile guidelines. Each SEO rule has a basis label:
+The skills follow Google Search Central and the Google Business Profile guidelines. We checked them against Google's documentation changes of 2026 on 2026-12-31. Each SEO rule has a basis label:
 
 - `google`: an official Google page says it.
 - `practice`: common SEO practice. Google does not say it.
 - `miracle`: a Miracle SEO choice, for example a score, a threshold or a default.
 
-Reports never show a `practice` or `miracle` rule as a Google rule. The sources are in [methods.md](skills/seo-report/references/_shared/methods.md) ("Basis of rules").
+Click rates and AI Overview numbers come from 2 public studies of 2026, by DataForSEO and SE Ranking. Reports never show a `practice` or `miracle` rule, or a number of a study, as a Google rule. The sources are in [methods.md](skills/seo-report/references/_shared/methods.md) ("Basis of rules").
 
 ## 🌐 Part of the Miracle suite
 

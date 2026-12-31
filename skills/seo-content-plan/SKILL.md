@@ -2,7 +2,7 @@
 name: seo-content-plan
 description: Use to decide which pages to create, update, merge or remove in the next 3 months. Combines the keyword map, competitor gaps, audit issues and pages that lose traffic over months into one ranked plan for the team's capacity. Run seo-keywords first; seo-competitors and seo-audit make the plan better. To write a page from the plan, see seo-write. To build new page layouts, see seo-pages.
 metadata:
-  version: 0.3.1
+  version: 0.4.0
   suite: miracle
 ---
 
@@ -101,6 +101,7 @@ The file formats are in the [workspace contract](references/_shared/workspace-co
 - Do not plan the removal of a page with traffic or backlinks. Plan an update or a merge (common practice).
 - Removal is the last option: improve first, then merge, then remove. A removed page with no equivalent page returns 404 or 410. Never redirect it to the home page or to an unrelated page (Google).
 - Do not plan service + town pages or other template pages that differ only by a town, product or keyword. Google calls this doorway abuse or scaled content abuse. Each page needs its own real content.
+- Do not plan one page for each variation of a question. Google says that such pages, made mainly to change the ranking or the AI answers, are scaled content abuse. Answer the variations on one page.
 - The scores, thresholds and multipliers are Miracle SEO rules. Do not show them as Google rules.
 - The values are estimates for sorting, not income. Say this in the report.
 - Do not change the site.

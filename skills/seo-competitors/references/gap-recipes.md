@@ -82,9 +82,34 @@ Recipe L11 for the competitor, two times:
 
 Keep only keywords that are in `keywords.csv`, or keywords with intent and offers that match the business. Keep at most 20 rows for each competitor, by `added_value`. These keywords have no SERP data, so `seo-content-plan` cannot join their synonyms with the SERP rule. Many rows give near-duplicate plan items. Write `gap_type: serp_feature`. Put the feature name in the report: `ai_overview` or `featured_snippet`.
 
-An empty featured snippet result is normal for many domains. Send call 2 for 1 competitor first. If it returns 0 rows, do not send it for the other competitors.
+Send call 2 only when `serp_features` in `keywords.csv` has `featured_snippet` for 1 or more keywords. Google shows very few featured snippets now (0.4% of the results in August 2026, `search-benchmarks.md`). Send it for 1 competitor first. If it returns 0 rows, do not send it for the other competitors.
 
 Cost: 1 call for each competitor (AI Overview), plus the featured snippet calls.
+
+## Other sites in the results
+
+Community, video and reference sites often rank for the keywords of a business. In the United States, `reddit.com` is in the top 10 for approximately 1 of 3 results (`search-benchmarks.md`).
+
+1. Run the script. It needs `serp-queue.csv` and has no API cost:
+   ```bash
+   node <skill-folder>/scripts/other-sites.mjs --dir .marketing/seo [--market 2840:en] [--domains "<forums of the market, comma-separated>"]
+   ```
+   Without Node.js, count the domains in `top_urls` by hand.
+2. Add with `--domains` the forums and communities that you see in the results, also in the language of the market.
+3. Select up to 10 pages (Miracle SEO rule). First take the keywords about an offer with the highest search volume. Then take pages above the user's own page.
+4. Read each page with your web fetch tool. Some sites block it. Then use the title and the description of the cached SERP response, and write "not read". Do not try to go around a block.
+5. For each page, write the keyword, its monthly searches, the position and what people ask. Also write which competitors the page names, and if it names the user's brand.
+6. Give one action for each page:
+
+| What you find | Action |
+|---|---|
+| A community page asks a question that the business can answer | The owner answers it with the own account, says who they are and follows the rules of the community. A useful answer needs no link. |
+| The page has a wrong fact about the business | The owner corrects it openly, with a source. |
+| Videos rank for the keyword | Plan a video for the page of this keyword (see "Result types" in the brief method of `seo-write`). |
+| A publisher or a list names competitors, but not the user | A prospect for `seo-links`: an editorial mention. |
+| 6 or more of the 10 results are such sites | The keyword is hard for a business page. See "Page type" in "Click rate" of [keyword methods](_shared/methods.md). |
+
+Never recommend fake accounts, hidden advertising, paid posts without a label or many posts with links. Google says that inauthentic mentions do not help, and its spam policies also apply to AI answers. The agent does not post anything.
 
 ## 4. Page-type gap
 
@@ -147,4 +172,4 @@ For `page_type` rows, use the sum of `metrics.organic.estimated_paid_traffic_cos
 
 ## Total calls for 3 competitors
 
-3 × 4 calls (keyword gap, quick wins, AI Overview, page type) + 1 featured snippet call + 1 site page-type call = 14 Labs calls. Add 2 calls if all 3 competitors have featured snippets. Recipe L12 adds 1 call. One M3 call adds 1 call. Multiply by the current prices in [costs](_shared/dataforseo/costs.md).
+3 × 4 calls (keyword gap, quick wins, AI Overview, page type) + 1 site page-type call = 13 Labs calls. Add 1 to 3 calls when the keywords have featured snippets. Recipe L12 adds 1 call. One M3 call adds 1 call. Multiply by the current prices in [costs](_shared/dataforseo/costs.md).

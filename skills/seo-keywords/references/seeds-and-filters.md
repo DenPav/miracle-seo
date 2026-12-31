@@ -220,3 +220,12 @@ Use more than 150 only if the user asks. Each keyword costs approximately 6,000 
 The keywords that passed the filters but did not get a place get `status: not_processed` in `keywords.csv`. They are real keywords without SERP data. A later run with a higher limit sets them to `active`. Write their count to the report. Also write the number of keywords of each group that did not get a place.
 
 Keywords with `status: rejected` never go to the SERP step. Keywords with `status: not_processed` go to the SERP step only in a later run with a higher limit.
+
+## Long search terms
+
+Searchers use more long terms than before (`search-benchmarks.md`). A long term has 5 or more words. Rules (Miracle SEO rules):
+1. With Search Console, also read the queries of 5 or more words with 10 or more impressions in 3 months. Most of them have no volume in Labs.
+2. Do not make a cluster or a page for each long term. Give it to the page that already gets its impressions. `seo-write` uses it as a question or a section.
+3. A long term needs its own page only when its top 10 shares fewer than 3 URLs with the main keyword.
+
+Google says that separate pages for each variation of a search, made mainly to change the ranking or the AI answers, are scaled content abuse.

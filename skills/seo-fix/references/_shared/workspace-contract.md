@@ -2,7 +2,7 @@
 
 # Workspace contract
 
-Version: 1.21.0
+Version: 1.22.0
 
 This document sets the structure of the `.marketing/` folder. All repositories of the Miracle suite use this structure. A skill from one repository reads the files that a skill from a different repository wrote. This is how the skills give value to each other.
 
@@ -391,7 +391,7 @@ The body has the difference table and the options that the user did not select.
 | intent | text | informational, navigational, commercial, transactional |
 | cluster_id | text | |
 | cluster_name | text | |
-| serp_features | text | separated by `|` |
+| serp_features | text | separated by `|`. The value `ai_overview` changes the click rate ("Click rate" in `methods.md`). `ai_overview_unknown`: the list comes from a SERP task that does not wait for late AI Overviews, and it showed none |
 | current_rank | integer | empty if the site does not rank |
 | current_url | text | |
 | source | text | labs_site, labs_competitor, labs_offers, labs_ideas, labs_core, gsc (`labs_core`: ideas from seed terms of the Miracle Core files) |

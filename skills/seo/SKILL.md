@@ -2,7 +2,7 @@
 name: seo
 description: Use when the user wants SEO done end to end, asks "what should I do next for SEO", or wants the status of their SEO work. Checks what is done in the .marketing workspace, runs the Miracle SEO skills in the correct sequence (setup, keywords, audit, competitors, content plan, report), then the approved writing and fixes, with one spend approval for the full cycle. For one task only, use the specific seo-* skill.
 metadata:
-  version: 0.3.1
+  version: 0.4.0
   suite: miracle
 ---
 

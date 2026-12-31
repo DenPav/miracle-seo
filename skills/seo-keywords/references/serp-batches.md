@@ -54,7 +54,7 @@ For each batch of 25 rows with a `task_id` and `status: posted`, work in groups 
 1. Send recipe S3 for each row in full mode (`noAiMode: true`). One response is approximately 4 to 35 KB. It has `data.tag` and `result[0].item_types`. Check that `data.tag` is `<run_id>|<keyword_id>` of the row. The AI-mode response has no `tag`, no `keyword` and no `item_types` (tested on 2026-12-06). Do not use it for S3.
 2. Keep only organic items. Normalize each URL. See "Normalize a URL" in `serp.md`.
 3. Write the top 10 URLs to `top_urls`, separated by `|`.
-4. `serp_features`: write `item_types` of the result when the cell is empty. For a local business, write `local_pack` when S5 has a `local_pack` item.
+4. `serp_features`: write `item_types` of the result when the cell is empty. If this list has no `ai_overview`, add `ai_overview_unknown`: the task does not wait for an AI Overview that loads late. If the cell has data and `item_types` has `ai_overview`, add `ai_overview` to the cell. For a local business, write `local_pack` when S5 has a `local_pack` item.
 5. Write the first URL on the user's site to `site_url`, as the SERP gives it: with `https://` and `www.`, without the query string. Write its `rank_group` to `site_rank`. A URL on a subdomain that is not in `subdomains` of `business.md` is not on the user's site.
 6. Set `status: done` and `fetched_at`.
 7. Save the file after each row.

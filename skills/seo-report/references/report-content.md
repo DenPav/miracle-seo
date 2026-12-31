@@ -34,15 +34,17 @@ Write each action as one sentence with a verb: "Redirect HTTP to HTTPS on all pa
 Write 3 to 6 sentences in `{{summary_text}}`:
 1. The main problem and why it is first, with the numbers of its sign. For speed, give the share of the search visits and of the offers of the slow page type. For wrong visitors, give the offer share. If no sign is true, say that no single problem stops the site.
 2. The season, when it is near: the month, the number of keywords with this peak and their searches in that month. When the peak is the current month (late), say that page work is late for this peak. Give the quick changes for this week and the month when the work for the next peak starts ("Season" in [keyword methods](_shared/methods.md)). If the season was not checked (no `monthly_searches` data), say so in the method section.
-3. The largest change since the last report, if an earlier report exists.
+3. The largest change since the last report, if an earlier report exists. When clicks fell but the positions did not, say it with "Clicks fall, but the rank does not" in [keyword methods](_shared/methods.md). When a Google update ran in the period, follow "Google updates" there.
 
 ## Advice that the data cannot show
 
-Add a short list "Also check" after the 5 actions, with 3 items or fewer. Each item says what the owner gets and the first step. These items are not in the 5 actions.
+Add a short list "Also check" after the 5 actions, with 4 items or fewer. Each item says what the owner gets and the first step. These items are not in the 5 actions.
 
 | When | Advice | Basis |
 |---|---|---|
 | `own_data` has no `gsc` | Connect Google Search Console. Without it, the report has no real clicks and search queries, no indexing status of the pages and no messages from Google about spam or security issues. All visit numbers are estimates. First step: add the site in Search Console and verify it (the CMS guide or the domain host can help). Then run the cycle again with `gsc`. | google |
+| `own_data` has `gsc` | Check that the site is included in the Search generative AI features in Search Console. A site that is not included cannot show in AI Overviews and AI Mode. The owner decides. If the business has a YouTube, Instagram, TikTok or X channel, it can be added to Search Console too. | google |
+| `business_types` has `publisher`, and the site has the news type or regular readers | The Favorites button of Google: readers can mark the site as a favorite for Top Stories and AI features. It works only for a domain or a subdomain, not for a folder. | google |
 | `business_types` has `ecommerce` | Google Merchant Center free listings: with a product data feed in Merchant Center, products can show at no cost on Google Search, in the Shopping tab and in Google Images. Use `merchant_center` in `business.md`. Add the advice only when it is `no` or `unknown`. If the field is empty, ask the user one time: "Do you send your products to Google Merchant Center?" Save the answer. Products in `popular_products` or other shopping blocks of `serp_features` show that Google shows products for the keywords: name the number of such keywords. | google |
 | `business_types` has `ecommerce` and `merchant_center` is `yes` | Check the product data that Google can show. Fetch 2 product pages with many searches (from `keyword-map.csv` or L8), and read their `Product` structured data (JSON-LD or microdata). Check that `offers` has `price`, `priceCurrency` and `availability`. Google recommends `shippingDetails` and `hasMerchantReturnPolicy` in `offers` for merchant listings. Settings in Merchant Center or in Search Console come before the markup, and a store-wide policy can be in `Organization` markup. So when the 2 fields are missing, ask the owner: "Are your shipping costs and return policy set in Merchant Center?" If not, the first step is to add them there, or in the markup. Name the number of keywords with `popular_products`. Round 10 evidence (2026-12-07): a hamper shop with a feed had no shipping and return data in its markup, and 126 of 150 keywords showed product blocks. | google |
 | An open `nap_citation_mismatch-<location-id>`, `hours_claim_conflict-<location-id>` or `conflicting_claims-<fact>` issue that is not in the 5 actions | Name the 2 values that differ and where each one is. Ask the owner which value is true. | practice |
@@ -90,6 +92,17 @@ Core Web Vitals are field data: LCP, INP and CLS of real Chrome users, at the 75
 - If an issue `evidence` starts with `field (Search Console)`, show the value as field data from the Search Console Core Web Vitals report.
 - Else, write "lab test only" next to each speed value. Do not call a lab value a Core Web Vital result.
 - Do not ask the user for a CrUX API key. Do not store keys.
+
+## AI Overviews and other sites
+
+Add this section when `serp_features` has data for 30 or more active keywords (Miracle SEO rule).
+
+1. Give the share of keywords with `ai_overview`, and the share for each intent. Count only keywords with data. Leave out keywords with `ai_overview_unknown`.
+2. Compare it with the row of the intent in [search benchmarks](_shared/search-benchmarks.md). Name the source and say that it is for the United States.
+3. Say in one sentence what it means: an AI Overview takes clicks from all normal results, so the same position brings fewer visits. The estimated values include this effect.
+4. With Search Console, use the Generative AI performance report: clicks, impressions and CTR of the pages in AI Overviews and AI Mode. Also use the impression share of the query groups in the Insights report, if it shows them. The report can be missing when the site has few impressions or is not included in the AI features.
+5. Read "Other sites in the results" in the newest `reports/*-competitors.md`. Name up to 3 pages, for example on Reddit or YouTube, with their action. These are tasks for the owner outside the site.
+6. Add one sentence: Google results and the answers of ChatGPT, Gemini, Claude or Perplexity are different. Miracle GEO measures the AI answers.
 
 ## AI Overview gaps
 

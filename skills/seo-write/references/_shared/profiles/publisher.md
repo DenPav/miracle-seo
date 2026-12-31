@@ -23,6 +23,9 @@ Use this profile when `business_types` has `publisher`.
 - Show the author, the date and the sources on each article (Google: clear bylines and dates help readers). Use only real authors. Do not invent an author or credentials.
 - Internal links from hub pages to articles, and between related articles, are important (Google: links help Google find pages and understand them).
 
+- Google Discover: use one large image for each article (1,200 pixels wide or more, 16:9, not the logo) and `max-image-preview:large`. Do not use titles that hide or exaggerate the content (Google).
+- Many informational results have an AI Overview. Prefer topics where the site has own tests, data or photos. Commercial topics have fewer AI Overviews and bring affiliate income (Miracle SEO rule).
+
 ## Typical risks
 
 - Many short articles about the same topic that compete with each other.
@@ -30,6 +33,7 @@ Use this profile when `business_types` has `publisher`.
 - Pages that change by design (for example "offers this week") look like pages that lose traffic.
 - Ads make the pages slow. Recommend lazy loading of ads below the fold. Do not recommend to remove the ads (common practice).
 - Coupon, deal or "best" sections that a third party writes mainly to use the ranking of the site. Google's spam policies call this site reputation abuse, and such pages can get a manual action. A deals section with a partner is acceptable when the site's own editors control it. It must also be part of the site navigation and fit the topics of the site. Deal pages must add own information, not only copy merchant text.
+- Scripts of ad networks that change the back button. Google's spam policies forbid it (`back_button_hijack-site` in `seo-audit`).
 - Affiliate links get `rel="sponsored"` (common practice; Google asks for `sponsored` on paid links and ads).
 
 ## What this profile changes in each skill

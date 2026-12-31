@@ -9,7 +9,7 @@
 - Use a list for steps and a table for comparisons.
 - End with a clear next step for the reader: the conversion goal in `business.md`.
 - Do not repeat the keyword to raise its count. Do not add lists of towns, postcodes or keywords. Google calls this keyword stuffing.
-- Do not split the text into small parts or add special files for AI search. Google uses the same ranking systems for AI features. Clear headings and paragraphs are enough.
+- Do not split the text into small parts, write special text for AI or add special files for AI search (Google). Google uses the same ranking systems for AI features. Clear headings and paragraphs are enough.
 
 ## Title and description
 
@@ -24,7 +24,7 @@
 ## Internal links
 
 - Link to 3 to 6 target pages from `keyword-map.csv` that are related to the topic (Miracle SEO rule).
-- Use anchor text that describes the target page. Do not use "click here".
+- Use anchor text that describes the target page. Do not use "click here". Do not use "read more" or "website" either, and do not leave the text of a link empty (Google). For a linked image, the alt text is the anchor text.
 - Link to the commercial page of the cluster from informational pages.
 - If fewer than 3 related pages exist, link to the pages that exist. List the planned pages in the draft as links to add later.
 
@@ -51,6 +51,8 @@ Google has guidance for reviews of products, services, places and other topics. 
 - Do not copy the product text of the merchant. Add your own information. Google calls copied affiliate pages thin affiliation.
 - Link to more than one seller if possible.
 - If the user has no own evidence, tell the user. The page then has less chance in Google.
+- Reviews and testimonials on the page must come from real experience. A review for money, a discount or a free product needs a clear and visible note (Google). Never write or complete a review.
+- Do not collect ratings of other websites into one rating in the markup (Google).
 
 ## Images
 
@@ -61,6 +63,17 @@ Read `images.method` in `preferences.md`:
   3. **Motion graphic**: the user gives an image, and the agent makes a short animation or GIF in the site style.
   4. **Own images**: images that the user gives (for example app screenshots), or images in the media library of the CMS (for example product photos). Recommend this for shop and app pages.
 - Else, add an image place with a short description and an alt text: `![alt text](IMAGE: description)`.
+
+## Videos
+
+- Put a video on the page only when it helps the reader. Put it near the text that it explains.
+- Google shows a video as a video result only from a watch page: a page whose main purpose is this one video. A blog post or a product page with a video is not a watch page (Google).
+- A video needs a thumbnail with a stable URL. It must not need a click or a scroll to load (Google).
+- Write the main facts of the video as text too.
+
+## AI-made product data
+
+For a shop with Merchant Center: AI-made product titles and descriptions need a label as AI-made in the product data. AI-made images keep the marker `trainedAlgorithmicMedia` (Google). Tell the user when `seo-write` wrote such texts.
 
 ## Structured data
 
@@ -74,6 +87,10 @@ Write the suggested schema type in the front matter. `seo-pages` and `seo-fix` a
 | Each page with a path | `BreadcrumbList` |
 | Home page or about page | `Organization` (name, logo, URL) and, on the home page, `WebSite` with the site name |
 | Author page | `ProfilePage` |
+| Page whose main purpose is one video | `VideoObject`, with a unique name, description and thumbnail |
+| Software or app page | `SoftwareApplication` |
+| Event, job offer, recipe | `Event`, `JobPosting`, `Recipe` |
+| Forum thread, or a question that users answer | `DiscussionForumPosting`, `QAPage`. Only for text that users write. |
 
 - Do not suggest `FAQPage` or `HowTo`. Google does not show these rich results (FAQ since 2026-05-07; HowTo is not in the gallery; checked on 2026-12-07). A question section is still useful for readers. Write it as normal text or an accordion, without FAQ markup.
 - Mark up only what the page shows. Values in the markup must match the visible text.

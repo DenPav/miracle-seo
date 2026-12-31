@@ -38,7 +38,10 @@ Agents of this repository read these pages on 2026-12-07. Write a new Google fac
 | Publication dates (visible, labelled date) | `https://developers.google.com/search/docs/appearance/publication-dates` |
 | Core Web Vitals (field data, 75th percentile, lab is not a substitute) | `https://web.dev/articles/vitals` |
 | Core Web Vitals in Search | `https://developers.google.com/search/docs/appearance/core-web-vitals` |
-| AI features (AI Overviews, AI Mode) | `https://developers.google.com/search/docs/appearance/ai-features` |
+| Guide to generative AI features in Search (AI Overviews, AI Mode). Since 2026-12-02, it replaces the page `appearance/ai-features` | `https://developers.google.com/search/docs/fundamentals/ai-optimization-guide` |
+| Attribution and factuality in generative AI features (read on 2026-12-31) | `https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality` |
+| Search generative AI control in Search Console (read on 2026-12-31) | `https://support.google.com/webmasters/answer/16908024` |
+| Agent-friendly websites (read on 2026-12-31) | `https://web.dev/articles/ai-agent-site-ux` |
 | Structured data search gallery | `https://developers.google.com/search/docs/appearance/structured-data/search-gallery` |
 | Do you need an SEO (no ranking guarantee) | `https://developers.google.com/search/docs/fundamentals/do-i-need-seo` |
 | Business Profile guidelines | `https://support.google.com/business/answer/3038177` |
@@ -52,12 +55,35 @@ Agents of this repository read these pages on 2026-12-07. Write a new Google fac
 | `Google-Extended` token (training and grounding outside Search; no effect on Search) | `https://developers.google.com/crawling/docs/google-extended` |
 | Generative AI performance report in Search Console (AI Overviews and AI Mode) | `https://support.google.com/webmasters/answer/16984139` |
 
-Official pages of other platforms (label `vendor`), read on 2026-12-15. The facts are in `geo/platform-rules.md`.
+These Google pages were read on 2026-12-31:
+
+| Topic | Source |
+|---|---|
+| Spam policies, also for AI answers, and back button hijacking (enforced since 2026-06-15) | `https://developers.google.com/search/docs/essentials/spam-policies`, `https://developers.google.com/search/blog/2026/04/back-button-hijacking` |
+| Use of AI-made content (check by a person, labels for AI product data) | `https://developers.google.com/search/docs/fundamentals/using-gen-ai-content` |
+| Review snippets (fake, paid and own reviews) | `https://developers.google.com/search/docs/appearance/structured-data/review-snippet` |
+| Sitemaps (no index inside an index, `lastmod`) | `https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap` |
+| Links and anchor text | `https://developers.google.com/search/docs/crawling-indexing/links-crawlable` |
+| URL structure (no `#` pages) | `https://developers.google.com/search/docs/crawling-indexing/url-structure` |
+| Site moves | `https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes` |
+| Title links | `https://developers.google.com/search/docs/appearance/title-link` |
+| Preferred image of a page | `https://developers.google.com/search/docs/appearance/google-images` |
+| Google Discover | `https://developers.google.com/search/docs/appearance/google-discover` |
+| Videos (watch pages) | `https://developers.google.com/search/docs/appearance/video` |
+| Favorites (before: preferred sources) | `https://developers.google.com/search/docs/appearance/favorites` |
+| Ranking updates and how to compare data | `https://developers.google.com/search/docs/ranking/stay-informed`, `https://developers.google.com/search/docs/appearance/core-updates` |
+| AI clicks, impression share and social channels in Search Console | `https://developers.google.com/search/blog/2026/12/search-generative-ai-insights` |
+| Sites that browser agents can use | `https://web.dev/articles/ai-agent-site-ux` |
+
+Official pages of other platforms (label `vendor`), read on 2026-12-31. The facts are in `geo/platform-rules.md`.
 
 | Platform | Source |
 |---|---|
 | OpenAI crawlers (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`) | `https://developers.openai.com/api/docs/bots` |
 | ChatGPT search (how sites can appear) | `https://help.openai.com/en/articles/9237897-chatgpt-search` |
+| ChatGPT shopping and product feeds | `https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search`, `https://chatgpt.com/merchants`, `https://developers.openai.com/commerce` |
+| Bing Webmaster Guidelines (Bing, Copilot, grounding) | `https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a` |
+| Microsoft Advertising: content for AI search answers | `https://about.ads.microsoft.com/en/blog/post/october-2025/optimizing-your-content-for-inclusion-in-ai-search-answers` |
 | Anthropic crawlers (`ClaudeBot`, `Claude-User`, `Claude-SearchBot`) | `https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler` |
 | Perplexity crawlers (`PerplexityBot`, `Perplexity-User`) | `https://docs.perplexity.ai/guides/bots` |
 | Bing Webmaster Tools AI Performance report | `https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview` |
@@ -118,10 +144,26 @@ Source for positions 1 to 3: a study of SE Ranking with Search Console data (`ht
 - Search Console counts each link in an AI Overview as position 1. This makes the median of position 1 lower. So our rate for position 1 is between the 2 periods. The rates for positions 2 and 3 are also between the 2 periods, near the newer one.
 - Phones and desktops are very different. For position 1, the median was 2.1% on desktops and 15.2% on phones. Our table is for all devices together.
 - The 5 countries were the United States, France, Germany, Spain and the Netherlands. In other countries, the rates can be different.
-- The study gives no rates for positions 4 to 20. These 2 rates are our own estimates.
+- This study gives no rates for positions 4 to 20.
 - Click rates change. Check this table one time each year.
 
-The real click rate is different for each keyword. An AI Overview, ads and a local pack take clicks. A brand search of the user gets a much higher rate. Do not correct the rate for one keyword. Tell the user about the AI Overview in the report.
+A second study agrees with the table: the DataForSEO study of 2026 (more than 2,000 sites in the United States; `search-benchmarks.md` of Miracle SEO). From May to August 2026, position 1 had 21.8% on phones and 8.6% on desktops. Positions 4 to 10 had 2.2% and 0.6%. Our rates are between these values. The rate for positions 11 to 20 is still our own estimate.
+
+**AI Overview.** An AI Overview takes clicks from all organic positions. The DataForSEO study estimates that an organic result keeps approximately 60% of its share of the clicks. The table is an average of searches with and without an AI Overview. So multiply the click rate of a keyword by one factor (Miracle SEO rule):
+
+| `serp_features` of the keyword | Factor |
+|---|---|
+| has `ai_overview` | 0.8 |
+| has data, but no `ai_overview` | 1.3 |
+| is empty, or has `ai_overview_unknown` | 1 |
+
+- Use the same factor for the rank now and for the target position. `cluster.mjs` does this.
+- 0.8 ÷ 1.3 is approximately 0.6. With an AI Overview on 57% of the searches, the average stays the same as the table.
+- The normal SERP recipe (S3) does not wait for an AI Overview that loads late. So a result without one is not a proof. `seo-keywords` then writes `ai_overview_unknown`. The Labs list of features counts as data.
+- Do not use the factor to forecast visits. It only sorts the work. Studies do not agree about the size of the effect.
+- A keyword with an AI Overview can still be a good target. The page can also become a source in the AI Overview, but nobody can plan this. Do not add a value for it.
+
+Ads and a local pack also take clicks, and a brand search of the user gets a much higher rate. Do not correct the rate for these cases.
 
 **The site's own click rates.** Use them in place of the table when Search Console is connected. All these conditions must be true (Miracle SEO rule):
 1. The data has the last 3 months, the country of the market and no brand queries.
@@ -152,6 +194,8 @@ Examples for 1,000 searches and a value of USD 2 for one visit:
 | 8 | 30 | 70 | 40 |
 | 15 | 6 | 30 | 24 |
 | No page, difficulty 20 | 0 | 30 | 30 |
+
+These examples have the factor 1. With an AI Overview, rank 8 gives 24, 56 and 32.
 
 A low `keyword_difficulty` alone does not show that a new page can get to the top 10. German head terms had a difficulty of 7 to 14, and the top 10 were Wikipedia and recipe portals (tested in round 6 on 2026-12-05). A keyword is hard when one of these signs is true (Miracle SEO rule):
 - Page type: 6 or more of the top 10 results in `serp-queue.csv` are a page type that does not match the page of the site. For an existing page, compare with the type of that page. For a new page, compare with the page types that the site has. Examples:
@@ -246,6 +290,28 @@ Rules:
 - If no sign is true, say that no single problem stops the site. Then sort the actions by severity.
 - If the data of a sign is missing (for example no SERP run, no speed test), skip the sign. Say which signs you could not check.
 - Say the share or the count of the sign in the report, also for sign 3 and sign 5.
+- Before you use sign 4, read "Clicks fall, but the rank does not" and "Google updates" below.
+
+### Clicks fall, but the rank does not
+
+Clicks can fall because Google shows more AI Overviews and other blocks. The page did not get worse. In the DataForSEO study, position 1 on desktops lost more than half of its click rate in one year. Check this when Search Console is connected (Miracle SEO rule):
+1. Compare the clicks, the impressions and the average position of the same 2 periods. Do it for phones and desktops apart.
+2. It is a click loss, not a rank loss, when both are true:
+   - The average position is less than 1 position worse.
+   - The impressions fell by less than 10%.
+3. Then do not call it a traffic loss of the page (sign 4), and do not make a decay item.
+4. Tell the user in plain words: "Your pages keep their positions, but fewer searchers click." Give the share of the keywords with an AI Overview.
+5. Useful work for such pages: a clear title and description, facts and examples that only the business has, and keywords near the sale. Do not rewrite a good page only because the clicks fell.
+
+### Google updates
+
+A Google core update or spam update can change the ranks. Google asks you to wait before you compare (Google):
+1. Read the dates of the updates on the Google Search Status Dashboard: `https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history`.
+2. If an update runs now, or ended less than 1 full week ago, do not explain a change of ranks or clicks yet. Write the changes, and say that the data are not stable.
+3. Else compare a week after the end of the update with a week before its start.
+4. A small drop (for example from position 2 to 4) needs no large change. For a large drop (for example from 4 to 29), check the site against Google's questions about helpful content.
+5. A sudden drop on the days of a spam update: look at the spam policies and at the Manual actions report first (common practice).
+6. Do not make fast changes only because an update ran. Google says that better results can take months.
 
 ### Share of the slow pages (sign 3)
 

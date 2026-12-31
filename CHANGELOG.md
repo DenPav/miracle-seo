@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0 (2026-12-31)
+
+Checked against the changes of Google's documentation in 2026 and the DataForSEO study "Search Insider: 2026 Edition".
+
+- The estimated search value now includes AI Overviews. A keyword with an AI Overview gets a lower click rate, and a keyword without one gets a higher rate. Do not compare the values with older reports.
+- New file `search-benchmarks.md`: AI Overviews by intent and industry, click rates of phones and desktops, result types and links. The skills name the source and its limits.
+- Falling clicks with the same position are no longer called a problem of the page. The plan does not ask you to rewrite such pages.
+- Rules for Google updates: when to wait and which weeks to compare.
+- `seo-competitors` shows where Reddit, YouTube, forums and other sites rank for your keywords, and one action for each page. The new script `other-sites.mjs` needs no API call. The skill sends one Labs call less, because featured snippets are rare now.
+- `seo-write` asks you for own facts, photos or examples when it finds too few. New rules for videos, link texts, paid reviews and AI-made product data.
+- `seo-audit` has 10 new checks.
+  - Crawl and pages: back button hijacking, redirects to blocked pages, `#` addresses, sitemap dates.
+  - Content: weak link texts, old years in titles, preview images, videos, missing structured data, and buttons and form labels.
+- `seo-report` shows the share of keywords with an AI Overview and the AI reports of Search Console.
+- `seo-links` prefers relevant links from many different sites, not many links from forums and comments.
+- Google removed its page "AI features and your website". The skills now use the guide that replaced it.
+- Workspace contract 1.22.0: new value `ai_overview_unknown` in `serp_features`.
+
 ## 0.3.1 (2026-12-27)
 
 Fixes from a retest of 0.3.0 on a shop with 2 markets:

@@ -2,7 +2,7 @@
 name: seo-keywords
 description: Use for keyword research, keyword clusters, the keyword-to-page map, or pages that compete for the same keyword (cannibalization). Collects the site's own keywords, with competitor keywords and seed terms as extra sources, adds volume, difficulty and intent, groups them by Google top-10 overlap and maps each group to a page. Run seo-setup first. For competitor gaps, see seo-competitors. For the page plan, see seo-content-plan.
 metadata:
-  version: 0.3.1
+  version: 0.4.0
   suite: miracle
 ---
 
@@ -135,7 +135,7 @@ Do not change the site. `seo-fix` changes links and canonical links after the us
 
 ### Step 8. Report
 
-1. Show the user a summary in 10 lines or fewer: number of keywords, clusters, missing pages, cannibalized clusters, top 5 clusters by `added_value`. Call it "estimated added search value", not income. Give the number of clusters that the site already wins (rank 1 to 3), and their `current_value`. Say in one sentence how it is calculated.
+1. Show the user a summary in 10 lines or fewer: number of keywords, clusters, missing pages, cannibalized clusters, top 5 clusters by `added_value`. Call it "estimated added search value", not income. Give the share of keywords with an AI Overview (`ai_overview` in the summary of `cluster.mjs`; count only the keywords with data). Give the number of clusters that the site already wins (rank 1 to 3), and their `current_value`. Say in one sentence how it is calculated.
 2. Write `reports/YYYY-MM-DD-keywords.md` with the top 20 clusters by `added_value` and all cannibalization cases. If you read Core files, add the report line of [read Core files](references/_shared/core/read-core.md) and the count of `labs_core` rows that stayed.
 3. Recommend the next skill: `seo-content-plan` for missing pages, or `seo-fix` for cannibalization.
 

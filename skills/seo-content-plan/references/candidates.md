@@ -86,7 +86,7 @@ Round 10 evidence (2026-12-07): "chocolate hampers" targeted the product page "f
 | `keyword`, and no cluster has the keyword | `new`, after the page check. Run `seo-keywords` again later to cluster it. |
 | `quick_win` | `update` of `own_url`. Make the item also when no cluster has the keyword. If 2 competitors have the same quick win, make one candidate. |
 | `page_type` | `new`, one item for each missing page type. Mark it for `seo-pages`, because the site has no layout for this type. |
-| `serp_feature`, and `own_url` is not empty | `update` of `own_url`. Add a short direct answer and a clear structure. |
+| `serp_feature`, and `own_url` is not empty | `update` of `own_url`. Add facts, data and examples that only the business has, a direct answer near the start and clear headings. |
 | `serp_feature`, and `own_url` is empty | the same as a `keyword` gap |
 
 Write `source: gap` and the `gap_id` in `source_id`. Set the gap to `status: planned` when its item goes into the plan.

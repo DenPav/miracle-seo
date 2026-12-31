@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "miracle-seo",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "SEO agent skills for the full cycle: DataForSEO data, audit, keywords, content, pages and approved changes in the CMS.",
   "author": { "name": "DenPav" },
   "homepage": "https://github.com/DenPav/miracle-seo",

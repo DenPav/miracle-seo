@@ -16,7 +16,9 @@ Do not mark these pages, with or without Search Console:
 2. A page decays when both are true (Miracle SEO thresholds):
    - It lost 30% or more of its clicks.
    - It lost 50 clicks or more.
-3. If the keywords of the page have a `monthly_searches` pattern with the same drop, the drop is seasonal. Do not mark the page.
+   Then check that it is not only a click loss: "Clicks fall, but the rank does not" in [keyword methods](_shared/methods.md). A page that keeps its position and its impressions does not decay. Do not mark it. Write these pages as a separate list in the report.
+3. If a Google core update or spam update ran in the period, read "Google updates" in [keyword methods](_shared/methods.md) first. Compare only complete weeks before and after it.
+   If the keywords of the page have a `monthly_searches` pattern with the same drop, the drop is seasonal. Do not mark the page.
 4. Make an `update` item with `source: decay`. Write the two click numbers in the report.
 
 ## Without Search Console

@@ -2,7 +2,7 @@
 name: seo-fix
 description: Use to fix SEO issues on the live site through the connected CMS - SEO titles, meta descriptions, H1 headings, image alt text, internal links and canonical links - in batches that the user approves, with a log and undo. Also applies approved page updates from seo-write. Recommends 301 redirects but does not make them. Run seo-audit or seo-keywords first. To build new pages, see seo-pages.
 metadata:
-  version: 0.3.1
+  version: 0.4.0
   suite: miracle
 ---
 

@@ -2,7 +2,7 @@
 name: seo-write
 description: Use to write a page from the content plan - the SERP brief, a full draft in the site's brand voice, an update of an existing page, a fact check with sources, and a check for typical AI writing patterns. Writes Markdown drafts for approval; it does not publish. Run seo-content-plan first, or give a keyword. To publish an approved draft, see seo-fix or seo-pages.
 metadata:
-  version: 0.3.1
+  version: 0.4.0
   suite: miracle
 ---
 
@@ -44,7 +44,7 @@ Follow [brief method](references/brief-method.md):
 
 1. Read the 3 to 5 best results with your web fetch tool. Skip forums, video pages and the user's own site. If pages block the fetch, use the fallbacks in [brief method](references/brief-method.md).
 2. Find the intent, the page type, the headings that most results have, the questions that they answer and the typical length.
-3. Find what is missing in all of them. This is the angle of the new page. If a job fits the page, use its statement and desired outcomes in the angle (see [Core inputs](references/core-inputs.md)).
+3. Find what is missing in all of them. This is the angle of the new page. Look for own evidence of the business, and ask the user when there is too little ("Own evidence" in [brief method](references/brief-method.md)). If a job fits the page, use its statement and desired outcomes in the angle (see [Core inputs](references/core-inputs.md)).
 4. Write `seo/briefs/<item_id>.md` with [the brief template](templates/brief.md).
 5. Set `status: briefed` and `brief_path` in `content-plan.csv`.
 

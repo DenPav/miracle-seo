@@ -27,8 +27,20 @@ If you read fewer than 3 pages, say in the brief which values come from headings
 | Common headings | Topics that 3 or more pages cover (Miracle SEO rule). The draft must cover them, if they are useful for the reader. |
 | Questions | Questions that the pages answer, and questions in the cluster keywords ("how", "what", "why", "can"). |
 | Gap | Useful information that no page has: a better example, a table, a checklist, real data from the business, a clear answer. |
-| Proof | What the business can show: offers, prices, cases, numbers from `business.md`. |
+| Proof | What the business can show: offers, prices, cases, numbers from `business.md`. See "Own evidence" below. |
+| Result types | Read `serp_features` of the primary keyword. `ai_overview`: a page that only repeats known facts gets few clicks. So the angle needs something that a summary cannot replace (Miracle SEO rule). Examples: own data, prices, photos, a tool, a tested opinion. `video` or `short_videos`: tell the user that a video can help. `images`: plan own images. `discussions_and_forums`, or Reddit in the top 10: read the question of the thread, and answer it on the page. |
 | Tool results | Count the results that are interactive tools, for example checkers, calculators or generators. If 5 or more of 10 are tools (Miracle SEO rule), tell the user that the page needs a working tool or an embed. Do not write a text-only page for this keyword. |
+
+## Own evidence
+
+Google asks for content with a unique point of view and first-hand experience, not only common knowledge that many pages already have. An agent cannot have this experience. So get it from the user:
+1. Look for own evidence in `business.md`, the Core files and the site. Examples: own data, test results, customer cases, photos, prices, mistakes that customers make, a clear opinion of an expert.
+2. A guide, a review or a comparison needs 2 pieces or more (Miracle SEO rule). If you find fewer, ask the user up to 3 short questions one time. Make them concrete for the topic. Examples:
+   - "Which mistake do your customers make most often with <topic>?"
+   - "What does this cost with you, and what changes the price?"
+   - "Do you have photos or numbers of a real job?"
+3. Write the answers in the brief, section "Proof from the business".
+4. If the user has no answer, say in the brief that the page has no own evidence. Then the page has less chance in Google. Recommend another item when the plan has one with evidence.
 
 ## Length
 

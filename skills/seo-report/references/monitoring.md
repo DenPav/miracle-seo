@@ -43,9 +43,10 @@ Compare each keyword with its last check in the same market. The limit of 3 posi
 
 Do this step only if `own_data` in `business.md` has `gsc` and your agent tool has a Search Console connection. Use only tool calls that you tested. Use complete days only: Search Console has no full data for the last days.
 
-1. Compare the clicks, the impressions and the average position of the last 28 days with the 28 days before. Report the pages with the largest loss of clicks.
+1. Compare the clicks, the impressions and the average position of the last 28 days with the 28 days before. Compare phones and desktops apart. Report the pages with the largest loss of clicks. First decide if it is a rank loss or only a click loss ("Clicks fall, but the rank does not" in [keyword methods](_shared/methods.md)).
 2. Read the Manual actions and the Security issues reports, if the connection gives them. Each entry is a `blocker` issue. If the connection does not give them, tell the user to look at these 2 reports in Search Console.
-3. If the connection gives data for AI features (AI Overviews and AI Mode), report it. Else, do not write about it.
+3. If the connection gives data for AI features (AI Overviews and AI Mode), report the clicks, the impressions and the CTR. Else, tell the user to open the Generative AI performance report in Search Console.
+4. Look at the Google Search Status Dashboard. If a core update or a spam update ran in the last 8 weeks, follow "Google updates" in [keyword methods](_shared/methods.md). Write the dates of the update in the report.
 
 ## 4. Check that changes are live
 
