@@ -95,12 +95,12 @@ Miracle SEO is the first part of the Miracle suite. Each part covers one directi
 | **Miracle SEO** | Research, audit, content and fixes for organic search | Available |
 | [Miracle Core](https://github.com/DenPav/miracle-core) | Competitor profiles, ideal customer profile, jobs, positioning, market data and a brand style guide | Available |
 | [Miracle GEO](https://github.com/DenPav/miracle-geo) | Visibility in AI answers: ChatGPT, Gemini, Perplexity, AI Overviews | Available |
-| Miracle Paid Search | Google Ads and Microsoft Ads: keywords, campaign structure, bids, landing pages | Planned |
+| Miracle Paid Search | Google Ads and Microsoft Ads: keywords, campaign structure, bids, landing pages, Google Shopping | Planned |
 | Miracle Paid Social | Meta and LinkedIn ads, video ad creation | Planned |
 | Miracle Social | Social media, LinkedIn posts, creator and influencer work | Planned |
 | Miracle Outbound | Cold outreach, email marketing, lead magnets | Planned |
 | Miracle RevOps | CRM analysis, funnel and attribution | Planned |
-| Miracle Apps | App store optimization, Amazon and Google Shopping | Planned |
+| Miracle Apps | App store optimization for the App Store and Google Play | Planned |
 
 Examples of how the parts help each other:
 - Miracle Core writes your ideal customer profile. Miracle SEO then selects keywords and writes pages for the buyers that bring you money.
